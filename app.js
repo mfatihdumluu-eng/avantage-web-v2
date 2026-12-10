@@ -129,8 +129,8 @@ if (site === 'market') {
     <a class="market-shortcut shortcut-stores" href="${marketUrl('magazalar')}"><div class="shortcut-visual store-visual"><div class="city-board"><span>AVANTAGE</span><strong>${branches.length}</strong><small>MAĞAZA</small><p>${[...new Set(branches.map(b=>b.city))].map(escaped).join(" · ")}</p></div></div><div class="shortcut-caption"><div><h2>Mağazalarımız</h2><p>Şehrindeki mağazayı bul</p></div><span class="shortcut-arrow">${arrow}</span></div></a>
   </section>
   <section class="wrap section home-weekly" aria-labelledby="weekly-title">
-    <div class="section-title"><div><h2 id="weekly-title">${current ? 'Haftanın fırsatları' : upcoming ? 'Gelecek kampanya' : 'Haftanın fırsatları'}</h2>${homeCampaign ? `<p class="offer-period">${dateRange} · ${current ? 'Geçerli kampanya' : 'Yakında başlayacak'}</p>` : ''}</div>${current ? `<a class="button primary" href="${marketUrl('kampanyalar')}">Tüm fırsatlar ${arrow}</a>` : ''}</div>
-    ${homeCampaign?.products?.length ? `<div class="products" id="home-offers"></div>` : `<div class="weekly-empty"><div><h3>Yeni folder çok yakında</h3><p>Yeni haftanın fırsatlarını burada keşfedin.</p></div><a class="text-link" href="${marketUrl('dergi')}">Folder ${arrow}</a></div>`}
+    <div class="offer-heading"><div><p class="offer-kicker">AVANTAGE ACTIES</p><h2 id="weekly-title">Haftanın fırsatları</h2>${homeCampaign ? `<p class="offer-period">${dateRange} <span>·</span> ${current ? 'Geçerli kampanya' : 'Gelecek kampanya'}</p>` : ''}</div><a class="offer-folder-link" href="${marketUrl('dergi')}">Folder’ı incele ${arrow}</a></div>
+    ${homeCampaign?.products?.length ? `<div class="offer-toolbar"><div id="home-offer-filters" aria-label="Kampanya kategorileri">${['Tümü',...new Set(products.map(p=>p.category))].map((cat,i)=>`<button type="button" data-home-filter="${escaped(cat)}" aria-pressed="${i===0}">${escaped(cat==='Vlees'?'Kasap':cat==='Zuivel'?'Süt ürünleri':cat==='Diepvries'?'Dondurulmuş':cat)}</button>`).join('')}</div><span id="home-offer-count" aria-live="polite"></span></div><div class="products" id="home-offers"></div>` : `<div class="weekly-empty"><div><h3>Yeni folder çok yakında</h3><p>Yeni haftanın fırsatlarını burada keşfedin.</p></div></div>`}
   </section>
   <section class="home-departments" id="avantage-products"><div class="wrap section">
     <div class="section-title"><div><h2>Reyonlarımızı keşfedin</h2><p>Günlük alışverişiniz için farklı ürün grupları.</p></div></div>
@@ -373,7 +373,20 @@ if (site === 'market') {
   }
   if (document.querySelector('#products')) renderProducts();
   const homeOffers = document.querySelector('#home-offers');
-  if (homeOffers) homeOffers.innerHTML = products.slice(0,20).map(product => productCard(product,'home-promo')).join('');
+  if (homeOffers) {
+    const featured=products.slice(0,20);
+    const filters=document.querySelector('#home-offer-filters');
+    const count=document.querySelector('#home-offer-count');
+    const nlPrice=new Intl.NumberFormat('nl-NL',{minimumFractionDigits:2,maximumFractionDigits:2});
+    const names={Vlees:'Kasap',Zuivel:'Süt ürünleri',Diepvries:'Dondurulmuş',Sucuk:'Sucuk','Temel Gıda':'Temel gıda'};
+    function renderHomeOffers(category='Tümü'){
+      const visible=featured.filter(p=>category==='Tümü'||p.category===category);
+      homeOffers.innerHTML=visible.map(p=>`<button type="button" class="product home-promo" data-product="${escaped(p.id)}"><span class="offer-card-top"><span class="offer-category">${escaped(names[p.category]||p.category)}</span><span class="offer-tag">ACTIE</span></span>${p.image?`<img src="${escaped(p.image)}" alt="" width="360" height="240" loading="lazy">`:''}<span class="product-copy"><strong>${escaped(p.name)}</strong><small>${escaped(p.unit)}</small><span class="product-bottom"><b><span class="offer-euro">€</span> ${nlPrice.format(p.price)}</b>${arrow}</span>${p.availability?`<span class="offer-bulk">${escaped(p.availability)}</span>`:''}</span></button>`).join('');
+      count.textContent=visible.length+' ürün';
+    }
+    filters.addEventListener('click',e=>{const btn=e.target.closest('[data-home-filter]');if(!btn)return;filters.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));renderHomeOffers(btn.dataset.homeFilter);});
+    renderHomeOffers();
+  }
   const storeInput = document.querySelector('#home-city'), storeResults = document.querySelector('#home-store-results');
   if (storeInput && storeResults) {
     const normalize = value => String(value).toLocaleLowerCase('nl-NL').replace(/\\s+/g,'');
