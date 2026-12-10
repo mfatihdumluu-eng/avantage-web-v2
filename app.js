@@ -41,7 +41,7 @@ document.querySelector('#navigation')?.addEventListener('click', () => {
 document.querySelector('#footer').innerHTML = `<div class="wrap footer-inner">
   <a class="brand" href="/" aria-label="Avantage ana sayfa">${logo}</a>
   <span>© ${new Date().getFullYear()} Avantage</span>
-  <div class="footer-links"><a href="/market/">Süper Market</a><a href="/doner/">Döner</a></div>
+  <div class="footer-links">${site==='market'?'<a href="/market/hakkimizda/">Hakkımızda</a><a href="/market/kariyer/">Kariyer</a><a href="/market/iletisim/">İletişim</a>':'<a href="/market/">Süper Market</a><a href="/doner/">Döner</a>'}</div>
 </div>`;
 
 if (site === 'home') {
@@ -97,7 +97,7 @@ if (site === 'market') {
   if (new URLSearchParams(location.search).get('taslak') === '1') {
     try { draft = JSON.parse(sessionStorage.getItem('avantage-campaign-preview')); } catch { draft = null; }
   }
-  const campaign = draft ?? current ?? window.campaigns.find(item => item.demo);
+  const campaign = draft ?? current ?? (marketPage === 'home' ? null : window.campaigns.find(item => item.demo));
   const campaignLabel = draft ? 'KAMPANYA TASLAĞI' : campaign?.demo ? 'ÖRNEK KAMPANYA' : 'HAFTALIK KAMPANYA';
   const products = campaign?.products ?? [];
   const pages = campaign?.pages ?? [];
@@ -125,8 +125,18 @@ if (site === 'market') {
     <a class="market-shortcut shortcut-folder" href="${marketUrl('dergi')}"><div class="shortcut-visual folder-visual">${current?.pages?.[0]?.image ? `<img class="actual-folder" src="${escaped(current.pages[0].image)}" alt="Güncel folder" loading="lazy">` : `<div class="jubilee-folder"><b>avantage.</b><img src="/assets/market.jpg" alt="" loading="lazy"><strong>Folder</strong><small>Haftalık fırsatlar</small></div>`}</div><div class="shortcut-caption"><div><h2>Folder</h2><p>Dergiyi incele</p></div><span class="shortcut-arrow">${arrow}</span></div></a>
     <a class="market-shortcut shortcut-stores" href="${marketUrl('magazalar')}"><div class="shortcut-visual store-visual"><img src="/assets/market.jpg" alt="" loading="lazy"><span class="jubilee-store-count">${branches.length || ''}<small>Mağaza</small></span></div><div class="shortcut-caption"><div><h2>Mağazalarımız</h2><p>En yakın mağazayı bul</p></div><span class="shortcut-arrow">${arrow}</span></div></a>
   </section>
-  ${current && products.length ? `<section class="wrap section current-offers"><div class="section-title"><div><p class="eyebrow">GÜNCEL REKLAM</p><h2>Haftanın fırsatları</h2><p>${dateRange}</p></div><a class="button primary" href="${marketUrl('kampanyalar')}">Tüm Fırsatlar ${arrow}</a></div><div class="products" id="home-offers"></div></section>` : ''}
-  <section class="wrap section" id="avantage-products" hidden><div class="section-title"><h2>Avantage Ürünleri</h2></div><div class="market-directory">${[['Manav','/assets/tomato.jpg'],['Fırın','/assets/bread.jpg'],['Temel Gıda','/assets/oil.jpg']].map(([label,img])=>`<article class="info-card assortment-card"><img src="${img}" alt="" loading="lazy"><h3>${label}</h3></article>`).join('')}</div><p class="assortment-note">Ürün çeşitleri mağazaya göre değişebilir.</p></section>`,
+  <section class="wrap section home-weekly" aria-labelledby="weekly-title">
+    <div class="section-title"><div><p class="eyebrow">AVANTAGE VOORDEEL</p><h2 id="weekly-title">Haftanın fırsatları</h2></div>${current ? `<a class="button primary" href="${marketUrl('kampanyalar')}">Tüm fırsatlar ${arrow}</a>` : ''}</div>
+    ${current?.products?.length ? `<p class="offer-period">${dateRange}</p><div class="products" id="home-offers"></div>` : `<div class="weekly-empty"><div><h3>Yeni fırsatlar çok yakında.</h3><p>Bir sonraki kampanyamız yayınlandığında ürünleri ve fiyatları burada inceleyebilirsiniz.</p></div><a class="text-link" href="${marketUrl('magazalar')}">Mağazalarımız ${arrow}</a></div>`}
+  </section>
+  <section class="home-departments" id="avantage-products"><div class="wrap section">
+    <div class="section-title"><div><p class="eyebrow">ONS ASSORTIMENT</p><h2>Reyonlarımızı keşfedin</h2><p>Günlük alışverişiniz için farklı ürün grupları.</p></div></div>
+    <div class="department-grid">${[['Sebze & Meyve','/assets/tomato.jpg','Taze ürünler'],['Meyveler','/assets/orange.jpg','Mevsimin lezzetleri'],['Fırın','/assets/bread.jpg','Ekmek çeşitleri'],['Temel Gıda','/assets/oil.jpg','Mutfağınız için']].map(([label,img,desc])=>`<article class="department-card"><img src="${img}" alt="" loading="lazy"><div><h3>${label}</h3><p>${desc}</p></div></article>`).join('')}</div>
+    <p class="assortment-note">Ürün çeşitleri mağazaya göre değişebilir.</p></div>
+  </section>
+  <section class="wrap section home-locator"><div class="locator-feature"><div class="locator-copy"><p class="eyebrow">ONZE WINKELS</p><h2><strong>${branches.length}</strong> mağaza.<br>Size daha yakınız.</h2><p>Şehrinizi veya posta kodunuzu seçerek size uygun Avantage mağazasını bulun.</p><label for="home-city">Şehir veya posta kodu</label><div class="locator-search-row"><input id="home-city" type="search" placeholder="Örn. Dordrecht, 3317" autocomplete="off"><button type="button" class="button primary" id="home-store-search">Mağaza bul ${arrow}</button></div><a class="text-link" href="${marketUrl('magazalar')}">Tüm mağazalar ${arrow}</a></div><div class="locator-results"><h3>Mağazalarımız</h3><div id="home-store-results" aria-live="polite"></div></div></div></section>
+  <section class="home-anniversary"><div class="wrap anniversary-inner"><div><p class="eyebrow">AVANTAGE · 15 JAAR</p><h2>15 yıldır birlikte.</h2><p>Bir hayalle başlayan yolculuğumuzun hikâyesini keşfedin.</p><a class="button anniversary-button" href="https://avantage-15-jaar-v3.vercel.app/">Hikâyemizi keşfet ${arrow}</a></div><div class="anniversary-type" aria-hidden="true">15<span>JAAR<br>SAMEN.</span></div></div></section>
+  <section class="wrap section home-service"><a href="${marketUrl('kariyer')}"><h3>Avantage’ta kariyer</h3><p>Ekibimize katılın.</p>${arrow}</a><a href="${marketUrl('iletisim')}"><h3>Size yardımcı olalım.</h3><p>Bizimle iletişime geçin.</p>${arrow}</a></section>`,
     kampanyalar: `<section class="wrap section">
     <div class="section-title"><h1>Reklamdaki Ürünler</h1>${campaign ? `<p>${draft ? 'Taslak fiyatlar • ' : campaign.demo ? 'Örnek fiyatlar • ' : ''}${dateRange}</p>` : ''}</div>
     ${products.length ? `<div class="filters" aria-label="Ürün kategorileri">${categories.map(category => `<button type="button" data-category="${escaped(category)}" aria-pressed="${category === activeCategory}">${escaped(category)}</button>`).join('')}</div>
@@ -361,8 +371,16 @@ if (site === 'market') {
   if (document.querySelector('#products')) renderProducts();
   const homeOffers = document.querySelector('#home-offers');
   if (homeOffers) homeOffers.innerHTML = products.slice(0,8).map(product => productCard(product)).join('');
-  const assortment = document.querySelector('#avantage-products');
-  if(assortment){const reveal=()=>{if(location.hash==='#avantage-products')assortment.hidden=false;};reveal();window.addEventListener('hashchange',()=>{reveal();if(!assortment.hidden&&location.hash==='#avantage-products')assortment.scrollIntoView({block:'start'});});}
+  const storeInput = document.querySelector('#home-city'), storeResults = document.querySelector('#home-store-results');
+  if (storeInput && storeResults) {
+    const normalize = value => String(value).toLocaleLowerCase('nl-NL').replace(/\\s+/g,'');
+    function showStores() {
+      const term=normalize(storeInput.value.trim());
+      const matches=branches.filter(b=>normalize([b.name,b.city,b.postcode,b.street].join(' ')).includes(term));
+      storeResults.innerHTML=matches.length ? matches.slice(0,term?9:3).map(b=>`<a class="home-store-result" href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(b.street+', '+b.postcode+' '+b.city+', Nederland')}"><div><strong>${escaped(b.name.replace('Avantage Supermarkt – ',''))}</strong><small>${escaped(b.street)} · ${escaped(b.postcode)}</small></div>${arrow}</a>`).join('') : '<p>Aramanıza uygun mağaza bulunamadı.</p>';
+    }
+    storeInput.addEventListener('input',showStores);document.querySelector('#home-store-search').addEventListener('click',showStores);storeInput.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();showStores();}});showStores();
+  }
   const slider = document.querySelector('.market-slider');
   if (slider) {
     const slides = [...slider.querySelectorAll('.market-slide')], dots = [...slider.querySelectorAll('[data-slide-index]')];
