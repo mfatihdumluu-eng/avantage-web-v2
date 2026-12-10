@@ -111,24 +111,24 @@ if (site === 'market') {
     home: `<section class="wrap market-hero-wrap market-slider" aria-roledescription="carousel" aria-label="Avantage öne çıkanlar">
     <div class="market-slides" id="market-slides">
       ${[
-        [current ? 'Haftanın fırsatları' : 'Alışverişin avantajlı hali', current ? 'Avantage’ta.' : 'Her gün Avantage.', current ? 'Geçerli kampanyamızdaki ürünleri keşfedin.' : 'Günlük alışverişiniz için Avantage mağazalarına uğrayın.', current ? 'Kampanyaları Gör' : 'Mağazaları Gör', current ? marketUrl('kampanyalar') : marketUrl('magazalar'), '/assets/market.jpg', 'green'],
-        ['Taze meyve', 've sebzeler.', 'Mutfağınıza renk katan manav ürünlerini keşfedin.', 'Ürünleri Keşfet', '#avantage-products', '/assets/tomato.jpg', 'olive'],
+        [current ? 'Haftanın fırsatları' : 'Tazelik her gün', current ? 'Avantage’ta.' : 'Avantage’ta.', current ? 'Geçerli kampanyamızdaki ürünleri keşfedin.' : 'Günlük alışverişinize taze bir başlangıç.', current ? 'Kampanyaları Gör' : 'Mağazaları Gör', current ? marketUrl('kampanyalar') : marketUrl('magazalar'), '/assets/market.jpg', 'green'],
+        ['Taze meyve', 've sebzeler.', 'Mevsimin renkleri sofranızda.', 'Ürünleri Keşfet', '#avantage-products', '/assets/tomato.jpg', 'olive'],
         ['Haftalık', 'folder.', 'Kampanya dergisine göz atın.', 'Folder’ı Aç', marketUrl('dergi'), '/assets/market.jpg', 'blue'],
-        ['Sofranızın', 'vazgeçilmezleri.', 'Günlük mutfak ihtiyaçlarınız için mağazalarımıza uğrayın.', 'Ürünleri Keşfet', '#avantage-products', '/assets/bread.jpg', 'gold'],
-        ['Size en yakın', 'Avantage.', 'Mağazalarımızı ve adreslerini keşfedin.', 'Mağaza Bul', marketUrl('magazalar'), '/assets/market.jpg', 'green']
+        ['Sofranızın', 'vazgeçilmezleri.', 'Her gün ihtiyacınız olan lezzetler.', 'Ürünleri Keşfet', '#avantage-products', '/assets/bread.jpg', 'gold'],
+        ['Size en yakın', 'Avantage.', 'Mahallenizdeki alışveriş adresiniz.', 'Mağaza Bul', marketUrl('magazalar'), '/assets/market.jpg', 'green']
       ].map(([title,accent,description,action,url,img,tone],i)=>`<article class="market-hero market-slide tone-${tone}" ${i ? 'hidden' : ''} aria-label="${i+1} / 5"><div class="market-hero-copy"><p class="eyebrow">AVANTAGE SÜPER MARKET</p><${i===0?'h1':'h2'}>${title}<br><em>${accent}</em></${i===0?'h1':'h2'}><p>${description}</p><div class="actions"><a class="button sun" href="${url}">${action} ${arrow}</a></div></div><img src="${img}" alt="" ${i?'loading="lazy"':'fetchpriority="high"'}></article>`).join('')}
     </div>
     <div class="slider-controls"><button type="button" data-slide-step="-1" aria-label="Önceki slayt">‹</button><div class="slider-dots">${Array.from({length:5},(_,i)=>`<button type="button" data-slide-index="${i}" aria-label="Slayt ${i+1}" aria-current="${i===0}"></button>`).join('')}</div><button type="button" data-slide-step="1" aria-label="Sonraki slayt">›</button><button type="button" data-slide-play aria-label="Otomatik geçişi durdur">Ⅱ</button></div>
   </section>
   <section class="wrap market-shortcuts" aria-label="Hızlı erişim">
     ${[
-      ['Avantage Ürünleri','Ürün çeşitlerimizi keşfedin','#avantage-products','/assets/market.jpg','products'],
-      ['Folder','Haftalık kampanya dergisi',marketUrl('dergi'),'/assets/bread.jpg','folder'],
+      ['Avantage Ürünleri','Ürün çeşitlerimizi keşfedin','#avantage-products','/assets/tomato.jpg','products'],
+      ['Folder','Haftalık kampanya dergisi',marketUrl('dergi'),'/assets/market.jpg','folder'],
       ['Mağazalarımız','Size en yakın Avantage',marketUrl('magazalar'),'/assets/market.jpg','stores']
-    ].map(([title,desc,url,img,key])=>`<a class="market-shortcut shortcut-${key}" href="${url}"><img src="${img}" alt="" loading="lazy"><div><h2>${title}</h2><p>${desc}</p><span class="shortcut-arrow">${arrow}</span></div></a>`).join('')}
+    ].map(([title,desc,url,img,key])=>`<a class="market-shortcut shortcut-${key}" href="${url}"><div class="shortcut-visual">${key==='folder'?'<svg viewBox="0 0 160 140" aria-hidden="true"><rect x="37" y="12" width="91" height="114" rx="3" fill="#c6d6a5" transform="rotate(10 82 69)"/><rect x="26" y="12" width="91" height="114" rx="3" fill="#fffdf3" stroke="#d7ddc9" transform="rotate(-8 71 69)"/><g transform="rotate(-8 71 69)"><rect x="34" y="20" width="75" height="24" rx="2" fill="#12402b"/><text x="71" y="35" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">avantage.</text><rect x="34" y="50" width="35" height="29" rx="3" fill="#e1e8cc"/><rect x="74" y="50" width="35" height="29" rx="3" fill="#f3e0a7"/><rect x="34" y="84" width="35" height="29" rx="3" fill="#f3e0a7"/><rect x="74" y="84" width="35" height="29" rx="3" fill="#e1e8cc"/></g></svg>':key==='stores'?'<svg viewBox="0 0 160 140" aria-hidden="true"><path d="M80 120s-36-36-36-65a36 36 0 1 1 72 0c0 29-36 65-36 65Z" fill="#12402b"/><circle cx="80" cy="55" r="20" fill="#e4ef90"/><path d="M70 55h20M80 45v20" stroke="#12402b" stroke-width="3" stroke-linecap="round"/><ellipse cx="80" cy="129" rx="34" ry="5" fill="#12402b" opacity=".12"/></svg>':'<img src="'+img+'" alt="" loading="lazy">'}</div><div class="shortcut-caption"><h2>${title}</h2><span class="shortcut-arrow">${arrow}</span></div></a>`).join('')}
   </section>
   ${current && products.length ? `<section class="wrap section current-offers"><div class="section-title"><div><p class="eyebrow">GÜNCEL REKLAM</p><h2>Haftanın fırsatları</h2><p>${dateRange}</p></div><a class="button primary" href="${marketUrl('kampanyalar')}">Tüm Fırsatlar ${arrow}</a></div><div class="products" id="home-offers"></div></section>` : ''}
-  <section class="wrap section" id="avantage-products"><div class="section-title"><h2>Avantage Ürünleri</h2></div><div class="market-directory">${[['Manav','/assets/tomato.jpg'],['Fırın','/assets/bread.jpg'],['Temel Gıda','/assets/oil.jpg']].map(([label,img])=>`<article class="info-card assortment-card"><img src="${img}" alt="" loading="lazy"><h3>${label}</h3></article>`).join('')}</div><p class="assortment-note">Ürün çeşitleri mağazaya göre değişebilir.</p></section>`,
+  <section class="wrap section" id="avantage-products" hidden><div class="section-title"><h2>Avantage Ürünleri</h2></div><div class="market-directory">${[['Manav','/assets/tomato.jpg'],['Fırın','/assets/bread.jpg'],['Temel Gıda','/assets/oil.jpg']].map(([label,img])=>`<article class="info-card assortment-card"><img src="${img}" alt="" loading="lazy"><h3>${label}</h3></article>`).join('')}</div><p class="assortment-note">Ürün çeşitleri mağazaya göre değişebilir.</p></section>`,
     kampanyalar: `<section class="wrap section">
     <div class="section-title"><h1>Reklamdaki Ürünler</h1>${campaign ? `<p>${draft ? 'Taslak fiyatlar • ' : campaign.demo ? 'Örnek fiyatlar • ' : ''}${dateRange}</p>` : ''}</div>
     ${products.length ? `<div class="filters" aria-label="Ürün kategorileri">${categories.map(category => `<button type="button" data-category="${escaped(category)}" aria-pressed="${category === activeCategory}">${escaped(category)}</button>`).join('')}</div>
@@ -167,7 +167,7 @@ if (site === 'market') {
     <div class="feature contact"><div><h1>İletişim</h1><p>Soru, öneri ve geri bildirimleriniz için iletişim formuna ulaşın.</p></div><button class="button primary" type="button" data-form="contact">Mesaj Yaz ${arrow}</button></div>
   </section>`
   };
-  main.innerHTML = `<div class="market-banner"><div class="wrap"><a href="${marketUrl()}"><span aria-hidden="true">✦</span> Avantage Süper Market</a><a href="${marketUrl('magazalar')}">Mağazalarımız ${arrow}</a></div></div>
+  main.innerHTML = `<div class="market-banner" ${marketPage==="home"?"hidden":""}><div class="wrap"><a href="${marketUrl()}"><span aria-hidden="true">✦</span> Avantage Süper Market</a><a href="${marketUrl('magazalar')}">Mağazalarımız ${arrow}</a></div></div>
   ${content[marketPage]}
   <dialog id="product-dialog" aria-labelledby="product-name">
     <button class="close" type="button" aria-label="Ürün detayını kapat" data-close>×</button><div id="product-detail"></div>
@@ -363,6 +363,8 @@ if (site === 'market') {
   if (document.querySelector('#products')) renderProducts();
   const homeOffers = document.querySelector('#home-offers');
   if (homeOffers) homeOffers.innerHTML = products.slice(0,8).map(product => productCard(product)).join('');
+  const assortment = document.querySelector('#avantage-products');
+  if(assortment){const reveal=()=>{if(location.hash==='#avantage-products')assortment.hidden=false;};reveal();window.addEventListener('hashchange',()=>{reveal();if(!assortment.hidden&&location.hash==='#avantage-products')assortment.scrollIntoView({block:'start'});});}
   const slider = document.querySelector('.market-slider');
   if (slider) {
     const slides = [...slider.querySelectorAll('.market-slide')], dots = [...slider.querySelectorAll('[data-slide-index]')];
