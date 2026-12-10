@@ -90,8 +90,7 @@ if (site === 'doner') {
 }
 
 if (site === 'market') {
-  const today = new Date();
-  const localDate = [today.getFullYear(), String(today.getMonth() + 1).padStart(2, '0'), String(today.getDate()).padStart(2, '0')].join('-');
+  const localDate = new Intl.DateTimeFormat('sv-SE', {timeZone:'Europe/Amsterdam',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
   const current = window.campaigns.filter(item => !item.demo && item.start <= localDate && item.end >= localDate)
     .sort((a, b) => b.start.localeCompare(a.start))[0];
   let draft;
@@ -109,21 +108,27 @@ if (site === 'market') {
   let activeCategory = 'Tümü';
   let previousProductButton;
   const content = {
-    home: `<section class="wrap market-hero-wrap">
-    <div class="market-hero">
-      <div class="market-hero-copy">
-        ${campaign ? `<p class="eyebrow">${campaignLabel} <span>·</span> ${dateRange}</p>` : ''}
-        <h1>Haftanın fırsatları<br><em>Avantage’ta.</em></h1>
-        <p>Bu haftanın kampanyalı ürünlerini keşfedin veya güncel dergimize göz atın.</p>
-        <div class="actions"><a class="button sun" href="${marketUrl('kampanyalar')}">Kampanyalı Ürünleri Gör ${arrow}</a><a class="button line" href="${marketUrl('dergi')}">Dergiyi Aç ${arrow}</a></div>
-      </div>
-      <img src="/assets/market.jpg" width="1200" height="800" alt="${brandArt.market}">
+    home: `<section class="wrap market-hero-wrap market-slider" aria-roledescription="carousel" aria-label="Avantage öne çıkanlar">
+    <div class="market-slides" id="market-slides">
+      ${[
+        [current ? 'Haftanın fırsatları' : 'Alışverişin avantajlı hali', current ? 'Avantage’ta.' : 'Her gün Avantage.', current ? 'Geçerli kampanyamızdaki ürünleri keşfedin.' : 'Günlük alışverişiniz için Avantage mağazalarına uğrayın.', current ? 'Kampanyaları Gör' : 'Mağazaları Gör', current ? marketUrl('kampanyalar') : marketUrl('magazalar'), '/assets/market.jpg', 'green'],
+        ['Taze meyve', 've sebzeler.', 'Mutfağınıza renk katan manav ürünlerini keşfedin.', 'Ürünleri Keşfet', '#avantage-products', '/assets/tomato.jpg', 'olive'],
+        ['Haftalık', 'folder.', 'Kampanya dergisine göz atın.', 'Folder’ı Aç', marketUrl('dergi'), '/assets/market.jpg', 'blue'],
+        ['Sofranızın', 'vazgeçilmezleri.', 'Günlük mutfak ihtiyaçlarınız için mağazalarımıza uğrayın.', 'Ürünleri Keşfet', '#avantage-products', '/assets/bread.jpg', 'gold'],
+        ['Size en yakın', 'Avantage.', 'Mağazalarımızı ve adreslerini keşfedin.', 'Mağaza Bul', marketUrl('magazalar'), '/assets/market.jpg', 'green']
+      ].map(([title,accent,description,action,url,img,tone],i)=>`<article class="market-hero market-slide tone-${tone}" ${i ? 'hidden' : ''} aria-label="${i+1} / 5"><div class="market-hero-copy"><p class="eyebrow">AVANTAGE SÜPER MARKET</p><${i===0?'h1':'h2'}>${title}<br><em>${accent}</em></${i===0?'h1':'h2'}><p>${description}</p><div class="actions"><a class="button sun" href="${url}">${action} ${arrow}</a></div></div><img src="${img}" alt="" ${i?'loading="lazy"':'fetchpriority="high"'}></article>`).join('')}
     </div>
+    <div class="slider-controls"><button type="button" data-slide-step="-1" aria-label="Önceki slayt">‹</button><div class="slider-dots">${Array.from({length:5},(_,i)=>`<button type="button" data-slide-index="${i}" aria-label="Slayt ${i+1}" aria-current="${i===0}"></button>`).join('')}</div><button type="button" data-slide-step="1" aria-label="Sonraki slayt">›</button><button type="button" data-slide-play aria-label="Otomatik geçişi durdur">Ⅱ</button></div>
   </section>
-  <section class="wrap section">
-    <div class="section-title"><h2>Süper Market</h2></div>
-    <div class="market-directory">${marketLinks.map(([label, slug, description]) => `<a class="info-card" href="${marketUrl(slug)}"><h3>${label} ${arrow}</h3><p>${description}</p></a>`).join('')}</div>
-  </section>`,
+  <section class="wrap market-shortcuts" aria-label="Hızlı erişim">
+    ${[
+      ['Avantage Ürünleri','Ürün çeşitlerimizi keşfedin','#avantage-products','/assets/market.jpg','products'],
+      ['Folder','Haftalık kampanya dergisi',marketUrl('dergi'),'/assets/bread.jpg','folder'],
+      ['Mağazalarımız','Size en yakın Avantage',marketUrl('magazalar'),'/assets/market.jpg','stores']
+    ].map(([title,desc,url,img,key])=>`<a class="market-shortcut shortcut-${key}" href="${url}"><img src="${img}" alt="" loading="lazy"><div><h2>${title}</h2><p>${desc}</p><span class="shortcut-arrow">${arrow}</span></div></a>`).join('')}
+  </section>
+  ${current && products.length ? `<section class="wrap section current-offers"><div class="section-title"><div><p class="eyebrow">GÜNCEL REKLAM</p><h2>Haftanın fırsatları</h2><p>${dateRange}</p></div><a class="button primary" href="${marketUrl('kampanyalar')}">Tüm Fırsatlar ${arrow}</a></div><div class="products" id="home-offers"></div></section>` : ''}
+  <section class="wrap section" id="avantage-products"><div class="section-title"><h2>Avantage Ürünleri</h2></div><div class="market-directory">${[['Manav','/assets/tomato.jpg'],['Fırın','/assets/bread.jpg'],['Temel Gıda','/assets/oil.jpg']].map(([label,img])=>`<article class="info-card assortment-card"><img src="${img}" alt="" loading="lazy"><h3>${label}</h3></article>`).join('')}</div><p class="assortment-note">Ürün çeşitleri mağazaya göre değişebilir.</p></section>`,
     kampanyalar: `<section class="wrap section">
     <div class="section-title"><h1>Reklamdaki Ürünler</h1>${campaign ? `<p>${draft ? 'Taslak fiyatlar • ' : campaign.demo ? 'Örnek fiyatlar • ' : ''}${dateRange}</p>` : ''}</div>
     ${products.length ? `<div class="filters" aria-label="Ürün kategorileri">${categories.map(category => `<button type="button" data-category="${escaped(category)}" aria-pressed="${category === activeCategory}">${escaped(category)}</button>`).join('')}</div>
@@ -356,6 +361,20 @@ if (site === 'market') {
     }, { passive: false });
   }
   if (document.querySelector('#products')) renderProducts();
+  const homeOffers = document.querySelector('#home-offers');
+  if (homeOffers) homeOffers.innerHTML = products.slice(0,8).map(product => productCard(product)).join('');
+  const slider = document.querySelector('.market-slider');
+  if (slider) {
+    const slides = [...slider.querySelectorAll('.market-slide')], dots = [...slider.querySelectorAll('[data-slide-index]')];
+    const play = slider.querySelector('[data-slide-play]');
+    let index = 0, paused = matchMedia('(prefers-reduced-motion: reduce)').matches, timer;
+    function show(i) { index = (i + slides.length) % slides.length; slides.forEach((s,j)=>s.hidden=j!==index); dots.forEach((d,j)=>d.setAttribute('aria-current',String(j===index))); }
+    function schedule(){clearInterval(timer);if(!paused && !slider.matches(':hover') && !slider.contains(document.activeElement) && !document.hidden) timer=setInterval(()=>show(index+1),6500);}
+    function sync(){play.textContent=paused?'▶':'Ⅱ';play.setAttribute('aria-label',paused?'Otomatik geçişi başlat':'Otomatik geçişi durdur');schedule();}
+    slider.addEventListener('click',e=>{const step=e.target.closest('[data-slide-step]'),dot=e.target.closest('[data-slide-index]');if(step)show(index+Number(step.dataset.slideStep));if(dot)show(Number(dot.dataset.slideIndex));if(e.target.closest('[data-slide-play]')){paused=!paused;sync();}schedule();});
+    slider.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();show(index+(e.key==='ArrowRight'?1:-1));}});
+    ['mouseenter','mouseleave','focusin','focusout'].forEach(event=>slider.addEventListener(event,()=>setTimeout(schedule,0)));document.addEventListener('visibilitychange',schedule);sync();
+  }
   const book = document.querySelector('#book-page');
   if (book) initMagazine(book);
 
