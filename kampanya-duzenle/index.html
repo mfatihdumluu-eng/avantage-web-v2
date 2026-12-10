@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Kampanya Taslağı · Avantage</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/campaign.js"></script>
+  <script defer src="/editor.js"></script>
+</head>
+<body>
+  <header id="header"><div class="wrap header-inner"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true">a<span>.</span></span><span class="wordmark">avantage<span>.</span></span></a><a class="switch" href="/market/">Markete Dön <span class="arrow" aria-hidden="true"></span></a></div></header>
+  <main class="wrap section editor">
+    <div class="section-title"><h1>Kampanya Taslağı</h1></div>
+    <p class="section-copy">Derginin iç sayfalarını ve kampanyalı ürünleri hazırlayın. Ön ve arka kapak otomatik eklenir. Taslak önizlemesi bu sekmede açılır.</p>
+    <form id="campaign-form" class="entry-form">
+      <fieldset class="info-card editor-fields">
+        <legend>Kampanya Dönemi</legend>
+        <label>Başlangıç Tarihi<input name="start" type="date" required></label>
+        <label>Bitiş Tarihi<input name="end" type="date" required></label>
+        <label>Para Birimi<select name="currency"><option value="EUR">Avro</option><option value="TRY">Türk lirası</option><option value="GBP">İngiliz sterlini</option></select></label>
+      </fieldset>
+      <fieldset class="info-card">
+        <legend>Ürünler</legend><div class="editor-list" id="edit-products"></div>
+        <button type="button" class="button primary" id="add-product">Ürün Ekle +</button>
+      </fieldset>
+      <fieldset class="info-card">
+        <legend>Dergi Sayfaları</legend><div class="editor-list" id="edit-pages"></div>
+        <button type="button" class="button primary" id="add-page">Sayfa Ekle +</button>
+      </fieldset>
+      <div class="actions">
+        <button type="submit" class="button primary" value="preview">Taslağı Önizle <span class="arrow" aria-hidden="true"></span></button>
+        <button type="submit" class="button sun" value="download">Kampanya Dosyasını İndir</button>
+      </div>
+      <p role="status" id="editor-status"></p>
+    </form>
+  </main>
+</body>
+</html>

@@ -1,0 +1,422 @@
+const site = document.body.dataset.site;
+const main = document.querySelector('#main');
+const marketPage = document.body.dataset.page || 'home';
+const marketLinks = [
+  ['Kampanyalar', 'kampanyalar', 'Haftanın indirimli ürünlerini inceleyin.'],
+  ['Kampanya Dergisi', 'dergi', 'Güncel dergiyi sayfa sayfa çevirin.'],
+  ['Mağazalarımız', 'magazalar', 'Şube adreslerini ve telefonlarını bulun.'],
+  ['İş Başvurusu', 'kariyer', 'Avantage ekibine katılmak için başvurun.'],
+  ['Hakkımızda', 'hakkimizda', 'Misyonumuzu ve vizyonumuzu keşfedin.'],
+  ['İletişim', 'iletisim', 'Soru ve önerilerinizi iletin.']
+];
+const marketUrl = slug => `/market/${slug ? slug + '/' : ''}`;
+const legacyPage = location.hash.slice(1);
+if (site === 'market' && marketPage === 'home' && marketLinks.some(([, slug]) => slug === legacyPage)) {
+  location.replace(marketUrl(legacyPage) + location.search);
+}
+const arrow = '<span class="arrow" aria-hidden="true"></span>';
+const logo = '<span class="brand-mark" aria-hidden="true">a<span>.</span></span><span class="wordmark">avantage<span>.</span></span>';
+const brandArt = {
+  market: 'Alışveriş çantasında taze sebze, meyve ve ekmek',
+  doner: 'Taze sebzelerle hazırlanmış döner dürüm'
+};
+
+const header = document.querySelector('#header');
+header.innerHTML = `<div class="wrap header-inner">
+  <a class="brand" href="${site === 'market' ? marketUrl() : '/'}" aria-label="${site === 'market' ? 'Avantage Süper Market ana sayfa' : 'Avantage ana sayfa'}">${logo}</a>
+  ${site === 'market' ? `
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation">Menü <span aria-hidden="true">☰</span></button>
+    <nav id="navigation" aria-label="Süper Market menüsü">${marketLinks.map(([label, slug]) => `<a href="${marketUrl(slug)}" ${marketPage === slug ? 'aria-current="page"' : ''}>${label}</a>`).join('')}</nav>
+    <a class="switch" href="/doner/">Döner’e Geç ${arrow}</a>
+  ` : '<nav class="brand-nav" aria-label="Markalar"><a href="/market/">Süper Market</a><a href="/doner/">Döner</a></nav>'}
+</div>`;
+document.querySelector('.menu-toggle')?.addEventListener('click', event => {
+  const button = event.currentTarget;
+  button.setAttribute('aria-expanded', button.getAttribute('aria-expanded') === 'false');
+});
+document.querySelector('#navigation')?.addEventListener('click', () => {
+  document.querySelector('.menu-toggle').setAttribute('aria-expanded', 'false');
+});
+
+document.querySelector('#footer').innerHTML = `<div class="wrap footer-inner">
+  <a class="brand" href="/" aria-label="Avantage ana sayfa">${logo}</a>
+  <span>© ${new Date().getFullYear()} Avantage</span>
+  <div class="footer-links"><a href="/market/">Süper Market</a><a href="/doner/">Döner</a></div>
+</div>`;
+
+if (site === 'home') {
+  main.innerHTML = `<section class="gateway wrap">
+    <div class="gateway-intro">
+      <h1>Avantage’a<br><em>hoş geldiniz.</em></h1>
+      <p>Keşfetmek istediğiniz markayı seçin.</p>
+    </div>
+    <div class="brand-grid">
+      ${[
+        ['market', 'Süper Market', 'Haftalık fırsatlar, kampanya dergisi ve mağazalar.', 'Marketi Keşfet'],
+        ['doner', 'Döner', 'Menü ve restoran bilgileri.', 'Döner’e Git']
+      ].map(([key, title, caption, action]) => `<a class="brand-card ${key}" href="/${key}/">
+        <img src="/assets/${key}.jpg" alt="${brandArt[key]}" width="1200" height="800">
+        <div class="card-content"><p>AVANTAGE</p><h2>${title}</h2><p class="brand-description">${caption}</p><span class="card-action">${action} ${arrow}</span></div>
+      </a>`).join('')}
+    </div>
+  </section>`;
+}
+
+const escaped = value => String(value ?? '').replace(/[&<>"']/g, char => ({
+  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+})[char]);
+const branches = (window.branches ?? []).filter(branch => branch.business === site);
+function branchCard(branch) {
+  const town = `${branch.postcode} ${branch.city}`;
+  const mapQuery = encodeURIComponent(`${branch.street}, ${town}, Nederland`);
+  return `<article class="info-card branch-card">
+    <h3>${escaped(branch.name)}</h3>
+    <address>${escaped(branch.street)}<br>${escaped(town)}</address>
+    ${branch.phone ? `<a class="branch-phone" href="tel:${branch.phone.replace(/[^+\d]/g, '')}">${escaped(branch.phone)}</a>` : ''}
+    <a class="text-link" href="https://www.google.com/maps/search/?api=1&amp;query=${mapQuery}">Yol Tarifi Al ${arrow}</a>
+  </article>`;
+}
+
+if (site === 'doner') {
+  main.innerHTML = `<section class="wrap doner-page"><div class="doner-hero">
+    <img src="/assets/doner.jpg" alt="${brandArt.doner}">
+    <div><p class="eyebrow">AVANTAGE</p><h1>Döner</h1><p>Wielwijk, Dordrecht</p>
+      <a class="button cream" href="/">Marka Seçimine Dön ${arrow}</a></div>
+  </div></section>
+  <section class="wrap section">
+    <div class="section-title"><h2>Adres ve İletişim</h2></div>
+    <div class="info-grid">${branches.map(branchCard).join('')}</div>
+  </section>`;
+}
+
+if (site === 'market') {
+  const today = new Date();
+  const localDate = [today.getFullYear(), String(today.getMonth() + 1).padStart(2, '0'), String(today.getDate()).padStart(2, '0')].join('-');
+  const current = window.campaigns.filter(item => !item.demo && item.start <= localDate && item.end >= localDate)
+    .sort((a, b) => b.start.localeCompare(a.start))[0];
+  let draft;
+  if (new URLSearchParams(location.search).get('taslak') === '1') {
+    try { draft = JSON.parse(sessionStorage.getItem('avantage-campaign-preview')); } catch { draft = null; }
+  }
+  const campaign = draft ?? current ?? window.campaigns.find(item => item.demo);
+  const campaignLabel = draft ? 'KAMPANYA TASLAĞI' : campaign?.demo ? 'ÖRNEK KAMPANYA' : 'HAFTALIK KAMPANYA';
+  const products = campaign?.products ?? [];
+  const pages = campaign?.pages ?? [];
+  const categories = ['Tümü', ...new Set(products.map(product => product.category))];
+  const date = new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+  const dateRange = campaign ? date.formatRange(new Date(campaign.start), new Date(campaign.end)) : '';
+  const price = new Intl.NumberFormat('tr-TR', { style: 'currency', currency: campaign?.currency ?? 'EUR' });
+  let activeCategory = 'Tümü';
+  let previousProductButton;
+  const content = {
+    home: `<section class="wrap market-hero-wrap">
+    <div class="market-hero">
+      <div class="market-hero-copy">
+        ${campaign ? `<p class="eyebrow">${campaignLabel} <span>·</span> ${dateRange}</p>` : ''}
+        <h1>Haftanın fırsatları<br><em>Avantage’ta.</em></h1>
+        <p>Bu haftanın kampanyalı ürünlerini keşfedin veya güncel dergimize göz atın.</p>
+        <div class="actions"><a class="button sun" href="${marketUrl('kampanyalar')}">Kampanyalı Ürünleri Gör ${arrow}</a><a class="button line" href="${marketUrl('dergi')}">Dergiyi Aç ${arrow}</a></div>
+      </div>
+      <img src="/assets/market.jpg" width="1200" height="800" alt="${brandArt.market}">
+    </div>
+  </section>
+  <section class="wrap section">
+    <div class="section-title"><h2>Süper Market</h2></div>
+    <div class="market-directory">${marketLinks.map(([label, slug, description]) => `<a class="info-card" href="${marketUrl(slug)}"><h3>${label} ${arrow}</h3><p>${description}</p></a>`).join('')}</div>
+  </section>`,
+    kampanyalar: `<section class="wrap section">
+    <div class="section-title"><h1>Reklamdaki Ürünler</h1>${campaign ? `<p>${draft ? 'Taslak fiyatlar • ' : campaign.demo ? 'Örnek fiyatlar • ' : ''}${dateRange}</p>` : ''}</div>
+    ${products.length ? `<div class="filters" aria-label="Ürün kategorileri">${categories.map(category => `<button type="button" data-category="${escaped(category)}" aria-pressed="${category === activeCategory}">${escaped(category)}</button>`).join('')}</div>
+    <div class="products" id="products"></div>` : '<p>Güncel kampanya ürünleri burada yayımlanacak.</p>'}
+  </section>`,
+    dergi: `<section class="magazine-section"><div class="wrap section">
+    <div class="section-title"><h1>Kampanya Dergisi</h1>${campaign ? `<p>${dateRange}</p>` : ''}</div>
+    ${pages.length ? `<div class="magazine-shell">
+      <div class="book-stage" id="book-page" role="region" aria-label="Kampanya dergisi" tabindex="0">
+        <div class="book-slot is-left"></div>
+        <div class="book-slot is-right"></div>
+      </div>
+      <div class="page-controls">
+        <button type="button" id="previous-page" aria-label="Geri çevir"><span aria-hidden="true"></span></button>
+        <span id="page-status" aria-live="polite"></span>
+        <button type="button" id="next-page" aria-label="İleri çevir"><span aria-hidden="true"></span></button>
+      </div>
+    </div><div id="magazine-page-products"></div>` : '<p>Bir sonraki kampanya dergisi burada yayımlanacak.</p>'}
+  </div></section>`,
+    magazalar: `<section class="wrap section">
+    <div class="section-title"><h1>Mağazalarımız</h1></div>
+    <div class="branch-grid">${branches.map(branchCard).join('')}</div>
+  </section>`,
+    kariyer: `<section class="wrap section">
+    <div class="feature"><div><h1>Avantage’ta Kariyer</h1><p>Ekibimize katılmak için iş başvuru formunu inceleyin.</p></div><button class="button sun" type="button" data-form="career">İş Başvurusu Yap ${arrow}</button></div>
+  </section>`,
+    hakkimizda: `<section class="wrap section">
+    <div class="section-title"><h1>Hakkımızda</h1></div>
+    <p class="section-copy">Avantage Süper Market, günlük mutfak ihtiyaçlarından haftalık alışverişe kadar uzanan bir ürün seçkisini bir araya getirir.</p>
+    <div class="info-grid">
+      <article class="info-card"><h3>Misyonumuz</h3><p>Günlük alışverişi kolaylaştırmak, taze ürünleri ve haftalık fırsatları müşterilerimizle buluşturmak.</p></article>
+      <article class="info-card"><h3>Vizyonumuz</h3><p>Mağazalarımızın bulunduğu her mahallede ilk akla gelen alışveriş adreslerinden biri olmak.</p></article>
+    </div>
+  </section>`,
+    iletisim: `<section class="wrap section">
+    <div class="feature contact"><div><h1>İletişim</h1><p>Soru, öneri ve geri bildirimleriniz için iletişim formuna ulaşın.</p></div><button class="button primary" type="button" data-form="contact">Mesaj Yaz ${arrow}</button></div>
+  </section>`
+  };
+  main.innerHTML = `<div class="market-banner"><div class="wrap"><a href="${marketUrl()}"><span aria-hidden="true">✦</span> Avantage Süper Market</a><a href="${marketUrl('magazalar')}">Mağazalarımız ${arrow}</a></div></div>
+  ${content[marketPage]}
+  <dialog id="product-dialog" aria-labelledby="product-name">
+    <button class="close" type="button" aria-label="Ürün detayını kapat" data-close>×</button><div id="product-detail"></div>
+  </dialog>
+  <dialog id="form-dialog" aria-labelledby="form-title">
+    <button class="close" type="button" aria-label="Formu kapat" data-close>×</button><div id="form-body"></div>
+  </dialog>`;
+
+  const productCard = (product, extraClass = '') => `<button type="button" class="product ${extraClass}" data-product="${escaped(product.id)}">
+    <img src="${escaped(product.image)}" alt="" width="360" height="240" loading="lazy">
+    <span class="product-copy"><small>${escaped(product.unit)}</small><strong>${escaped(product.name)}</strong>
+    <span class="product-bottom"><b>${price.format(product.price)}</b>${arrow}</span></span>
+  </button>`;
+  function renderProducts() {
+    document.querySelector('#products').innerHTML = products
+      .filter(product => activeCategory === 'Tümü' || product.category === activeCategory)
+      .map(product => productCard(product)).join('');
+  }
+
+  function initMagazine(book) {
+    const slots = [...book.querySelectorAll('.book-slot')];
+    const previous = document.querySelector('#previous-page');
+    const next = document.querySelector('#next-page');
+    const status = document.querySelector('#page-status');
+    const pageProducts = document.querySelector('#magazine-page-products');
+    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    const label = draft ? 'TASLAK DERGİ' : campaign.demo ? 'ÖRNEK DERGİ' : 'AVANTAGE SÜPER MARKET';
+    const interiors = pages.map((page, index) => ({
+      ...page, kind: 'content', number: index + 1,
+      items: page.products.map(id => products.find(product => product.id === id)).filter(Boolean)
+    }));
+    // A physical leaf has two sides. An odd interior count needs a final blank side.
+    const bookPages = [null, { kind: 'front' }, ...interiors];
+    if (interiors.length % 2) bookPages.push({ kind: 'blank' });
+    bookPages.push({ kind: 'back' }, null);
+    const lastSpread = bookPages.length / 2 - 1;
+    let spread = 0;
+    let turning = false;
+
+    function sheetMarkup(page) {
+      if (!page) return '';
+      if (page.kind === 'front') {
+        return `<div class="magazine-page cover-front">
+          <img src="/assets/market.jpg" width="1200" height="800" alt="">
+          <div class="cover-copy"><p class="eyebrow">${label}</p>
+            <h2>Haftanın<br>fırsatları</h2><p>${dateRange}</p>
+            <button type="button" class="button sun cover-action" data-turn="1">Dergiyi Aç ${arrow}</button>
+          </div>
+        </div>`;
+      }
+      if (page.kind === 'back') {
+        return `<div class="magazine-page cover-back">
+          <div class="cover-copy"><p class="eyebrow">AVANTAGE SÜPER MARKET</p>
+            <h2>avantage.</h2><p>${dateRange}</p>
+            <a class="button sun cover-action" href="${marketUrl('magazalar')}">Mağazalarımız ${arrow}</a>
+          </div>
+        </div>`;
+      }
+      if (page.kind === 'blank') return '<div class="magazine-page blank-sheet" aria-hidden="true"></div>';
+      const color = /^#[0-9a-f]{6}$/i.test(page.color ?? '') ? page.color : '#e6edda';
+      return `<div class="magazine-page" style="background-color:${color}">
+        ${page.image
+          ? `<img class="magazine-image" src="${escaped(page.image)}" width="1080" height="1440" alt="${escaped(page.title)}">`
+          : `<div class="magazine-layout">
+            <div class="magazine-heading">
+              <p class="eyebrow">AVANTAGE SÜPER MARKET</p>
+              <h2>${escaped(page.title)}</h2>
+            </div>
+            <div class="magazine-products">${page.items.slice(0, 4).map(product => productCard(product)).join('')}</div>
+            <div class="magazine-imprint"><span>avantage.</span><span>${page.number}</span></div>
+          </div>`}
+      </div>`;
+    }
+
+    function renderSpread() {
+      const visible = bookPages.slice(spread * 2, spread * 2 + 2);
+      slots.forEach((slot, index) => { slot.innerHTML = sheetMarkup(visible[index]); });
+      const openPages = visible.filter(page => page?.kind === 'content');
+      const currentPages = openPages.map(page => page.number).join('–');
+      const descriptor = spread === 0 ? 'Ön kapak' : spread === lastSpread ? 'Arka kapak'
+        : `${openPages.length === 1 ? 'Sayfa' : 'Sayfalar'} ${currentPages} / ${interiors.length}`;
+      status.textContent = descriptor;
+
+      const all = new Map();
+      const extras = new Set();
+      openPages.forEach(page => {
+        page.items.forEach((product, index) => {
+          all.set(product.id, product);
+          if (page.image || index >= 4) extras.add(product.id);
+        });
+      });
+      pageProducts.innerHTML = all.size
+        ? `<section class="${extras.size ? '' : 'mobile-spread-products'}">
+          <h2>Bu Sayfalardaki Ürünler</h2>
+          <div class="products">${[...all.values()].map(product => productCard(product, extras.has(product.id) ? '' : 'mobile-spread-products')).join('')}</div>
+        </section>` : '';
+      previous.disabled = spread === 0;
+      next.disabled = spread === lastSpread;
+    }
+
+    function turn(direction) {
+      const target = spread + direction;
+      if (turning || target < 0 || target > lastSpread) return;
+
+      function commit() {
+        const focus = document.activeElement;
+        if (book.contains(focus) || pageProducts.contains(focus)) book.focus({ preventScroll: true });
+        spread = target;
+        renderSpread();
+        if (focus === previous && previous.disabled) next.focus({ preventScroll: true });
+        if (focus === next && next.disabled) previous.focus({ preventScroll: true });
+      }
+      if (reduceMotion.matches) {
+        commit();
+        return;
+      }
+
+      turning = true;
+      const forward = direction > 0;
+      const side = forward ? 1 : 0;
+      const moving = bookPages[spread * 2 + side];
+      const reverse = bookPages[target * 2 + 1 - side];
+      const uncovered = bookPages[target * 2 + side];
+      const outgoingSlot = slots[side];
+      const scene = document.createElement('div');
+      scene.className = `page-turn-scene ${forward ? 'is-right' : 'is-left'}`;
+      scene.setAttribute('aria-hidden', 'true');
+      scene.inert = true;
+      scene.innerHTML = `<div class="page-under">${sheetMarkup(uncovered)}</div>
+        <div class="page-leaf">
+          <div class="leaf-face">${sheetMarkup(moving)}</div>
+          <div class="leaf-face leaf-back">${sheetMarkup(reverse)}</div>
+        </div>`;
+      const flip = scene.querySelector('.page-leaf');
+      book.append(scene);
+      book.classList.add('is-turning');
+      if (outgoingSlot.contains(document.activeElement)) book.focus({ preventScroll: true });
+      outgoingSlot.classList.add('is-obscured');
+      // Keep the opposite page in place while the leaf reveals the page underneath.
+      const animation = flip.animate([
+        { transform: 'rotateY(0)' },
+        { transform: `rotateY(${forward ? -180 : 180}deg)` }
+      ], { duration: 620, easing: 'cubic-bezier(.27,.58,.35,1)', fill: 'forwards' });
+      function finishTurn() {
+        scene.remove();
+        outgoingSlot.classList.remove('is-obscured');
+        book.classList.remove('is-turning');
+        turning = false;
+        commit();
+      }
+      animation.onfinish = finishTurn;
+      animation.oncancel = finishTurn;
+    }
+
+    renderSpread();
+    previous.addEventListener('click', () => turn(-1));
+    next.addEventListener('click', () => turn(1));
+    function blockClicksWhileTurning(event) {
+      if (!turning) return;
+      event.preventDefault();
+      event.stopPropagation();
+    }
+    book.addEventListener('click', blockClicksWhileTurning, true);
+    pageProducts.addEventListener('click', blockClicksWhileTurning, true);
+    book.addEventListener('click', event => {
+      const action = event.target.closest('[data-turn]');
+      if (action) turn(Number(action.dataset.turn));
+    });
+    book.parentElement.addEventListener('keydown', event => {
+      if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+      event.preventDefault();
+      turn(event.key === 'ArrowRight' ? 1 : -1);
+    });
+    let touchStart;
+    book.addEventListener('touchcancel', () => { touchStart = undefined; });
+    book.addEventListener('touchstart', event => {
+      const touch = event.changedTouches[0];
+      touchStart = event.touches.length === 1 ? touch : undefined;
+    }, { passive: true });
+    book.addEventListener('touchend', event => {
+      const start = touchStart;
+      touchStart = undefined;
+      if (!start) return;
+      const touch = [...event.changedTouches].find(item => item.identifier === start.identifier);
+      if (!touch) return;
+      const dx = touch.clientX - start.clientX;
+      const dy = touch.clientY - start.clientY;
+      if (Math.abs(dx) <= 38 || Math.abs(dx) <= Math.abs(dy)) return;
+      if (event.cancelable) event.preventDefault();
+      turn(dx < 0 ? 1 : -1);
+    }, { passive: false });
+  }
+  if (document.querySelector('#products')) renderProducts();
+  const book = document.querySelector('#book-page');
+  if (book) initMagazine(book);
+
+  const productDialog = document.querySelector('#product-dialog');
+  const formDialog = document.querySelector('#form-dialog');
+  function openProduct(button) {
+    const product = products.find(item => item.id === button.dataset.product);
+    if (!product) return;
+    previousProductButton = button;
+    document.querySelector('#product-detail').innerHTML = `<img class="detail-image" src="${escaped(product.image)}" alt="">
+      <div class="dialog-copy"><p class="eyebrow">${escaped(product.category)} · ${escaped(product.unit)}</p>
+        <h2 id="product-name">${escaped(product.name)}</h2><p class="detail-price">${price.format(product.price)}</p>
+        <p>${draft ? 'Kampanya taslağı · ' : campaign.demo ? 'Örnek kampanya · ' : ''}${dateRange}</p>
+        ${product.availability ? `<p>${escaped(product.availability)}</p>` : ''}
+        <a class="button primary" data-store-link href="${marketUrl('magazalar')}">Mağazaları Gör ${arrow}</a></div>`;
+    productDialog.showModal();
+  }
+  function openForm(kind) {
+    const career = kind === 'career';
+    document.querySelector('#form-body').innerHTML = `<div class="dialog-copy">
+      <h2 id="form-title">${career ? 'İş Başvurusu' : 'İletişim Formu'}</h2>
+      <p class="form-note">Önizleme formu. Denemek için örnek bilgiler kullanabilirsiniz.</p>
+      <form class="entry-form">
+        <label>Ad Soyad<input name="name" autocomplete="name" required maxlength="120"></label>
+        <label>E-posta<input type="email" name="email" autocomplete="email" required maxlength="254"></label>
+        ${career ? `<label>Telefon<input type="tel" name="phone" autocomplete="tel" required maxlength="30"></label>
+          <label>Tercih Edilen Şube<select name="branch"><option value="">Şube seçin</option>${branches.map(branch => `<option value="${escaped(branch.name)}">${escaped(branch.name)}</option>`).join('')}</select></label>
+          <label>İlgilendiğiniz Pozisyon<input name="position" required maxlength="120"></label>` : ''}
+        <label>${career ? 'Ek Not (İsteğe Bağlı)' : 'Mesajınız'}<textarea name="message" rows="3" maxlength="2000" ${career ? '' : 'required'}></textarea></label>
+        <button class="button primary" type="submit">Formu Önizle ${arrow}</button>
+        <p class="form-status" role="status"></p>
+      </form></div>`;
+    formDialog.showModal();
+  }
+  formDialog.addEventListener('submit', event => {
+    event.preventDefault();
+    formDialog.querySelector('.form-status').textContent = 'Form doğrulandı. Bu önizlemede bilgiler gönderilmez.';
+  });
+  document.querySelectorAll('dialog').forEach(dialog => {
+    dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+    dialog.querySelector('[data-close]').addEventListener('click', () => dialog.close());
+  });
+  productDialog.addEventListener('close', () => {
+    if (!productDialog.dataset.storeLink) previousProductButton?.focus({ preventScroll: true });
+    delete productDialog.dataset.storeLink;
+  });
+  productDialog.addEventListener('click', event => {
+    if (!event.target.closest('[data-store-link]')) return;
+    productDialog.dataset.storeLink = 'true';
+    productDialog.close();
+  });
+  main.addEventListener('click', event => {
+    const filter = event.target.closest('[data-category]');
+    const product = event.target.closest('[data-product]');
+    const form = event.target.closest('[data-form]');
+    if (filter) {
+      activeCategory = filter.dataset.category;
+      main.querySelectorAll('[data-category]').forEach(button => button.setAttribute('aria-pressed', button === filter));
+      renderProducts();
+    }
+    if (product) openProduct(product);
+    if (form) openForm(form.dataset.form);
+  });
+}

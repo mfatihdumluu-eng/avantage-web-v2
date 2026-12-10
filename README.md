@@ -1,15 +1,24 @@
-# Avantage Web V2
+# Avantage
 
-Avantage Süper Market ve Avantage Döner için HTML, CSS ve JavaScript tabanlı bağımsız web projesi.
+Avantage Süper Market ve Avantage Döner için HTML, CSS ve JavaScript tabanlı bir site.
 
-## Yerel geliştirme
+## Yerelde açma
 
-Kaynak dosyaları depo köküne aktarıldıktan sonra `python3 -m http.server 3000 --bind 127.0.0.1` komutuyla çalıştırın. Tarayıcı: http://127.0.0.1:3000/.
+ZIP dosyasını çıkarın. Terminalde `avantage` klasörüne girip şu komutu çalıştırın:
 
-## Veritabanı
+```sh
+python3 -m http.server 3000 --bind 127.0.0.1
+```
 
-Bu proje için bağımsız Neon PostgreSQL veritabanı oluşturuldu. Uygulama henüz veritabanına bağlı değildir. Bağlantı yalnızca sunucu tarafında DATABASE_URL ortam değişkeni ile yapılandırılmalıdır. Diğer Avantage projelerinin veritabanlarını kullanmayın. Gerçek bağlantı bilgilerini GitHub'a eklemeyin.
+Ardından tarayıcıda http://127.0.0.1:3000/ adresini açın. Bağlantılar site köküne göre çalışır.
 
-## Durum
+## Proje dosyaları
 
-Kaynak dosyalarının ilk yüklemesi bekleniyor. İletişim ve kariyer formları mevcut kaynakta önizleme amaçlıdır.
+- `index.html`, `market/`, `doner/` — marka seçimi ve ayrı site sayfaları.
+- `app.js` ve `style.css` — arayüz, ürün detayları, çift sayfalı dergi ve stiller.
+- `campaign.js` — örnek kampanya, ürünler, fiyatlar ve dergi sayfaları.
+- `branches.js` — market ve Döner şubelerinin adres ve telefonları.
+- `kampanya-duzenle/` ve `editor.js` — kampanya taslağı hazırlama ve önizleme. Dergi sayfası görselleri 1080 × 1440 piksel olmalıdır.
+- `assets/` — sitede kullanılan görseller.
+
+İletişim ve iş başvurusu formları önizleme amaçlıdır. Yazı tipleri Google Fonts üzerinden yüklenir ve bağlantı yoksa sistem yazı tipleri kullanılır.
