@@ -94,11 +94,13 @@ if (site === 'market') {
   const localDate = new Intl.DateTimeFormat('sv-SE', {timeZone:'Europe/Amsterdam',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
   const current = window.campaigns.filter(item => !item.demo && item.start <= localDate && item.end >= localDate)
     .sort((a, b) => b.start.localeCompare(a.start))[0];
+  const upcoming = window.campaigns.filter(item => !item.demo && item.start > localDate).sort((a,b)=>a.start.localeCompare(b.start))[0];
+  const homeCampaign = current ?? upcoming;
   let draft;
   if (new URLSearchParams(location.search).get('taslak') === '1') {
     try { draft = JSON.parse(sessionStorage.getItem('avantage-campaign-preview')); } catch { draft = null; }
   }
-  const campaign = marketPage === 'home' ? current : (draft ?? current ?? window.campaigns.find(item => item.demo));
+  const campaign = marketPage === 'home' ? homeCampaign : (draft ?? current ?? window.campaigns.find(item => item.demo));
   const campaignLabel = draft ? 'KAMPANYA TASLAĞI' : campaign?.demo ? 'ÖRNEK KAMPANYA' : 'HAFTALIK KAMPANYA';
   const products = campaign?.products ?? [];
   const pages = campaign?.pages ?? [];
@@ -127,8 +129,8 @@ if (site === 'market') {
     <a class="market-shortcut shortcut-stores" href="${marketUrl('magazalar')}"><div class="shortcut-visual store-visual"><div class="city-board"><span>AVANTAGE</span><strong>${branches.length}</strong><small>MAĞAZA</small><p>${[...new Set(branches.map(b=>b.city))].map(escaped).join(" · ")}</p></div></div><div class="shortcut-caption"><div><h2>Mağazalarımız</h2><p>Şehrindeki mağazayı bul</p></div><span class="shortcut-arrow">${arrow}</span></div></a>
   </section>
   <section class="wrap section home-weekly" aria-labelledby="weekly-title">
-    <div class="section-title"><div><h2 id="weekly-title">Haftanın fırsatları</h2></div>${current ? `<a class="button primary" href="${marketUrl('kampanyalar')}">Tüm fırsatlar ${arrow}</a>` : ''}</div>
-    ${current?.products?.length ? `<p class="offer-period">${dateRange}</p><div class="products" id="home-offers"></div>` : `<div class="weekly-empty"><div><h3>Yeni folder çok yakında</h3><p>Yeni haftanın fırsatlarını burada keşfedin.</p></div><a class="text-link" href="${marketUrl('dergi')}">Folder ${arrow}</a></div>`}
+    <div class="section-title"><div><h2 id="weekly-title">${current ? 'Haftanın fırsatları' : upcoming ? 'Gelecek kampanya' : 'Haftanın fırsatları'}</h2>${homeCampaign ? `<p class="offer-period">${dateRange} · ${current ? 'Geçerli kampanya' : 'Yakında başlayacak'}</p>` : ''}</div>${current ? `<a class="button primary" href="${marketUrl('kampanyalar')}">Tüm fırsatlar ${arrow}</a>` : ''}</div>
+    ${homeCampaign?.products?.length ? `<div class="products" id="home-offers"></div>` : `<div class="weekly-empty"><div><h3>Yeni folder çok yakında</h3><p>Yeni haftanın fırsatlarını burada keşfedin.</p></div><a class="text-link" href="${marketUrl('dergi')}">Folder ${arrow}</a></div>`}
   </section>
   <section class="home-departments" id="avantage-products"><div class="wrap section">
     <div class="section-title"><div><h2>Reyonlarımızı keşfedin</h2><p>Günlük alışverişiniz için farklı ürün grupları.</p></div></div>
@@ -186,7 +188,7 @@ if (site === 'market') {
   </dialog>`;
 
   const productCard = (product, extraClass = '') => `<button type="button" class="product ${extraClass}" data-product="${escaped(product.id)}">
-    <img src="${escaped(product.image)}" alt="" width="360" height="240" loading="lazy">
+    ${product.image ? `<img src="${escaped(product.image)}" alt="" width="360" height="240" loading="lazy">` : `<span class="promo-photo-missing" aria-hidden="true">${escaped(product.category)}</span>`}
     <span class="product-copy"><small>${escaped(product.unit)}</small><strong>${escaped(product.name)}</strong>
     <span class="product-bottom"><b>${price.format(product.price)}</b>${arrow}</span></span>
   </button>`;
@@ -371,7 +373,7 @@ if (site === 'market') {
   }
   if (document.querySelector('#products')) renderProducts();
   const homeOffers = document.querySelector('#home-offers');
-  if (homeOffers) homeOffers.innerHTML = products.slice(0,8).map(product => productCard(product)).join('');
+  if (homeOffers) homeOffers.innerHTML = products.slice(0,20).map(product => productCard(product,'home-promo')).join('');
   const storeInput = document.querySelector('#home-city'), storeResults = document.querySelector('#home-store-results');
   if (storeInput && storeResults) {
     const normalize = value => String(value).toLocaleLowerCase('nl-NL').replace(/\\s+/g,'');
@@ -403,10 +405,10 @@ if (site === 'market') {
     const product = products.find(item => item.id === button.dataset.product);
     if (!product) return;
     previousProductButton = button;
-    document.querySelector('#product-detail').innerHTML = `<img class="detail-image" src="${escaped(product.image)}" alt="">
+    document.querySelector('#product-detail').innerHTML = `${product.image ? `<img class="detail-image" src="${escaped(product.image)}" alt="">` : ''}
       <div class="dialog-copy"><p class="eyebrow">${escaped(product.category)} · ${escaped(product.unit)}</p>
         <h2 id="product-name">${escaped(product.name)}</h2><p class="detail-price">${price.format(product.price)}</p>
-        <p>${draft ? 'Kampanya taslağı · ' : campaign.demo ? 'Örnek kampanya · ' : ''}${dateRange}</p>
+        <p>${draft ? 'Kampanya taslağı · ' : campaign.demo ? 'Örnek kampanya · ' : campaign.start > localDate ? 'Yakında başlayacak kampanya · ' : ''}${dateRange}</p>
         ${product.availability ? `<p>${escaped(product.availability)}</p>` : ''}
         <a class="button primary" data-store-link href="${marketUrl('magazalar')}">Mağazaları Gör ${arrow}</a></div>`;
     productDialog.showModal();
