@@ -64,37 +64,3 @@ body.retail-home{--paper:#fff;--white:#fff;--ink:#252323;--muted:#6c6262;--green
 @media(max-width:860px){.retail-home .market-shortcuts{width:calc(100% - 36px);gap:12px}.retail-home .market-shortcut{grid-template-rows:minmax(0,1fr) 65px}.retail-home .shortcut-caption{height:65px;padding:10px}}
 @media(max-width:590px){.retail-home .market-shortcuts{width:calc(100% - 28px);gap:7px}.retail-home .market-shortcut{grid-template-rows:minmax(0,1fr) 42px;border-radius:7px}.retail-home .shortcut-caption{height:42px;padding:6px}.retail-home .shortcut-caption h2{font-size:clamp(10px,3vw,14px)}.retail-home .city-board strong{font-size:32px}}
 @media(prefers-reduced-motion:reduce){.retail-home .market-shortcut:hover{transform:none}}
-
-/* V21 approved product card design. Scoped away from the magazine. */
-.av-retail-card{display:flex;flex-direction:column;min-width:0;height:100%;padding:12px;background:#fffdf9;border:1px solid #e8dfd8;border-radius:13px;box-shadow:0 3px 9px #50251a0a;transition:transform .2s,border-color .2s,box-shadow .2s;overflow:hidden}
-.av-retail-card:hover,.av-retail-card:focus-within{border-color:#b71427;box-shadow:0 8px 19px #8e17221c;transform:translateY(-3px)}
-.av-retail-detail{display:flex;flex-direction:column;align-items:stretch;flex:1;min-width:0;text-align:left;background:none;border:0;padding:0;color:#33201e;cursor:pointer;font:inherit}
-.av-card-top{display:flex;justify-content:space-between;align-items:center;gap:4px;min-height:27px}
-.av-category{font-size:10px;font-weight:800;line-height:1.3;color:#8f1722;background:#fae8e2;border-radius:20px;padding:5px 8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.av-actie{font-size:12px;font-weight:900;color:#fff;background:#b71427;border-radius:4px;padding:5px 9px;transform:rotate(-5deg);flex-shrink:0;box-shadow:0 2px 3px #0001}
-.av-card-image{height:clamp(100px,12vw,172px);display:block;position:relative;margin:8px 0 12px;overflow:hidden;background:white;border-radius:7px}.av-card-image img{width:100%;height:100%;object-fit:contain;display:block;transition:transform .25s}.av-retail-card:hover .av-card-image img{transform:scale(1.045)}.av-card-image small{position:absolute;bottom:4px;right:4px;color:#625b57;background:#fffffff0;font-size:9px;padding:3px 5px;border-radius:3px}
-.av-card-name{font-size:clamp(14px,1.3vw,19px);font-weight:850;line-height:1.2;min-height:2.4em;letter-spacing:-.025em}.av-card-unit{font-size:12px;color:#6b625e;margin:3px 0 9px}.av-card-prices{display:flex;align-items:center;gap:8px;justify-content:space-between;min-height:48px;margin-top:auto;margin-bottom:10px}.av-card-prices>strong{font-size:clamp(23px,2.4vw,36px);font-weight:900;color:#b71427;line-height:1;letter-spacing:-.065em;white-space:nowrap}.av-bulk{display:flex;flex-direction:column;border-left:1px solid #e4d8d1;padding-left:8px;gap:3px;min-width:0}.av-bulk small{font-size:10px;color:#49332e}.av-bulk b{font-size:14px;color:#b71427;white-space:nowrap}
-.av-card-add{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;border:0;border-radius:7px;min-height:37px;padding:8px 5px;background:#a70e20;color:#fff;font:800 12px/1.3 system-ui;cursor:pointer;margin-top:auto;transition:background .2s}.av-card-add:hover{background:#7d101c}.av-card-add svg{width:19px;height:19px;flex-shrink:0}
-@media(max-width:520px){.av-retail-card{padding:9px;border-radius:9px}.av-card-prices{gap:4px}.av-bulk{padding-left:5px}.av-bulk b{font-size:11px}.av-category{font-size:9px;padding:4px}.av-actie{font-size:10px;padding:4px 6px}.av-card-add{font-size:11px}}
-@media(prefers-reduced-motion:reduce){.av-retail-card:hover{transform:none}}
-
-/* V22 reference card layout — no global changes */
-.av-retail-card.av-reference-card{box-sizing:border-box;padding:12px 13px 10px;border:1px solid #e8ded6;border-radius:12px;background:#fffdfa;box-shadow:0 4px 10px #43251c12;display:grid;grid-template-rows:1fr auto;min-width:0;gap:8px}
-.av-reference-card .av-retail-detail{display:grid;grid-template-rows:28px 132px minmax(22px,auto) 19px 48px;align-content:space-between;gap:2px;min-width:0}
-.av-reference-card .av-card-top{position:relative;min-height:28px;align-items:start}
-.av-reference-card .av-category{background:#fbeee8;color:#8c1821;padding:5px 9px;border-radius:16px;font-size:10px;font-weight:700}
-.av-reference-card .av-actie{margin-right:-3px;margin-top:-3px;transform:rotate(-7deg);border-radius:3px;padding:7px 10px;background:#ae1423;font-size:12px;line-height:1;font-weight:900}
-.av-reference-card .av-card-image{height:132px;margin:0;background:#fff;border-radius:4px;display:block}
-.av-reference-card .av-card-image img{object-fit:contain;width:100%;height:100%}
-.av-reference-card .av-card-name{font:800 16px/1.2 Manrope,system-ui,sans-serif;letter-spacing:-.03em;min-height:0;display:block}
-.av-reference-card .av-card-unit{font-size:12px;color:#62564f;margin:0;line-height:1.4}
-.av-reference-card .av-card-prices{margin:0;min-height:48px;align-items:center;gap:8px;justify-content:space-between}
-.av-reference-card .av-card-prices>strong{font:900 clamp(25px,2.4vw,36px)/1 Manrope,system-ui,sans-serif;letter-spacing:-.065em;color:#a90d20}
-.av-reference-card .av-card-prices>strong>span{font-size:.77em;letter-spacing:0}
-.av-reference-card .av-bulk{padding-left:9px;border-left:1px solid #d5c9c1;gap:2px}.av-reference-card .av-bulk small{display:flex;gap:4px;align-items:center;font-size:11px}.av-reference-card .av-bulk svg{width:16px;height:16px;flex-shrink:0}.av-reference-card .av-bulk b{font-size:15px;font-weight:850}
-.av-reference-card .av-card-add{height:34px;min-height:34px;border-radius:6px;font-size:12px;background:#a60c1e;padding:5px}
-.av-reference-card:hover{border-color:#b71427;box-shadow:0 5px 14px #9f102d25;transform:translateY(-3px)}
-.retail-home #home-offers,body[data-page=kampanyalar] #products{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:stretch}
-@media(min-width:1200px){.av-reference-card .av-retail-detail{grid-template-rows:30px 160px minmax(23px,auto) 20px 52px}.av-reference-card .av-card-image{height:160px}.av-reference-card .av-card-name{font-size:19px}}
-@media(max-width:1000px){.retail-home #home-offers,body[data-page=kampanyalar] #products{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:650px){.retail-home #home-offers,body[data-page=kampanyalar] #products{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.av-reference-card{padding:9px!important}.av-reference-card .av-retail-detail{grid-template-rows:26px 105px minmax(32px,auto) 17px 42px}.av-reference-card .av-card-image{height:105px}.av-reference-card .av-card-name{font-size:14px}.av-reference-card .av-card-prices>strong{font-size:25px}.av-reference-card .av-bulk b{font-size:12px}.av-reference-card .av-bulk small{font-size:9px}.av-reference-card .av-category{font-size:9px;padding:4px 6px}.av-reference-card .av-actie{font-size:10px;padding:6px}}
