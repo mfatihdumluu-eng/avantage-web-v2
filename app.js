@@ -194,10 +194,18 @@ if (site === 'market') {
     <span class="product-copy"><small>${escaped(product.unit)}</small><strong>${escaped(product.name)}</strong>
     <span class="product-bottom"><b>${price.format(product.price)}</b>${arrow}</span></span>
   </button>`;
+  // V21 approved retail card; magazine retains original productCard.
+  function retailCard(p){
+    const labels={Vlees:'Et ürünleri',Sucuk:'Şarküteri',Zuivel:'Süt ürünleri',Diepvries:'Dondurulmuş','Temel Gıda':'Temel gıda'};
+    const images={Vlees:'/assets/market.jpg',Sucuk:'/assets/pepper.jpg',Zuivel:'/assets/bread.jpg',Diepvries:'/assets/orange.jpg','Temel Gıda':'/assets/oil.jpg'};
+    const category=['kippendijen','kipdrumsticks'].includes(p.id)?'Tavuk ürünleri':labels[p.category]||p.category;
+    const bulk=p.availability?.match(/^(.*?)\s*€\s*(.+)$/);
+    return `<article class="av-retail-card"><button type="button" class="av-retail-detail" data-product="${escaped(p.id)}"><span class="av-card-top"><span class="av-category">${escaped(category)}</span><span class="av-actie">${campaign.demo?'ÖRNEK':'ACTIE'}</span></span><span class="av-card-image"><img src="${escaped(p.image||images[p.category]||'/assets/market.jpg')}" alt="${escaped(p.image?p.name:'Temsili görsel')}" loading="lazy">${p.image?'':'<small>Temsili görsel</small>'}</span><span class="av-card-name">${escaped(p.name)}</span><span class="av-card-unit">${escaped(p.unit)}</span><span class="av-card-prices"><strong>${price.format(p.price)}</strong>${bulk?`<span class="av-bulk"><small>□ ${escaped(bulk[1])}</small><b>€ ${escaped(bulk[2])}</b></span>`:p.availability?`<span class="av-bulk"><small>${escaped(p.availability)}</small></span>`:''}</span></button>${!campaign.demo&&!draft?`<button class="av-card-add" type="button" data-card-add="${escaped(p.id)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 9h18l-3 11H6L3 9zm5 0 4-6 4 6M9 12v5m6-5v5"/></svg><span>Listeye ekle</span></button>`:`<button class="av-card-add" type="button" data-product="${escaped(p.id)}">Ürünü incele →</button>`}</article>`;
+  }
   function renderProducts() {
     document.querySelector('#products').innerHTML = products
       .filter(product => activeCategory === 'Tümü' || product.category === activeCategory)
-      .map(product => productCard(product)).join('');
+      .map(product => retailCard(product)).join('');
   }
 
   function initMagazine(book) {
@@ -384,7 +392,7 @@ if (site === 'market') {
     const previewImages={Vlees:'/assets/market.jpg',Sucuk:'/assets/pepper.jpg',Zuivel:'/assets/bread.jpg',Diepvries:'/assets/orange.jpg','Temel Gıda':'/assets/oil.jpg'};
     function renderHomeOffers(category='Tümü'){
       const visible=featured.filter(p=>category==='Tümü'||p.category===category);
-      homeOffers.innerHTML=visible.map(p=>`<button type="button" class="product home-promo" data-product="${escaped(p.id)}"><span class="offer-card-top"><span class="offer-category">${escaped(names[p.category]||p.category)}</span><span class="offer-tag">ACTIE</span></span>${p.image?`<img src="${escaped(p.image)}" alt="" width="360" height="240" loading="lazy">`:`<span class="offer-preview-image"><img src="${escaped(previewImages[p.category] || '/assets/market.jpg')}" alt="" width="360" height="240" loading="lazy"><small>Temsili görsel</small></span>`}<span class="product-copy"><strong>${escaped(p.name)}</strong><small>${escaped(p.unit)}</small><span class="product-bottom"><b><span class="offer-euro">€</span> ${nlPrice.format(p.price)}</b>${arrow}</span>${p.availability?`<span class="offer-bulk">${escaped(p.availability)}</span>`:''}</span></button>`).join('');
+      homeOffers.innerHTML=visible.map(retailCard).join('');
       count.textContent=visible.length+' ürün';
     }
     filters.addEventListener('click',e=>{const btn=e.target.closest('[data-home-filter]');if(!btn)return;filters.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));renderHomeOffers(btn.dataset.homeFilter);});
@@ -485,6 +493,7 @@ if (site === 'market') {
     productDialog.close();
   });
   main.addEventListener('click', event => {
+    const add=event.target.closest('[data-card-add]');if(add){const p=products.find(x=>x.id===add.dataset.cardAdd);if(p){addToList(p);const label=add.querySelector('span');if(label){label.textContent='✓ Listeye eklendi';clearTimeout(add._reset);add._reset=setTimeout(()=>{label.textContent='Listeye ekle';},1400);}}return;}
     const filter = event.target.closest('[data-category]');
     const product = event.target.closest('[data-product]');
     const form = event.target.closest('[data-form]');
