@@ -9,7 +9,7 @@
 .av24-tag,.av24-photo-tag,.av24-body-tag{background:#fae5de;color:#7e101c;border-radius:30px;font:700 12px/1.2 system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:5px 11px}
 .av24-ribbon{background:linear-gradient(160deg,#d12232,#aa0716);color:#fff;border-radius:4px;font:900 clamp(11px,6.4cqw,18px)/1 system-ui,sans-serif;letter-spacing:-.04em;padding:6px 10px;transform:rotate(-7deg);margin-right:-3px;margin-top:-3px;box-shadow:0 2px 3px #66141e24;flex-shrink:0}
 .av24-product-photo{position:relative;display:grid;place-items:center;overflow:hidden;height:clamp(83px,48cqw,170px);width:100%;margin:1px 0 6px;background:#fcf7f1;border-radius:5px}
-.av24-product-photo>img{width:100%;height:100%;display:block;object-fit:contain;mix-blend-mode:multiply}
+.av24-product-photo>img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain;object-position:center;mix-blend-mode:multiply}
 .av24-crop{display:block;width:100%;aspect-ratio:8/5;background-image:url('/assets/av24-reference.svg');background-size:400% 200%;background-repeat:no-repeat;transition:transform .25s}
 .av24-product-photo .av24-crop{position:absolute;top:50%;transform:translateY(-50%);mix-blend-mode:multiply}
 .av24-crop-0{background-position:0 0}.av24-crop-1{background-position:33.333333% 0}.av24-crop-2{background-position:66.666667% 0}.av24-crop-3{background-position:100% 0}.av24-crop-4{background-position:0 100%}.av24-crop-5{background-position:33.333333% 100%}.av24-crop-6{background-position:66.666667% 100%}
