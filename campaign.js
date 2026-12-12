@@ -27,7 +27,8 @@ window.campaigns.push({
       "unit": "1 kg",
       "category": "Vlees",
       "price": 4.49,
-      "availability": "10 kg € 39,99"
+      "availability": "10 kg € 39,99",
+      "image": "/assets/campaign-2026-12-12/kippendijen.webp"
     },
     {
       "id": "kipdrumsticks",
@@ -35,133 +36,152 @@ window.campaigns.push({
       "unit": "1 kg",
       "category": "Vlees",
       "price": 1.99,
-      "availability": "10 kg € 19,99"
+      "availability": "10 kg € 19,99",
+      "image": "/assets/campaign-2026-12-12/kipdrumsticks.webp"
     },
     {
       "id": "rundergehakt",
       "name": "Rundergehakt",
       "unit": "1 kg",
       "category": "Vlees",
-      "price": 8.99
+      "price": 8.99,
+      "image": "/assets/campaign-2026-12-12/rundergehakt.webp"
     },
     {
       "id": "kalfvlees",
       "name": "Kalfvlees met bot",
       "unit": "1 kg",
       "category": "Vlees",
-      "price": 8.99
+      "price": 8.99,
+      "image": "/assets/campaign-2026-12-12/kalfvlees.webp"
     },
     {
       "id": "cumhuriyet",
       "name": "Cumhuriyet knoflookworst",
       "unit": "1 kg",
       "category": "Sucuk",
-      "price": 13.99
+      "price": 13.99,
+      "image": "/assets/campaign-2026-12-12/cumhuriyet.webp"
     },
     {
       "id": "solen",
       "name": "Solen knoflookworst",
       "unit": "1 kg",
       "category": "Sucuk",
-      "price": 4.99
+      "price": 4.99,
+      "image": "/assets/campaign-2026-12-12/solen.webp"
     },
     {
       "id": "sutdiyari",
       "name": "Sutdiyari fetakaas 55%",
       "unit": "800 g",
       "category": "Zuivel",
-      "price": 5.99
+      "price": 5.99,
+      "image": "/assets/campaign-2026-12-12/sutdiyari.webp"
     },
     {
       "id": "piknik60",
       "name": "Piknik fetakaas 60%",
       "unit": "800 g",
       "category": "Zuivel",
-      "price": 4.99
+      "price": 4.99,
+      "image": "/assets/campaign-2026-12-12/piknik60.webp"
     },
     {
       "id": "safak",
       "name": "Safak Goudse kaas",
       "unit": "700 g",
       "category": "Zuivel",
-      "price": 3.49
+      "price": 3.49,
+      "image": "/assets/campaign-2026-12-12/safak.webp"
     },
     {
       "id": "goreme",
       "name": "Goreme ayran",
       "unit": "10 stuks",
       "category": "Zuivel",
-      "price": 2.99
+      "price": 2.99,
+      "image": "/assets/campaign-2026-12-12/goreme.webp"
     },
     {
       "id": "bami",
       "name": "Beypilic bamischijven",
       "unit": "320 g",
       "category": "Diepvries",
-      "price": 3.99
+      "price": 3.99,
+      "image": "/assets/campaign-2026-12-12/bami.webp"
     },
     {
       "id": "kipsate",
       "name": "Beypilic kipsaté",
       "unit": "130 g",
       "category": "Diepvries",
-      "price": 1.49
+      "price": 1.49,
+      "image": "/assets/campaign-2026-12-12/kipsate.webp"
     },
     {
       "id": "iclikofte",
       "name": "Beypilic icli kofte",
       "unit": "600 g",
       "category": "Diepvries",
-      "price": 4.99
+      "price": 4.99,
+      "image": "/assets/campaign-2026-12-12/iclikofte.webp"
     },
     {
       "id": "cizbiz",
       "name": "Beypilic cizbiz kofte",
       "unit": "500 g",
       "category": "Diepvries",
-      "price": 4.99
+      "price": 4.99,
+      "image": "/assets/campaign-2026-12-12/cizbiz.webp"
     },
     {
       "id": "ecofrost",
       "name": "Ecofrost friet",
       "unit": "1 kg",
       "category": "Diepvries",
-      "price": 1.99
+      "price": 1.99,
+      "image": "/assets/campaign-2026-12-12/ecofrost.webp"
     },
     {
       "id": "zeevruchten",
       "name": "Zeevruchten mix",
       "unit": "450 g",
       "category": "Diepvries",
-      "price": 4.49
+      "price": 4.49,
+      "image": "/assets/campaign-2026-12-12/zeevruchten.webp"
     },
     {
       "id": "panga",
       "name": "Pangasteak",
       "unit": "1 kg",
       "category": "Diepvries",
-      "price": 3.99
+      "price": 3.99,
+      "image": "/assets/campaign-2026-12-12/panga.webp"
     },
     {
       "id": "ece",
       "name": "ECE Tosya rijst",
       "unit": "5 kg",
       "category": "Temel Gıda",
-      "price": 6.99
+      "price": 6.99,
+      "image": "/assets/campaign-2026-12-12/ece.webp"
     },
     {
       "id": "zine",
       "name": "Zine basmati rijst",
       "unit": "4,5 kg",
       "category": "Temel Gıda",
-      "price": 7.49
+      "price": 7.49,
+      "image": "/assets/campaign-2026-12-12/zine.webp"
     },
     {
       "id": "babylon",
       "name": "Babylon basmati rijst",
       "unit": "4,5 kg",
       "category": "Temel Gıda",
-      "price": 8.49
+      "price": 8.49,
+      "image": "/assets/campaign-2026-12-12/babylon.webp"
     }
   ],
   "pages": [
