@@ -1,0 +1,82 @@
+/* V37 market homepage, own-brand catalogue and reliable responsive dialogs. */
+body[data-site=market] #product-dialog,body[data-site=market] #form-dialog{position:fixed;inset:0;margin:auto;box-sizing:border-box;max-width:calc(100% - 24px);max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain;border:1px solid #e8ddd3;border-radius:16px;background:#fff;color:#302526;scrollbar-width:thin}
+body[data-site=market] #product-dialog{width:min(820px,calc(100% - 24px))}
+body[data-site=market] #form-dialog{width:min(560px,calc(100% - 24px))}
+body[data-site=market] #product-dialog #product-detail{grid-template-columns:minmax(0,45fr) minmax(0,55fr);min-width:0}
+body[data-site=market] #product-dialog .dialog-copy,body[data-site=market] #product-dialog .av-detail-photo{min-width:0;box-sizing:border-box}
+body[data-site=market] #product-dialog .dialog-copy{overflow-wrap:anywhere;align-items:stretch;padding:46px 24px 24px}
+body[data-site=market] #product-dialog .dialog-copy>.button{width:100%;min-width:0;white-space:normal;justify-content:center;text-align:center;box-sizing:border-box}
+body[data-site=market] #product-dialog .detail-price{color:#b71427}
+body[data-site=market] #product-dialog [data-close],body[data-site=market] #form-dialog [data-close]{position:sticky;top:10px;display:grid;place-items:center;z-index:5;width:36px;height:36px;border-radius:50%;border:1px solid #e8ddd3;background:#fff;margin:10px 10px -46px auto;padding:0;box-shadow:0 2px 6px #30252616;cursor:pointer}
+body[data-site=market] #form-dialog .dialog-copy{padding:42px 25px 24px;min-width:0;display:grid;gap:14px}
+body[data-site=market] #form-dialog .dialog-copy h2{margin:0;padding:0;color:#302526;font-size:clamp(23px,4vw,32px);line-height:1.2}
+body[data-site=market] #form-dialog .entry-form{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;min-width:0}
+body[data-site=market] #form-dialog .entry-form label{display:grid;gap:6px;min-width:0;font-size:14px;color:#302526}
+body[data-site=market] #form-dialog .entry-form input,body[data-site=market] #form-dialog .entry-form select,body[data-site=market] #form-dialog .entry-form textarea{box-sizing:border-box;width:100%;min-width:0;max-width:100%;border:1px solid #dcd1cd;background:white;border-radius:8px;padding:11px 12px;color:#302526;font:inherit}
+body[data-site=market] #form-dialog .entry-form textarea{resize:vertical;min-height:100px}
+body[data-site=market] #form-dialog .entry-form .button{width:100%;justify-content:center;min-height:44px;background:#b71427;color:white}
+body[data-site=market] #product-dialog .av36-alternatives{min-width:0;box-sizing:border-box}
+body[data-site=market] #product-dialog .av36-alt-card{min-width:0;overflow-wrap:anywhere}
+body[data-site=market] #product-dialog .av36-alt-card strong{white-space:normal}
+body[data-site=market] #navigation a{white-space:nowrap}
+.retail-home .market-shortcuts{width:min(1200px,calc(100% - 64px));grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.retail-home .shortcut-recipes .shortcut-visual{background:#fcf7f1}
+.retail-home .shortcut-recipes .av24-crop{width:100%;height:100%;aspect-ratio:auto;background-size:400% 200%}
+.retail-home .av37-home-section{padding-block:32px}
+.av37-section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:20px;flex-wrap:wrap}
+.av37-section-head h2,.av37-section h2{font-size:clamp(24px,3.3vw,38px);line-height:1.13;color:#302526;letter-spacing:-.04em;margin:0}
+.av37-kicker{color:#881422;font-weight:800;font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}
+.av37-link{display:inline-flex;align-items:center;gap:10px;color:#881422;font-weight:750;text-decoration:none}
+.av37-link:hover{text-decoration:underline}
+.av37-home-recipes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.av37-home-recipes .av24-recipe{height:100%}
+.av37-home-recipes .av24-dish{aspect-ratio:1.55}
+.av37-home-recipes .av24-recipe-body{padding:12px;gap:9px}
+.av37-home-recipes .av24-recipe h2{font-size:clamp(17px,2vw,24px)}
+.av37-home-recipes .av24-cta{width:100%;min-width:0;padding:10px;font-size:12px}
+.av37-home-recipes .av24-meta{font-size:11px;gap:6px}
+.av37-home-recipes .av24-description{font-size:13px}
+.av37-brand-feature,.av37-about-feature{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;border:1px solid #e8ddd3;border-radius:18px;background:#fcf7f1;overflow:hidden;padding:clamp(20px,4vw,44px)}
+.av37-brand-feature h2,.av37-about-feature h2{font-size:clamp(27px,4vw,42px);line-height:1.13;letter-spacing:-.045em;color:#302526;margin:0 0 14px}
+.av37-brand-feature p,.av37-about-feature p{color:#65595a;line-height:1.6}
+.av37-brand-feature .button,.av37-about-feature .button{margin-top:16px;background:#b71427;color:#fff}
+.av37-brand-art{display:grid;place-items:center;gap:14px;min-height:210px;background:#fff;border-radius:12px;padding:24px;text-align:center}
+.av37-brand-art img{width:min(230px,80%);height:auto}
+.av37-brand-art p{font-weight:750;color:#881422}
+.av37-about-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.av37-about-stats div{display:grid;gap:6px;padding:18px 10px;background:#fff;border-radius:12px;text-align:center}
+.av37-about-stats strong{font-size:clamp(26px,4vw,42px);line-height:1;color:#b71427}
+.av37-about-stats span{font-size:12px;color:#65595a}
+#av37-catalog{padding-block:36px 64px;color:#302526}
+#av37-catalog h1{font-size:clamp(32px,5vw,54px);line-height:1.1;letter-spacing:-.045em}
+#av37-catalog h2{font-size:clamp(21px,3vw,30px);line-height:1.2;margin:0 0 12px}
+#av37-catalog h3{margin-top:20px;font-size:18px}
+#av37-catalog p,#av37-catalog li{line-height:1.6;color:#65595a}
+.av37-intro{max-width:700px}
+.av37-brand-banner{margin:24px 0;display:flex;align-items:center;gap:24px;background:#fcf7f1;border-radius:16px;border:1px solid #e8ddd3;padding:24px}
+.av37-brand-banner img{width:min(180px,30%);height:auto}
+.av37-catalog-tools{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:24px 0}
+.av37-catalog-tools label{display:grid;gap:6px;font-weight:700;font-size:14px}
+.av37-catalog-tools input,.av37-catalog-tools select{box-sizing:border-box;border:1px solid #dcd1cd;border-radius:8px;padding:12px;background:white;color:#302526;min-width:0;width:100%;font:inherit}
+.av37-brand-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:16px}
+.av37-brand-card{height:100%;color:#302526;text-decoration:none}
+.av37-brand-photo{min-height:160px;aspect-ratio:1.2;background:#fcf7f1;border-radius:12px;display:grid;place-items:center;padding:18px;overflow:hidden}
+.av37-brand-photo>img{max-width:100%;max-height:100%;object-fit:contain}
+.av37-brand-placeholder{display:grid;gap:10px;justify-items:center;text-align:center;color:#65595a}
+.av37-brand-placeholder img{width:min(140px,80%)}
+.av37-brand-detail{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center;margin:20px 0 28px}
+.av37-brand-detail .av37-brand-photo{min-height:300px;aspect-ratio:1.3}
+.av37-info-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:24px}
+.av37-info-grid>section{min-width:0;padding:24px;border:1px solid #e8ddd3;border-radius:14px;background:white}
+.av37-nutrition{border-collapse:collapse;width:100%;font-size:14px;line-height:1.5}
+.av37-nutrition th,.av37-nutrition td{border-bottom:1px solid #e8ddd3;text-align:left;padding:9px}
+.av37-nutrition td{text-align:right;font-variant-numeric:tabular-nums}
+.av37-nutrition tr:nth-child(odd){background:#fcf7f1}
+.av37-missing{font-size:13px;color:#65595a}
+.av37-back{color:#881422;font-weight:750;display:inline-block;margin-bottom:10px}
+.av37-section{margin-top:32px}
+.av37-plain-links{display:grid;gap:10px}
+.av37-plain-links a{color:#881422;font-weight:700}
+@media(max-width:1000px){.av37-home-recipes,.av37-brand-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.retail-home .market-shortcuts{width:calc(100% - 28px);grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.retail-home .market-shortcut{grid-template-rows:minmax(0,1fr) 52px}.retail-home .shortcut-caption{height:52px;padding:8px}.av37-brand-feature,.av37-about-feature,.av37-brand-detail,.av37-info-grid{grid-template-columns:1fr}.av37-brand-detail .av37-brand-photo{min-height:220px}.av37-catalog-tools{grid-template-columns:1fr}.av37-brand-banner{gap:12px;padding:16px}.av37-info-grid>section{padding:17px}}
+@media(max-width:650px){body[data-site=market] #product-dialog #product-detail{grid-template-columns:minmax(0,1fr)}body[data-site=market] #product-dialog .av-detail-photo{height:180px;min-height:180px;padding:14px}body[data-site=market] #product-dialog .dialog-copy{padding:18px;gap:9px}body[data-site=market] #form-dialog .dialog-copy{padding:46px 17px 18px}.av37-home-recipes{gap:9px}.av37-home-recipes .av24-recipe-body{padding:8px}.av37-home-recipes .av24-meta{font-size:10px}.av37-home-recipes .av24-recipe h2{font-size:17px}.av37-home-recipes .av24-description{font-size:12px}.av37-brand-grid{gap:9px}.av37-brand-art{min-height:160px}.av37-about-stats div{padding:14px 5px}}
