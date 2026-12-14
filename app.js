@@ -517,12 +517,15 @@ if (site === 'market') {
     const valid=branch?av59LocalValid(product):campaign&&!campaign.demo&&!draft&&campaign.start<=localDate&&campaign.end>=localDate&&!av59Out(product);
     const action=valid?(branch?window.av59LocalCard(product,branch,0):av59Action(product,true)):av59Out(product)?'<button class="av24-add" disabled>Tükendi</button>':'';
     const store=branch?'/market/magazalar/?sube='+encodeURIComponent(branch.id):marketUrl('magazalar');
+    const shareUrl=new URL(store,location.origin).href;
+    const recommendation=['Avantage ürün önerisi',product.name+' · '+product.unit+' · '+money(product.price),branch?'Avantage '+branchName:'Avantage Süper Market',product.preview?'Örnek fiyat — şube fiyatı doğrulanmadı.':period,shareUrl].filter(Boolean).join('\n');
+    const recommend='<a class="button av68-recommend" href="https://wa.me/?text='+encodeURIComponent(recommendation)+'" target="_blank" rel="noopener noreferrer" aria-label="Ürünü WhatsApp ile öner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-12 7l-4 1 1-4a8 8 0 1 1 15-4Z"/><path d="M9 8c0 3 2 5 5 6l1-2"/></svg>Öner</a>';
     document.querySelector('#product-detail').innerHTML=
       '<div class="av-detail-photo">'+(product.image?'<img class="detail-image" src="'+escaped(product.image)+'" alt="'+escaped(product.name)+'">':'<span class="av-empty-photo">Ürün görseli henüz yok</span>')+'</div>'+
       '<div class="dialog-copy"><p class="eyebrow">'+escaped(product.category)+' · '+escaped(product.unit)+'</p><h2 id="product-name">'+escaped(product.name)+'</h2><p class="detail-price">'+money(product.price)+'</p><p>'+escaped(period)+(branch?' · '+escaped(branchName):'')+'</p>'+
       (product.availability?'<p>'+escaped(product.availability)+'</p>':'')+
       (action?'<div class="av59-dialog-action">'+action+'</div>':'')+
-      (branch?'<div class="av67-branch-links"><a class="button primary" data-store-link href="'+escaped(store)+'">Avantage '+escaped(branchName)+' mağazasına git '+arrow+'</a><a class="button av67-route" href="https://www.google.com/maps/dir/?api=1&amp;destination='+encodeURIComponent(branch.street+', '+branch.postcode+' '+branch.city+', Nederland')+'" target="_blank" rel="noopener noreferrer">Yol tarifi al '+arrow+'</a></div>':'<a class="button primary" data-store-link href="'+escaped(store)+'">Mağazaları Gör '+arrow+'</a>')+'</div>'+avAlternativeMarkup(product,pool);
+      '<div class="av67-branch-links av68-product-links"><a class="button primary" data-store-link href="'+escaped(store)+'">'+(branch?'Avantage '+escaped(branchName)+' mağazasına git':'Mağazaları Gör')+' '+arrow+'</a>'+recommend+'</div>'+'</div>'+avAlternativeMarkup(product,pool);
     productDialog.classList.toggle('av67-no-alternatives',!document.querySelector('#product-detail .av36-alternatives'));
     av59Sync();
     avBindAlternatives(product,pool,next=>av65Open(next,previousProductButton,branch,pool));
