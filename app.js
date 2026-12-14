@@ -524,8 +524,8 @@ if (site === 'market') {
       '<div class="av-detail-photo">'+(product.image?'<img class="detail-image" src="'+escaped(product.image)+'" alt="'+escaped(product.name)+'">':'<span class="av-empty-photo">Ürün görseli henüz yok</span>')+'</div>'+
       '<div class="dialog-copy"><p class="eyebrow">'+escaped(product.category)+' · '+escaped(product.unit)+'</p><h2 id="product-name">'+escaped(product.name)+'</h2><p class="detail-price">'+money(product.price)+'</p><p>'+escaped(period)+(branch?' · '+escaped(branchName):'')+'</p>'+
       (product.availability?'<p>'+escaped(product.availability)+'</p>':'')+
-      (action?'<div class="av59-dialog-action">'+action+'</div>':'')+
-      '<div class="av67-branch-links av68-product-links'+(branch?'':' av73-share-only')+'">'+(branch?'<a class="button primary" data-store-link href="'+escaped('https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(branch.street+', '+branch.postcode+' '+branch.city+', Nederland'))+'" target="_blank" rel="noopener noreferrer" aria-label="Avantage '+escaped(branchName)+' yol tarifi al">Yol tarifi al '+arrow+'</a>':'')+recommend+'</div>'+'</div>'+avAlternativeMarkup(product,pool);
+      '<div class="av74-popup-actions'+(action?' has-add':'')+'">'+(action?'<div class="av59-dialog-action">'+action+'</div>':'')+
+      '<div class="av67-branch-links av68-product-links'+(branch?'':' av73-share-only')+'">'+(branch?'<a class="button primary" data-store-link href="'+escaped('https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(branch.street+', '+branch.postcode+' '+branch.city+', Nederland'))+'" target="_blank" rel="noopener noreferrer" aria-label="Avantage '+escaped(branchName)+' yol tarifi al">Yol tarifi al '+arrow+'</a>':'')+recommend+'</div></div>'+'</div>'+avAlternativeMarkup(product,pool);
     productDialog.classList.toggle('av67-no-alternatives',!document.querySelector('#product-detail .av36-alternatives'));
     av59Sync();
     avBindAlternatives(product,pool,next=>av65Open(next,previousProductButton,branch,pool));
