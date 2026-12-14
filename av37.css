@@ -555,3 +555,31 @@ body[data-site=market] #main .av59-card .av24-prices>strong{line-height:1.15;whi
 body[data-site=market] #main .av59-card .av24-add{min-height:44px;height:44px;white-space:nowrap}
 @container(max-width:185px){body[data-site=market] #main .av59-card .av53-bottom:has(.av59-counter){grid-template-columns:1fr}}
 @media(max-width:480px){body[data-site=market] #main .av59-card .av53-bottom{grid-template-columns:minmax(0,1fr) 44px}body[data-site=market] #main .av59-card .av53-bottom:has(.av59-counter){grid-template-columns:1fr}}
+
+/* V65: preserve home card geometry; normalize other surfaces only. */
+body[data-site=market]:not(.retail-home) #main .av62-product-grid>.av59-card{
+ font-family:Manrope,system-ui,sans-serif;
+}
+body[data-site=market]:not(.retail-home) #main .av62-product-grid .av24-main{
+ font-family:inherit;font-weight:inherit;
+}
+body[data-site=market]:not(.retail-home) #main .av62-product-grid .av24-product-photo{
+ flex:0 0 auto;
+}
+body[data-page=magazalar] #av26-root:has(.av62-product-grid),
+body[data-page=avantage-urunleri] #main .av37-brand-grid,
+body[data-page=dergi] #magazine-page-products{
+ min-width:0;max-width:100%;
+}
+body[data-page=magazalar] #av26-root:has(.av62-product-grid){
+ width:min(1440px,calc(100% - 64px));
+}
+body[data-page=magazalar] #main .av29-has-offers:has(.av62-product-grid){
+ padding-inline:0;border:0;background:transparent;box-shadow:none;
+}
+body[data-page=avantage-urunleri] #main .av37-brand-card{font-family:Manrope,system-ui,sans-serif}
+body[data-page=avantage-urunleri] #main .av37-brand-card .av24-add{margin-top:auto}
+body[data-site=market] #product-dialog .av59-dialog-action .av24-add{border:1px solid #b71427;background:#fff8f8;color:#b71427;min-height:44px}
+body[data-site=market] #product-dialog .av59-dialog-action .av24-add:hover{background:#b71427;color:white}
+@media(max-width:860px){body[data-page=magazalar] #av26-root:has(.av62-product-grid){width:calc(100% - 36px)}}
+@media(max-width:590px){body[data-page=magazalar] #av26-root:has(.av62-product-grid){width:calc(100% - 28px)}}
