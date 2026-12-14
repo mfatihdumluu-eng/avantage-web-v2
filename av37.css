@@ -590,3 +590,22 @@ body[data-site=market] #product-dialog .av59-dialog-action .av24-add:hover{backg
 .av-list-dialog .av66-list-branch span{font-size:13px;font-weight:700;line-height:1.35;overflow-wrap:anywhere}
 .av-list-dialog .av66-list-branch small{font-size:11px;line-height:1.3;color:#776a62}
 .av-list-dialog .av66-list-branch.is-preview{border-color:#e6d9cd;background:#faf5ee;color:#785b3f}
+
+/* V67 fix list card layout and branch-specific product popup actions */
+body[data-site=market] .av-list-dialog .av-list-items{overflow-x:hidden;min-width:0}
+body[data-site=market] .av-list-dialog .av-list-item{display:grid;grid-template-columns:94px minmax(0,1fr);align-items:start;gap:12px;min-width:0;max-width:100%;box-sizing:border-box}
+body[data-site=market] .av-list-dialog .av66-list-branch{grid-column:1/-1;width:100%;display:flex;flex-direction:column;gap:3px;padding:8px 10px;margin:0;min-width:0}
+body[data-site=market] .av-list-dialog .av-list-photo{grid-column:1;width:100%;min-width:0}
+body[data-site=market] .av-list-dialog .av-list-photo img{width:100%;max-width:100%;object-fit:contain;box-sizing:border-box}
+body[data-site=market] .av-list-dialog .av-list-info{grid-column:2;min-width:0;max-width:100%;overflow-wrap:anywhere}
+body[data-site=market] .av-list-dialog .av-list-qty{display:flex;align-items:center;flex-wrap:wrap;gap:6px;min-width:0}
+body[data-site=market] .av-list-dialog .av-list-qty button[data-list-remove]{margin-left:auto;max-width:100%}
+body[data-site=market] #product-dialog .av67-branch-links{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;width:100%;min-width:0}
+body[data-site=market] #product-dialog .av67-branch-links .button{width:100%;min-width:0;min-height:34px;padding:6px 9px;border-radius:8px;white-space:normal;text-align:center;justify-content:center;font-size:12px;line-height:1.3}
+body[data-site=market] #product-dialog .av67-route{background:#b71427;color:white;border:1px solid #b71427}
+body[data-site=market] #product-dialog .av67-route:hover{background:#881422}
+body[data-site=market] #product-dialog.av67-no-alternatives #product-detail{grid-template-rows:minmax(0,1fr)}
+body[data-site=market] #product-dialog.av67-no-alternatives .av-detail-photo{height:100%;min-height:0}
+@media(min-width:701px){body[data-site=market] #product-dialog.av67-no-alternatives{height:min(440px,calc(100dvh - 24px))}}
+@media(max-width:700px){body[data-site=market] #product-dialog.av67-no-alternatives #product-detail{grid-template-columns:1fr;grid-template-rows:minmax(0,36fr) minmax(0,64fr)}body[data-site=market] #product-dialog.av67-no-alternatives{height:min(590px,calc(100dvh - 24px))}body[data-site=market] #product-dialog .av67-branch-links .button{min-height:30px;font-size:11px}}
+@media(max-width:390px){body[data-site=market] .av-list-dialog .av-list-item{grid-template-columns:70px minmax(0,1fr);gap:9px;padding:10px}body[data-site=market] .av-list-dialog .av-list-photo img{height:70px}}
