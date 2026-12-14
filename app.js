@@ -142,7 +142,7 @@ if (site === 'market') {
   </section>
   <section class="wrap section home-weekly" aria-labelledby="weekly-title">
     <div class="offer-heading"><div><p class="offer-kicker">AVANTAGE ACTIES</p><h2 id="weekly-title">Haftanın fırsatları</h2>${homeCampaign ? `<p class="offer-period">${dateRange} <span>·</span> ${current ? 'Geçerli kampanya' : 'Gelecek kampanya'}</p>` : ''}</div><a class="offer-folder-link" href="${marketUrl('dergi')}">Folder’ı incele ${arrow}</a></div>
-    ${homeCampaign?.products?.length ? `<div class="offer-toolbar"><div id="home-offer-filters" aria-label="Kampanya kategorileri">${['Tümü',...new Set(products.map(p=>p.category))].map((cat,i)=>`<button type="button" data-home-filter="${escaped(cat)}" aria-pressed="${i===0}">${escaped(cat==='Vlees'?'Kasap':cat==='Zuivel'?'Süt ürünleri':cat==='Diepvries'?'Dondurulmuş':cat)}</button>`).join('')}</div><span id="home-offer-count" aria-live="polite"></span></div><div class="products" id="home-offers"></div>` : `<div class="weekly-empty"><div><h3>Yeni folder çok yakında</h3><p>Yeni haftanın fırsatlarını burada keşfedin.</p></div></div>`}
+    ${homeCampaign?.products?.length ? `<div class="offer-toolbar"><div id="home-offer-filters" aria-label="Kampanya kategorileri">${['Tümü',...new Set(products.map(p=>p.category))].map((cat,i)=>`<button type="button" data-home-filter="${escaped(cat)}" aria-pressed="${i===0}">${escaped(cat==='Vlees'?'Kasap':cat==='Zuivel'?'Süt ürünleri':cat==='Diepvries'?'Dondurulmuş':cat)}</button>`).join('')}</div><span id="home-offer-count" aria-live="polite"></span></div><div class="products" id="home-offers"></div><div class="av38-more-row"><button type="button" class="button primary av38-more" id="home-offer-more" aria-controls="home-offers" hidden>Daha fazla ürün göster</button></div>` : `<div class="weekly-empty"><div><h3>Yeni folder çok yakında</h3><p>Yeni haftanın fırsatlarını burada keşfedin.</p></div></div>`}
   </section>
   <section class="wrap av37-home-section" id="av37-brand"><div class="av37-brand-feature"><div><p class="av37-kicker">ONZE EIGEN MERK</p><h2>Avantage markalı ürünler</h2><p>Avantage etiketiyle sunulan ürünleri, ambalaj bilgilerini, içeriklerini ve kullanım önerilerini ayrı kataloğumuzda keşfedin.</p><a class="button primary" href="${marketUrl('avantage-urunleri')}">Ürün kataloğu ${arrow}</a></div><div class="av37-brand-art"><img src="/assets/avantage-brand.png" alt="Avantage" loading="lazy"><p>Mutfağınızda Avantage</p></div></div>${brandHomeCards?'<div class="av37-brand-grid">'+brandHomeCards+'</div>':''}</section>
   <section class="wrap av37-home-section"><div class="av37-section-head"><div><p class="av37-kicker">AVANTAGE MUTFAK</p><h2>Son eklenen tarifler</h2></div><a class="av37-link" href="${marketUrl('tarifler')}">Tüm tarifler ${arrow}</a></div><div class="av37-home-recipes">${latestRecipes.map(homeRecipeCard).join('')}</div></section>
@@ -397,12 +397,21 @@ if (site === 'market') {
     
     
     
-    function renderHomeOffers(category='Tümü'){
-      const matching=featured.filter(p=>category==='Tümü'||p.category===category);const visible=category==='Tümü'?matching.slice(0,20):matching;
-      homeOffers.innerHTML=visible.map(retailCard).join('');
-      count.textContent=visible.length+(matching.length>visible.length?' / '+matching.length:'')+' ürün';
+    const more=document.querySelector('#home-offer-more');
+    const pageSize=8;
+    let homeCategory='Tümü',visibleLimit=pageSize;
+    function renderHomeOffers(append=false){
+      const matching=featured.filter(p=>homeCategory==='Tümü'||p.category===homeCategory);
+      const visible=matching.slice(0,visibleLimit);
+      if(append){const existing=homeOffers.children.length;homeOffers.insertAdjacentHTML('beforeend',visible.slice(existing).map(retailCard).join(''));}
+      else homeOffers.innerHTML=visible.map(retailCard).join('');
+      count.textContent=visible.length+' / '+matching.length+' ürün';
+      const remaining=matching.length-visible.length;
+      more.hidden=remaining<=0;
+      more.textContent='Daha fazla ürün göster ('+remaining+' kaldı) ↓';
     }
-    filters.addEventListener('click',e=>{const btn=e.target.closest('[data-home-filter]');if(!btn)return;filters.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));renderHomeOffers(btn.dataset.homeFilter);});
+    more.addEventListener('click',()=>{visibleLimit+=pageSize;renderHomeOffers(true);});
+    filters.addEventListener('click',e=>{const btn=e.target.closest('[data-home-filter]');if(!btn)return;filters.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));homeCategory=btn.dataset.homeFilter;visibleLimit=pageSize;renderHomeOffers();});
     renderHomeOffers();
   }
   const storeInput = document.querySelector('#home-city'), storeResults = document.querySelector('#home-store-results');
