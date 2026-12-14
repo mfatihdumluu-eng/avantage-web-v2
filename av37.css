@@ -229,3 +229,75 @@ body[data-site=market] :is(a,button,summary,input,select,textarea):focus-visible
 @media(min-width:761px) and (max-width:1250px){body[data-site=market] #header .header-inner{flex-wrap:wrap;gap:4px 12px;padding-top:8px}body[data-site=market] #header .header-inner>.brand{order:0}body[data-site=market] #header .switch{order:1;margin-left:auto}body[data-site=market] #navigation{order:2;flex:1 0 100%;justify-content:space-between;gap:4px}body[data-site=market] #navigation>a{padding-inline:3px;font-size:12px}}
 @media(max-width:760px){body[data-site=market] #navigation>a{white-space:normal;min-height:44px;border-bottom:1px solid var(--av49-line);padding:10px 4px}body[data-site=market] #navigation>a[aria-current=page]{background:#fff3f4;border-bottom-color:var(--av49-red)}body[data-site=market] .av24-offer{border-radius:8px}body[data-site=market] .av24-offer .av24-ribbon{padding:5px;font-size:10px}}
 @media(prefers-reduced-motion:reduce){body[data-site=market] :is(.av24-offer,.av24-add,.button,.market-shortcut,#navigation>a){transition:none}}
+
+/* V50: Avantage editorial retail identity. CSS-only, no content or route changes. */
+body[data-site=market]{--av50-ink:#262224;--av50-red:#b71427;--av50-wine:#781322;--av50-paper:#faf8f5;--av50-border:#e8e1da;--av50-radius:14px;background:#fff;color:var(--av50-ink)}
+body[data-site=market] #header{border-top:4px solid var(--av50-red);border-bottom:1px solid var(--av50-border);background:#fff}
+body[data-site=market] #header .header-inner{display:grid;grid-template-columns: minmax(110px,auto) minmax(0,1fr) auto;grid-template-areas:"brand nav switch";min-height:88px;gap:14px}
+body[data-site=market] #header .brand{grid-area:brand}
+body[data-site=market] #header .av-home-logo{width:clamp(115px,11vw,160px);max-height:58px;object-fit:contain}
+body[data-site=market] #navigation{grid-area:nav;justify-content:center;gap:clamp(5px,.85vw,14px)}
+body[data-site=market] #navigation>a{font-size:12px;letter-spacing:-.01em;min-height:48px;padding:12px 3px;border-bottom-width:2px}
+body[data-site=market] #header .switch{grid-area:switch;border-radius:6px;border-color:#e4d7d4;font-size:12px;min-height:40px;padding:10px 12px}
+body[data-site=market] :is(.button,.av24-add,.av24-cta,.av26-button,.av38-more,.av41-primary,.av41-secondary){border-radius:8px;font-weight:750;letter-spacing:.005em}
+body[data-site=market] :is(.button.primary,.av24-add,.av24-cta,.av26-button,.av41-primary){background:var(--av50-red);border:1px solid transparent;color:white}
+body[data-site=market] :is(.button.primary,.av24-add,.av24-cta,.av26-button,.av41-primary):hover{background:var(--av50-wine)}
+body[data-site=market] .section-title h2,body[data-site=market] .offer-heading h2,body[data-site=market] .av37-home-section h2{color:var(--av50-ink);font-weight:800;letter-spacing:-.045em;line-height:1.12}
+body[data-site=market] .av37-kicker,body[data-site=market] .offer-kicker{font-size:11px;letter-spacing:.16em;font-weight:800;color:var(--av50-red)}
+body.retail-home .market-slider{margin-top:24px}
+body.retail-home .market-slide{position:relative;isolation:isolate;border-radius:var(--av50-radius);overflow:hidden;background:#781322;grid-template-columns:44% 56%;color:white;height:clamp(400px,36vw,540px)}
+body.retail-home .market-slide.tone-olive{background:#374a35}
+body.retail-home .market-slide.tone-blue{background:#343e50}
+body.retail-home .market-slide.tone-gold{background:#624731}
+body.retail-home .market-hero-copy{padding:clamp(28px,5vw,68px);align-self:center;z-index:1}
+body.retail-home .market-hero-copy .eyebrow{color:#f5d9bb;font-size:11px;font-weight:750;letter-spacing:.19em}
+body.retail-home .market-slide h1,body.retail-home .market-slide h2{font-size:clamp(34px,4.35vw,64px);line-height:1.04;letter-spacing:-.055em;font-weight:800;color:white}
+body.retail-home .market-slide em{color:#f3dcc0;font-weight:750}
+body.retail-home .market-hero-copy>p:not(.eyebrow){color:#fff9ef;font-size:15px;line-height:1.65;max-width:37ch;margin-top:18px}
+body.retail-home .market-slider .button.sun{background:#fff;color:var(--av50-wine);border:1px solid #fff;min-height:48px;padding:13px 20px}
+body.retail-home .market-slider .button.sun:hover{background:#f4e3d3}
+body.retail-home .market-slide img{height:100%;width:100%;object-fit:cover;filter:saturate(.91) contrast(1.02)}
+body.retail-home .slider-controls{height:55px;gap:10px}
+body.retail-home .slider-controls>button{width:34px;height:34px;font-size:20px}
+body.retail-home .market-shortcuts{width:min(1440px,calc(100% - 64px));gap:18px}
+body.retail-home .market-shortcut{border:1px solid var(--av50-border);border-radius:12px;box-shadow:0 3px 14px #3c231108;overflow:hidden}
+body.retail-home .shortcut-caption{background:#fff;gap:10px;padding:14px 16px}
+body.retail-home .shortcut-caption h2{font-size:clamp(15px,1.8vw,23px);color:var(--av50-ink);letter-spacing:-.035em;font-weight:780}
+body.retail-home .shortcut-arrow{background:#f6eeea;border:1px solid #eadbd5;color:var(--av50-red);width:34px;height:34px}
+body.retail-home .shortcut-visual{background:#f3eee6}
+body.retail-home .folder-visual{background:#a71d2c}
+body.retail-home .offer-heading{border-bottom:1px solid var(--av50-border);padding-bottom:18px}
+body.retail-home .offer-folder-link,body[data-site=market] .av37-link{font-weight:750;color:var(--av50-red);text-decoration:none;border:1px solid #e9d8d8;border-radius:8px;padding:10px 14px;min-height:40px;display:inline-flex;align-items:center;gap:8px}
+body.retail-home .offer-folder-link:hover,body[data-site=market] .av37-link:hover{background:#fff5f5}
+body[data-site=market] .av24-offer{background:#fff;border:1px solid #e7e1dc;border-radius:12px;box-shadow:0 2px 8px #2c201c07;padding:clamp(10px,1.45vw,19px);gap:8px}
+body[data-site=market] .av24-offer:hover{border-color:#b7142788;box-shadow:0 4px 16px #2c201c0d;transform:none}
+body[data-site=market] .av24-offer .av24-top{align-items:flex-start;gap:5px;min-height:2.2em}
+body[data-site=market] .av24-offer .av24-tag{font-weight:650;font-size:clamp(9px,4.7cqw,12px);color:#675b53;letter-spacing:.01em}
+body[data-site=market] .av24-offer .av24-ribbon{background:#b71427;color:white;font-size:clamp(9px,5.5cqw,14px);border-radius:4px;padding:6px 8px;letter-spacing:.02em}
+body[data-site=market] .av24-offer .av24-product-photo{background:#faf8f5;border-radius:8px;margin-bottom:8px}
+body[data-site=market] .av24-offer .av24-product-name{font-weight:760;letter-spacing:-.025em;font-size:clamp(14px,7cqw,22px);color:#282224}
+body[data-site=market] .av24-offer .av24-unit{color:#776a62;font-weight:500}
+body[data-site=market] .av24-offer .av24-prices>strong{font-size:clamp(23px,13cqw,38px);font-weight:850;letter-spacing:-.045em}
+body[data-site=market] .av24-offer .av24-add{min-height:42px;border-radius:7px;letter-spacing:0;font-size:clamp(11px,5.8cqw,15px)}
+body[data-site=market] .av37-brand-card .av37-brand-photo{background:#faf8f5;border-radius:8px}
+body[data-site=market] .av37-brand-feature,body[data-site=market] .av37-about-feature{border:1px solid #e9ded5;border-radius:16px;background:#faf5ee;padding:clamp(22px,4vw,48px)}
+body[data-site=market] .av37-brand-art{background:#781322;border-radius:12px;color:#fff;padding:22px}
+body[data-site=market] .av37-brand-art p{color:#f6dfc3}
+body[data-site=market] .av37-brand-art img{background:#fff;border-radius:8px;padding:12px}
+body[data-site=market] .av24-recipe{border:1px solid var(--av50-border);border-radius:12px;background:white;box-shadow:0 2px 10px #38221908;overflow:hidden}
+body[data-site=market] .av24-recipe:hover{border-color:#b7142788;transform:none}
+body[data-site=market] .av24-recipe-body{padding:18px 14px}
+body[data-site=market] .av24-recipe h2{font-weight:780;letter-spacing:-.03em;color:var(--av50-ink)}
+body.retail-home .home-departments{background:#faf7f2}
+body.retail-home .department-card,body.retail-home .locator-feature,body.retail-home .home-service a{border-radius:12px;border-color:var(--av50-border);box-shadow:0 2px 10px #38221906}
+body.retail-home .department-card>div{padding:18px}
+body.retail-home .home-anniversary{background:#781322}
+body[data-site=market] .av43-accordion>summary{min-height:58px;font-weight:750;letter-spacing:-.01em}
+body[data-site=market] .av43-accordion[open]>summary{color:var(--av50-red)}
+body[data-site=market] #footer{background:#2c2525;color:#fff;border-top:4px solid #781322}
+body[data-site=market] #footer .footer-inner{color:white;min-height:95px}
+body[data-site=market] #footer .brand{background:#fff;border-radius:8px;padding:10px}
+body[data-site=market] #footer .av-home-logo{width:110px}
+@media(min-width:761px) and (max-width:1250px){body[data-site=market] #header .header-inner{grid-template-columns:1fr auto;grid-template-areas:"brand switch" "nav nav";gap:0 14px;padding-top:10px}body[data-site=market] #navigation{justify-content:space-between;gap:6px}body[data-site=market] #navigation>a{font-size:12px;min-height:42px}}
+@media(max-width:760px){body[data-site=market] #header .header-inner{display:flex;min-height:64px;gap:8px;padding-top:0}body[data-site=market] #header .switch{font-size:10px;padding:8px}body[data-site=market] #header .av-home-logo{width:105px}body[data-site=market] #navigation>a{font-size:13px}body.retail-home .market-shortcuts{width:calc(100% - 28px);gap:10px}body.retail-home .shortcut-caption{padding:8px}body.retail-home .shortcut-caption h2{font-size:14px}body[data-site=market] .av24-offer{padding:9px;gap:6px}body[data-site=market] .av24-offer .av24-add{min-height:36px}body[data-site=market] .av24-offer .av24-ribbon{font-size:10px;padding:5px}body[data-site=market] .av24-recipe-body{padding:12px 9px}}
+@media(max-width:590px){body.retail-home .market-slide{height:auto;grid-template-columns:1fr;grid-template-rows:auto 220px}body.retail-home .market-hero-copy{padding:26px;min-height:0}body.retail-home .market-slide h1,body.retail-home .market-slide h2{font-size:37px}body.retail-home .market-slide img{height:220px}body.retail-home .market-slider{margin-top:14px}body.retail-home .offer-folder-link{font-size:11px;padding:8px;min-height:36px}body.retail-home .offer-heading{gap:10px}body.retail-home .shortcut-caption h2{font-size:12px}}
