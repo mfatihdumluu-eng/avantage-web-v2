@@ -149,7 +149,7 @@ if (site === 'market') {
     <div class="section-title"><h1>Reklamdaki Ürünler</h1>${campaign ? `<p>${draft ? 'Taslak fiyatlar • ' : campaign.demo ? 'Örnek fiyatlar • ' : campaign.start>localDate?'Gelecek kampanya • ':''}${dateRange}</p>` : ''}</div>
     ${products.length ? `<div class="filters" aria-label="Ürün kategorileri">${categories.map(category => `<button type="button" data-category="${escaped(category)}" aria-pressed="${category === activeCategory}">${escaped(category)}</button>`).join('')}</div>
     <div class="products" id="products"></div>` : '<p>Güncel kampanya ürünleri burada yayımlanacak.</p>'}
-  </section>`,
+  </section><section class="wrap av26 av32-campaign-root" id="av26-root"></section>`,
     dergi: `<section class="magazine-section"><div class="wrap section">
     <div class="section-title"><h1>Kampanya Dergisi</h1>${campaign ? `<p>${dateRange}</p>` : ''}</div>
     ${pages.length ? `<div class="magazine-shell">
@@ -442,6 +442,18 @@ if (site === 'market') {
   listDialog.addEventListener('close',()=>listButton.focus());
   updateListButton();
   productDialog.addEventListener('click',e=>{const b=e.target.closest('[data-list-add]');if(!b)return;const p=products.find(x=>x.id===b.dataset.listAdd);if(!p||!addToList(p))return;b.textContent='✓ Listeye eklendi · Tekrar ekle';});
+  // V32: one product popup for national and local products.
+  window.avOpenLocalProduct=(product,branch,button)=>{
+    if(!product||!branch||!Number.isFinite(product.price))return;
+    previousProductButton=button;
+    const branchName=branch.name.replace(/^Avantage Supermarkt\s*[–-]\s*/,'');
+    const period=product.preview?'Genel folder örnek fiyatı · Şube fiyatı doğrulanmadı':date.formatRange(new Date(product.start),new Date(product.end));
+    document.querySelector('#product-detail').innerHTML=`<div class="av-detail-photo">${product.image?`<img class="detail-image" src="${escaped(product.image)}" alt="${escaped(product.name)}">`:'<span class="av-empty-photo">Ürün görseli henüz yok</span>'}</div>
+      <div class="dialog-copy"><p class="eyebrow">${product.preview?'VOORBEELD':'WINKELACTIE'} · ${escaped(branchName)} · ${escaped(product.unit)}</p><h2 id="product-name">${escaped(product.name)}</h2><p class="detail-price">${money(product.price)}</p><p>${escaped(period)}</p>${product.availability?`<p>${escaped(product.availability)}</p>`:''}<p>${product.preview?'Tasarım önizlemesi — geçerli mağaza kampanyası değildir.':`Deze aanbieding is uitsluitend geldig bij Avantage ${escaped(branchName)}. Bu kampanya yalnızca bu mağazada geçerlidir.`}</p>${!product.preview?`<button class="button primary av-add" type="button" data-local-list-add>+ Alışveriş listeme ekle</button>`:''}<a class="button primary" href="/market/magazalar/?sube=${encodeURIComponent(branch.id)}">Mağazayı Gör ${arrow}</a></div>`;
+    const add=productDialog.querySelector('[data-local-list-add]');
+    if(add)add.onclick=()=>{if(product.start>localDate||product.end<localDate||product.price<0)return;const key='local:'+branch.id+':'+product.start+':'+product.id;const existing=shoppingList.find(x=>x.id===key);if(existing){existing.qty=Math.min(99,existing.qty+1);existing.price=product.price;}else shoppingList.push({id:key,name:product.name,unit:product.unit,price:product.price,qty:1,period:period+' · '+branchName,start:product.start,end:product.end,image:product.image||'',illustrative:!product.image});persistList();add.textContent='✓ Listeye eklendi · Tekrar ekle';};
+    productDialog.showModal();
+  };
   function openProduct(button) {
     const product = products.find(item => item.id === button.dataset.product);
     if (!product) return;
