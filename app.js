@@ -160,21 +160,9 @@ if (site === 'market') {
       </div>
     </div><div id="magazine-page-products"></div>` : '<p>Bir sonraki kampanya dergisi burada yayımlanacak.</p>'}
   </div></section>`,
-    magazalar: `<section class="wrap section">
-    <div class="section-title"><h1>Mağazalarımız</h1></div>
-    <div class="branch-grid">${branches.map(branchCard).join('')}</div>
-  </section>`,
-    kariyer: `<section class="wrap section">
-    <div class="feature"><div><h1>Avantage’ta Kariyer</h1><p>Ekibimize katılmak için iş başvuru formunu inceleyin.</p></div><button class="button sun" type="button" data-form="career">İş Başvurusu Yap ${arrow}</button></div>
-  </section>`,
-    hakkimizda: `<section class="wrap section">
-    <div class="section-title"><h1>Hakkımızda</h1></div>
-    <p class="section-copy">Avantage Süper Market, günlük mutfak ihtiyaçlarından haftalık alışverişe kadar uzanan bir ürün seçkisini bir araya getirir.</p>
-    <div class="info-grid">
-      <article class="info-card"><h3>Misyonumuz</h3><p>Günlük alışverişi kolaylaştırmak, taze ürünleri ve haftalık fırsatları müşterilerimizle buluşturmak.</p></article>
-      <article class="info-card"><h3>Vizyonumuz</h3><p>Mağazalarımızın bulunduğu her mahallede ilk akla gelen alışveriş adreslerinden biri olmak.</p></article>
-    </div>
-  </section>`,
+    magazalar: `<section class="wrap av26" id="av26-root"></section>`,
+    kariyer: `<section class="wrap av26" id="av26-root"></section>`,
+    hakkimizda: `<section class="wrap av26" id="av26-root"></section>`,
     tarifler: `<section class="wrap recipe-page" id="recipe-root"></section>`,
     iletisim: `<section class="wrap section">
     <div class="feature contact"><div><h1>İletişim</h1><p>Soru, öneri ve geri bildirimleriniz için iletişim formuna ulaşın.</p></div><button class="button primary" type="button" data-form="contact">Mesaj Yaz ${arrow}</button></div>
