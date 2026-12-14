@@ -381,3 +381,79 @@ body[data-site=market] .av37-brand-card .av37-brand-photo{border-radius:9px;back
 body[data-site=market] :is(#home-offers,#products,.av37-brand-grid,.av31-retail-grid){row-gap:20px}
 @media(max-width:760px){body[data-site=market] .av53-compact.av24-offer{padding:9px;gap:6px}body[data-site=market] :is(#home-offers,#products,.av37-brand-grid,.av31-retail-grid){row-gap:14px}}
 @media(prefers-reduced-motion:reduce){body[data-site=market] .av24-offer{transition:none}}
+
+/* V55: refined recipe, career and folder experience. */
+body[data-site=market] .av24-offer:hover{border-color:#b71427aa;box-shadow:0 6px 12px #30252616,0 13px 28px #30252613;transform:none}
+body[data-site=market] .av24-offer .av24-product-photo>img{transition:transform .23s ease}
+body[data-site=market] .av24-offer:hover .av24-product-photo>img{transform:scale(1.045)}
+body[data-site=market] .magazine-section{background:#faf7f2}
+body[data-site=market] .magazine-shell{background:#f3eae2;border:1px solid #e6d9cf;border-radius:16px;box-shadow:inset 0 1px 5px #30252608}
+body[data-site=market] .book-slot .magazine-page{box-shadow:0 9px 22px #30252635}
+body[data-site=market] .page-controls{color:#302526}
+body[data-site=market] .page-controls button{background:#fff;color:#b71427;border:1px solid #d9c7bc}
+body[data-site=market] .page-controls button:disabled{background:#f6eee7;color:#9c8b80}
+body[data-site=market] .magazine-page .av55-folder-hotspot{position:absolute;z-index:4;border:1px solid transparent;background:transparent;cursor:pointer;padding:0;border-radius:4px}
+body[data-site=market] .av55-folder-hotspot:hover,body[data-site=market] .av55-folder-hotspot:focus-visible{border:2px solid #b71427;background:#b7142712}
+body[data-page=tarifler] .recipe-page:not(.recipe-editorial-detail){width:min(1440px,calc(100% - 64px));padding-top:24px}
+body[data-page=tarifler] .recipe-slide{height:clamp(400px,36vw,540px);min-height:0;grid-template-columns:44% 56%;grid-template-rows:minmax(0,1fr);background:#781322;border-radius:14px;color:#fff}
+body[data-page=tarifler] .recipe-slide>div:first-child{padding:clamp(28px,5vw,68px)}
+body[data-page=tarifler] .recipe-slide .recipe-tag{color:#f5d9bb;letter-spacing:.19em}
+body[data-page=tarifler] .recipe-slide h1,body[data-page=tarifler] .recipe-slide h2{color:#fff;font-size:clamp(34px,4.35vw,64px);line-height:1.04}
+body[data-page=tarifler] .recipe-slide p{color:#fff9ef}
+body[data-page=tarifler] .recipe-slide .recipe-primary{background:white;color:#781322;border-radius:12px}
+body[data-page=tarifler] .recipe-slide>.recipe-photo{height:100%;min-height:0}
+body[data-page=tarifler] .recipe-slider-controls{height:55px;align-items:center;padding:0}
+body[data-page=tarifler] .recipe-slider-controls button[data-step],body[data-page=tarifler] #recipe-pause{border:1px solid #e8e1da;border-radius:50%;width:34px;height:34px;font-size:18px}
+body[data-page=tarifler] .recipe-category-grid button{min-height:70px;padding:12px 8px;gap:4px;font-size:12px;border-radius:10px;font-weight:650;transform:none}
+body[data-page=tarifler] .recipe-category-grid button span{font-size:22px}
+body[data-page=tarifler] .recipe-category-grid button[aria-pressed=true]{background:#fff4f3;color:#881422}
+body[data-page=tarifler] .recipe-category-grid button[aria-pressed=true] span{color:#b71427}
+body[data-page=tarifler] .recipe-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+body[data-site=market] .av24-recipe{padding:0;border-radius:13px;border:1px solid #e8dfd8;box-shadow:0 3px 7px #3025260a,0 8px 18px #30252610;background:white;transform:none}
+body[data-site=market] .av24-recipe:hover{border-color:#b7142799;box-shadow:0 7px 20px #3025261b;transform:none}
+body[data-site=market] .av24-recipe .av24-dish{aspect-ratio:1.65;border-radius:0;min-height:0}
+body[data-site=market] .av24-recipe .av24-recipe-body{padding:13px 15px;gap:7px;min-width:0}
+body[data-site=market] .av24-recipe .av24-body-tag{display:none}
+body[data-site=market] .av24-recipe .av24-meta{font-size:11px;gap:7px;flex-wrap:wrap}
+body[data-site=market] .av24-recipe .av24-meta svg{width:14px;height:14px}
+body[data-site=market] .av24-recipe h2{font-size:clamp(16px,1.8vw,22px);line-height:1.2;letter-spacing:-.025em;min-height:2.4em;font-weight:750;margin:0}
+body[data-site=market] .av24-recipe .av24-description{font-size:12px;line-height:1.45;min-height:2.9em;height:2.9em;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+body[data-site=market] .av24-recipe .av24-deal{font-size:10px;line-height:1.3;padding:5px 7px;border-radius:5px}
+body[data-site=market] .av24-recipe .av24-cta{margin-top:auto;font-size:12px;min-height:34px;padding-top:9px}
+body[data-page=kariyer] .av55-career{padding-top:24px}
+body[data-page=kariyer] .av55-career-hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:24px;align-items:center;background:#faf5ee;border:1px solid #e9ded5;border-radius:16px;padding:clamp(24px,4vw,48px)}
+body[data-page=kariyer] .av55-career-hero h1{font-size:clamp(34px,4vw,52px);line-height:1.08;letter-spacing:-.045em;margin:10px 0}
+body[data-page=kariyer] .av55-career-hero p:not(.av26-kicker){max-width:45ch;line-height:1.6;margin:0 0 20px}
+body[data-page=kariyer] .av55-career-art{background:#781322;color:white;padding:25px;border-radius:12px;display:grid;justify-items:center;gap:12px;text-align:center}
+body[data-page=kariyer] .av55-career-art img{background:white;padding:12px;border-radius:9px;width:160px;max-width:100%}
+body[data-page=kariyer] .av55-career-art strong{font-size:30px}
+body[data-page=kariyer] .av55-career-art span{font-size:13px;color:#f5d9bb}
+body[data-page=kariyer] .av55-career .av26-section{margin-top:32px}
+body[data-page=kariyer] .av55-career .av26-filter{background:#faf8f5;padding:16px;border:1px solid #e8e1da;border-radius:12px}
+body[data-page=kariyer] .av55-career .av26-empty{border:1px dashed #ded1c8;background:#faf8f5;padding:20px;border-radius:10px;color:#65534c}
+body[data-page=kariyer] .av55-career .av26-form{border:1px solid #e8e1da;border-radius:14px;box-shadow:0 5px 18px #3025260b;padding:clamp(18px,3vw,32px);max-width:900px;margin-top:18px}
+body[data-page=kariyer] .av55-career .av26-form :is(input:not([type=checkbox]),select,textarea){background:#faf9f7;border:1px solid #ded5ce;border-radius:8px;padding:11px;min-height:42px}
+body[data-page=kariyer] .av55-career .av26-form label{font-size:13px;font-weight:650}
+/* Recipe detail: clean split hero, visible metadata and cooking workspace. */
+body[data-page=tarifler] .av55-recipe-detail{width:min(1200px,calc(100% - 64px))}
+body[data-page=tarifler] .av55-recipe-detail .recipe-detail-hero{grid-template-columns:1fr 1fr;min-height:0;background:#fff;border:1px solid #e8e1da;border-radius:14px;align-items:stretch}
+body[data-page=tarifler] .av55-recipe-detail .recipe-detail-hero>.recipe-photo{min-height:0;height:100%;aspect-ratio:1.1;max-height:520px}
+body[data-page=tarifler] .av55-recipe-detail .recipe-detail-intro{padding:clamp(20px,3.8vw,44px)}
+body[data-page=tarifler] .av55-recipe-detail .recipe-detail-intro h1{font:800 clamp(30px,3.5vw,48px)/1.08 Manrope,system-ui,sans-serif;letter-spacing:-.04em}
+body[data-page=tarifler] .av55-recipe-detail .recipe-lead{font-size:15px;line-height:1.6}
+body[data-page=tarifler] .av55-recipe-detail .recipe-metrics{padding:14px 0;margin-top:18px}
+body[data-page=tarifler] .av55-recipe-detail .recipe-metrics strong{font-size:16px}
+body[data-page=tarifler] .av55-recipe-detail .recipe-detail-actions{gap:7px}
+body[data-page=tarifler] .av55-recipe-detail .recipe-detail-actions button{border-radius:8px;font-size:12px;min-height:40px;padding:9px 12px}
+body[data-page=tarifler] .av55-recipe-detail .recipe-primary{border-radius:8px;font-size:13px}
+body[data-page=tarifler] .av55-recipe-detail .recipe-jump{justify-content:flex-start;gap:24px;border-bottom:1px solid #e8e1da;font-size:13px;padding:18px 0;margin-bottom:26px}
+body[data-page=tarifler] .av55-recipe-detail .recipe-detail-grid{grid-template-columns:minmax(260px,340px) minmax(0,1fr);gap:clamp(24px,4vw,48px)}
+body[data-page=tarifler] .av55-recipe-detail .recipe-ingredients{background:#faf8f5;border:1px solid #e8e1da;border-radius:12px;padding:22px}
+body[data-page=tarifler] .av55-recipe-detail :is(.recipe-ingredients h2,.recipe-steps h2,.recipe-related>h2){font:800 28px/1.2 Manrope,system-ui,sans-serif;letter-spacing:-.035em}
+body[data-page=tarifler] .av55-recipe-detail .recipe-step{border:0;border-bottom:1px solid #e8e1da;border-radius:0;padding:20px 0;margin:0;background:transparent;gap:14px}
+body[data-page=tarifler] .av55-recipe-detail .recipe-step>span{width:36px;height:36px;border-radius:50%;font-size:15px}
+body[data-page=tarifler] .av55-recipe-detail .recipe-step h3{font-size:18px}
+body[data-page=tarifler] .av55-recipe-detail .recipe-step p{font-size:14px;line-height:1.7}
+@media(max-width:860px){body[data-page=tarifler] .recipe-page:not(.recipe-editorial-detail){width:calc(100% - 36px)}body[data-page=tarifler] .recipe-grid{grid-template-columns:repeat(2,minmax(0,1fr))}body[data-page=tarifler] .av55-recipe-detail{width:calc(100% - 36px)}body[data-page=tarifler] .av55-recipe-detail .recipe-detail-grid{grid-template-columns:1fr}}
+@media(max-width:590px){body[data-page=tarifler] .recipe-page:not(.recipe-editorial-detail){width:calc(100% - 28px);padding-top:14px}body[data-page=tarifler] .recipe-slide{height:auto;grid-template-columns:1fr;grid-template-rows:auto 220px}body[data-page=tarifler] .recipe-slide>div:first-child{padding:26px}body[data-page=tarifler] .recipe-slide h1,body[data-page=tarifler] .recipe-slide h2{font-size:37px}body[data-page=tarifler] .recipe-slide>.recipe-photo{height:220px}body[data-page=tarifler] .recipe-grid{gap:10px}body[data-site=market] .av24-recipe .av24-recipe-body{padding:10px}body[data-site=market] .av24-recipe h2{font-size:16px}body[data-page=kariyer] .av55-career-hero,body[data-page=tarifler] .av55-recipe-detail .recipe-detail-hero{grid-template-columns:1fr}body[data-page=tarifler] .av55-recipe-detail .recipe-detail-hero>.recipe-photo{height:250px;aspect-ratio:auto}body[data-page=tarifler] .av55-recipe-detail .recipe-detail-intro{padding:20px}body[data-page=tarifler] .av55-recipe-detail .recipe-jump{gap:12px}}
+@media(prefers-reduced-motion:reduce){body[data-site=market] .av24-offer .av24-product-photo>img{transition:none;transform:none!important}}
