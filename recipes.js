@@ -13,17 +13,48 @@ const recipeCardCrops={'firinda-tavuk':4,'akdeniz-salatasi':5,'bulgur-pilavi':6}
 const cardPhoto=r=>recipeCardCrops[r.id]!==undefined?'<span class="av24-crop av24-crop-'+recipeCardCrops[r.id]+'" role="img" aria-label="'+esc(r.name)+' temsili sunum görseli"></span><small class="av24-note">Temsili sunum</small>':'<img src="/assets/'+esc(r.image)+'" alt="" loading="lazy"><small class="av24-note">Temsili malzeme görseli</small>';
 const card=(r,featured=false)=>'<a class="av24-recipe'+(featured===true?' av24-lead':'')+'" href="'+url(r.id)+'"><div class="av24-dish">'+cardPhoto(r)+'<span class="av24-photo-tag">'+esc(r.category)+'</span></div><div class="av24-recipe-body"><span class="av24-body-tag">'+esc(r.category)+'</span><div class="av24-meta"><span>'+recipeClock+'Hazırlık: '+r.prep+' dk</span><span>'+recipePeople+r.servings+' kişilik</span></div><h2>'+esc(r.name)+'</h2><p class="av24-description">'+esc(r.description)+'</p>'+ (recipeDeals(r).some(d=>d.active)?'<span class="av24-deal">Şu anda reklamda olan malzemeler</span>':recipeDeals(r).length?'<span class="av24-deal is-upcoming">Yaklaşan kampanya ürünleri</span>':'')+'<span class="av24-cta">Tarifi Gör <span aria-hidden="true">→</span></span></div></a>';
 const stepTitles=[["Sebzeleri hazırlayın","Tavuğu lezzetlendirin","Tepsiyi düzenleyin","Fırında kızartın","Dinlendirin ve servis edin"],["Domatesli tabanı hazırlayın","Bulguru pişirin","Dinlendirin"],["Sebzeleri doğrayın","Peyniri ve zeytini ekleyin","Sosu hazırlayın"],["Köfte harcını hazırlayın","Tavada kızartın","Pişmeyi kontrol edin"],["Salatalığı hazırlayın","Yoğurtla karıştırın","Servis edin"],["Meyveleri hazırlayın","Yoğurdu paylaştırın","Kaseyi tamamlayın"]];// Explicit ingredient-to-product IDs; no invented prices or fuzzy name matches.
-const ingredientProducts={
-'firinda-tavuk':{0:['kippendijen']},
-'akdeniz-salatasi':{0:['sutdiyari','piknik60']},
-'ev-koftesi':{0:['rundergehakt']}
+// Stable ingredient families support new brands and future campaign product IDs.
+// Explicit product metadata has priority. Only conservative whole-name aliases are inferred.
+const ingredientFamilies={
+ 'firinda-tavuk':['chicken-thigh','potato','pepper','olive-oil',null],
+ 'bulgur-pilavi':['bulgur','tomato','onion','tomato-paste',null],
+ 'akdeniz-salatasi':['feta','tomato','cucumber','olive',null],
+ 'ev-koftesi':['ground-beef','onion','egg','breadcrumbs',null],
+ 'yogurtlu-meze':['strained-yogurt','garlic','cucumber','dill','olive-oil'],
+ 'meyveli-yogurt':['plain-yogurt','apple','orange','oats']
 };
+const familyIds={kippendijen:'chicken-thigh',rundergehakt:'ground-beef',sutdiyari:'feta',piknik60:'feta'};
+const aliases={
+ 'chicken-thigh':/\\b(kippendijen|kipdijfilet|tavuk but|chicken thighs?)\\b/,
+ 'ground-beef':/\\b(rundergehakt|dana kiyma|ground beef|beef mince)\\b/,
+ feta:/\\b(fetakaas|feta|beyaz peynir)\\b/,
+ potato:/^(aardappelen|aardappel|patates|potatoes?)( |$)/,
+ pepper:/^(paprika|dolmalik biber|bell peppers?)( |$)/,
+ tomato:/^(salkım tomaten?|tomaten?|domates|tomatoes?)( |$)/,
+ onion:/^(uien|ui|sogan|onions?)( |$)/,
+ cucumber:/^(komkommer|salatalik|cucumbers?)( |$)/,
+ olive:/^(olijven|zeytin|olives?)( |$)/,
+ 'olive-oil':/\\b(olijfolie|zeytinyagi|olive oil)\\b/,
+ bulgur:/\\b(bulgur|bulghur)\\b/,
+ 'tomato-paste':/\\b(tomatenpuree|domates salcasi|tomato paste)\\b/,
+ egg:/^(eieren|ei|yumurta|eggs?)( |$)/,
+ breadcrumbs:/\\b(paneermeel|galeta unu|breadcrumbs)\\b/,
+ garlic:/^(knoflook|sarimsak|garlic)( |$)/,
+ dill:/^(dille|dereotu|dill)( |$)/,
+ 'strained-yogurt':/\\b(uitgelekte yoghurt|suzme yogurt|strained yogurt)\\b/,
+ 'plain-yogurt':/\\b(naturel yoghurt|yoghurt naturel|sade yogurt|plain yogurt)\\b/,
+ apple:/^(appel|appels|elma|apples?)( |$)/,
+ orange:/^(sinaasappel|sinaasappels|portakal|oranges?)( |$)/,
+ oats:/\\b(havermout|yulaf ezmesi|rolled oats)\\b/
+};
+function normalizeProduct(s){return String(s||'').toLocaleLowerCase('tr').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/ı/g,'i').replace(/[^a-z0-9 ]/g,' ').replace(/\\s+/g,' ').trim();}
+function family(p){if(p.ingredientFamily)return p.ingredientFamily;if(familyIds[p.id])return familyIds[p.id];const n=normalizeProduct(p.name);if(/\\b(mix|mixen|saus|sauce|soep|soup|salade|salata|chips|sap|juice|dessert|aroma|flavour)\\b/.test(n))return null;const matches=Object.entries(aliases).filter(([,re])=>re.test(n));return matches.length===1?matches[0][0]:null;}
 const date=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Amsterdam',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 const liveCampaigns=(window.campaigns||[]).filter(c=>!c.demo&&c.start<=date&&date<=c.end).sort((a,b)=>b.start.localeCompare(a.start));
 const nextCampaigns=(window.campaigns||[]).filter(c=>!c.demo&&c.start>date).sort((a,b)=>a.start.localeCompare(b.start));
 const fmtPrice=n=>new Intl.NumberFormat('nl-NL',{style:'currency',currency:'EUR'}).format(n);
 const fmtDate=s=>s.split('-').reverse().join('.');
-function ingredientDeals(r,i){const ids=ingredientProducts[r.id]?.[i]||[];return ids.flatMap(id=>{for(const c of [...liveCampaigns,...nextCampaigns]){const p=c.products?.find(p=>p.id===id&&Number.isFinite(p.price));if(p)return [{p,c,active:c.start<=date}];}return [];});}
+function ingredientDeals(r,i){const target=ingredientFamilies[r.id]?.[i];if(!target)return [];const result=[];const seen=new Set();for(const c of [...liveCampaigns,...nextCampaigns]){for(const p of c.products||[]){if(family(p)!==target||!Number.isFinite(p.price)||p.price<0||seen.has(p.id))continue;seen.add(p.id);result.push({p,c,active:c.start<=date});}}return result;}
 function recipeDeals(r){return r.ingredients.flatMap((_,i)=>ingredientDeals(r,i));}
 function dealMarkup(d){return '<div class="ingredient-deal '+(d.active?'is-active':'is-upcoming')+'"><span class="ingredient-deal-label">'+(d.active?'ŞU ANDA REKLAMDA · ACTIE':'YAKLAŞAN KAMPANYA')+'</span><div class="ingredient-deal-main"><span>'+esc(d.p.name)+'<small>'+esc(d.p.unit)+'</small></span><strong>'+fmtPrice(d.p.price)+'</strong></div><small>'+fmtDate(d.c.start)+' – '+fmtDate(d.c.end)+'</small>'+(d.p.availability?'<small>'+esc(d.p.availability)+'</small>':'')+'<a href="/market/#weekly-title">Reklamı incele ↗</a></div>';}
 const requestedRecipe=new URLSearchParams(location.search).get('tarif');const selected=recipes.find(r=>r.id===requestedRecipe);if(requestedRecipe&&!selected){root.innerHTML='<section class="recipe-missing"><h1>Tarif bulunamadı</h1><p>Bu tarif artık mevcut olmayabilir.</p><a class="recipe-primary" href="/market/tarifler/">Tüm tarifler</a></section>';return;}
