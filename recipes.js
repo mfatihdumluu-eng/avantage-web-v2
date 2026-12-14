@@ -25,30 +25,30 @@ const ingredientFamilies={
 };
 const familyIds={kippendijen:'chicken-thigh',rundergehakt:'ground-beef',sutdiyari:'feta',piknik60:'feta'};
 const aliases={
- 'chicken-thigh':/\\b(kippendijen|kipdijfilet|tavuk but|chicken thighs?)\\b/,
- 'ground-beef':/\\b(rundergehakt|dana kiyma|ground beef|beef mince)\\b/,
- feta:/\\b(fetakaas|feta|beyaz peynir)\\b/,
+ 'chicken-thigh':/\b(kippendijen|kipdijfilet|tavuk but|chicken thighs?)\b/,
+ 'ground-beef':/\b(rundergehakt|dana kiyma|ground beef|beef mince)\b/,
+ feta:/\b(fetakaas|feta|beyaz peynir)\b/,
  potato:/^(aardappelen|aardappel|patates|potatoes?)( |$)/,
  pepper:/^(paprika|dolmalik biber|bell peppers?)( |$)/,
- tomato:/^(salkım tomaten?|tomaten?|domates|tomatoes?)( |$)/,
+ tomato:/^(salkim tomaten?|tomaten?|domates|tomatoes?)( |$)/,
  onion:/^(uien|ui|sogan|onions?)( |$)/,
  cucumber:/^(komkommer|salatalik|cucumbers?)( |$)/,
  olive:/^(olijven|zeytin|olives?)( |$)/,
- 'olive-oil':/\\b(olijfolie|zeytinyagi|olive oil)\\b/,
- bulgur:/\\b(bulgur|bulghur)\\b/,
- 'tomato-paste':/\\b(tomatenpuree|domates salcasi|tomato paste)\\b/,
+ 'olive-oil':/\b(olijfolie|zeytinyagi|olive oil)\b/,
+ bulgur:/\b(bulgur|bulghur)\b/,
+ 'tomato-paste':/\b(tomatenpuree|domates salcasi|tomato paste)\b/,
  egg:/^(eieren|ei|yumurta|eggs?)( |$)/,
- breadcrumbs:/\\b(paneermeel|galeta unu|breadcrumbs)\\b/,
+ breadcrumbs:/\b(paneermeel|galeta unu|breadcrumbs)\b/,
  garlic:/^(knoflook|sarimsak|garlic)( |$)/,
  dill:/^(dille|dereotu|dill)( |$)/,
- 'strained-yogurt':/\\b(uitgelekte yoghurt|suzme yogurt|strained yogurt)\\b/,
- 'plain-yogurt':/\\b(naturel yoghurt|yoghurt naturel|sade yogurt|plain yogurt)\\b/,
+ 'strained-yogurt':/\b(uitgelekte yoghurt|suzme yogurt|strained yogurt)\b/,
+ 'plain-yogurt':/\b(naturel yoghurt|yoghurt naturel|sade yogurt|plain yogurt)\b/,
  apple:/^(appel|appels|elma|apples?)( |$)/,
  orange:/^(sinaasappel|sinaasappels|portakal|oranges?)( |$)/,
- oats:/\\b(havermout|yulaf ezmesi|rolled oats)\\b/
+ oats:/\b(havermout|yulaf ezmesi|rolled oats)\b/
 };
-function normalizeProduct(s){return String(s||'').toLocaleLowerCase('tr').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/ı/g,'i').replace(/[^a-z0-9 ]/g,' ').replace(/\\s+/g,' ').trim();}
-function family(p){if(p.ingredientFamily)return p.ingredientFamily;if(familyIds[p.id])return familyIds[p.id];const n=normalizeProduct(p.name);if(/\\b(mix|mixen|saus|sauce|soep|soup|salade|salata|chips|sap|juice|dessert|aroma|flavour)\\b/.test(n))return null;const matches=Object.entries(aliases).filter(([,re])=>re.test(n));return matches.length===1?matches[0][0]:null;}
+function normalizeProduct(s){return String(s||'').toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();}
+function family(p){if(p.ingredientFamily)return p.ingredientFamily;if(familyIds[p.id])return familyIds[p.id];const n=normalizeProduct(p.name);if(/\b(mix|mixen|saus|sauce|soep|soup|salade|salata|chips|sap|juice|dessert|aroma|flavour)\b/.test(n))return null;const matches=Object.entries(aliases).filter(([,re])=>re.test(n));return matches.length===1?matches[0][0]:null;}
 const date=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Amsterdam',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 const liveCampaigns=(window.campaigns||[]).filter(c=>!c.demo&&c.start<=date&&date<=c.end).sort((a,b)=>b.start.localeCompare(a.start));
 const nextCampaigns=(window.campaigns||[]).filter(c=>!c.demo&&c.start>date).sort((a,b)=>a.start.localeCompare(b.start));
