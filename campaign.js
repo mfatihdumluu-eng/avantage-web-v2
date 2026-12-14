@@ -243,3 +243,7 @@ window.campaigns.push({
     }
   ]
 });
+
+// V28 local store offers. Kept separate from national campaign and flipbook data.
+// Add only approved real offers: {id,branchIds:["breda"],start:"YYYY-MM-DD",end:"YYYY-MM-DD",active:true,products:[{id,name,unit,price,image,availability}]}.
+window.branchCampaigns = [];
