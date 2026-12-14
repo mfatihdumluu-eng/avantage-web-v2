@@ -546,3 +546,38 @@ body[data-page=kampanyalar] #av33-general{
 @media(max-width:860px){body[data-page=kampanyalar] #av26-root,body[data-page=kampanyalar] #av33-general{width:calc(100% - 36px)}}
 @media(max-width:590px){body[data-page=kampanyalar] #av26-root,body[data-page=kampanyalar] #av33-general{width:calc(100% - 28px)}}
 @media(max-width:480px){body[data-site=market] #main .av62-product-grid,body[data-site=market] #main .av26 .av62-product-grid{gap:9px}}
+
+/* V63: identical footer geometry for every retail card, including preview and bulk offers. */
+body[data-site=market] #main .av59-card .av53-bottom{
+ display:grid;grid-template-columns:minmax(0,1fr) minmax(0,112px);gap:8px;
+ align-items:center;min-height:84px;height:84px;flex-shrink:0;
+ box-sizing:border-box;padding-top:8px;
+}
+body[data-site=market] #main .av59-card .av24-prices{
+ display:grid;grid-template-rows:13px 30px 19px;gap:2px;align-items:center;
+ min-width:0;margin:0;padding:0;align-content:center;
+}
+body[data-site=market] #main .av59-card .av63-old-slot,
+body[data-site=market] #main .av59-card .av63-bulk-slot{display:block;min-width:0;overflow:hidden;white-space:nowrap;line-height:1.2}
+body[data-site=market] #main .av59-card .av24-prices>strong{
+ line-height:30px;font-size:clamp(17px,9cqw,26px);align-self:center;white-space:nowrap;
+}
+body[data-site=market] #main .av59-card .av63-bulk-slot .av24-bulk{display:flex;flex-wrap:nowrap;align-items:center;gap:3px;white-space:nowrap;overflow:hidden}
+body[data-site=market] #main .av59-card .av63-bulk-slot .av24-bulk small{overflow:hidden;text-overflow:ellipsis}
+body[data-site=market] #main .av59-card .av63-action-slot{width:100%;min-width:0;display:grid;align-items:center}
+body[data-site=market] #main .av59-card .av63-action-slot .av59-action{width:100%;min-width:0}
+body[data-site=market] #main .av59-card .av63-action-slot .av24-add{
+ width:100%;max-width:none;min-width:0;height:44px;min-height:44px;
+ padding:6px;justify-content:center;align-items:center;gap:5px;
+ border-radius:999px;font-size:11px;white-space:nowrap;box-sizing:border-box;
+}
+body[data-site=market] #main .av59-card .av63-action-slot .av59-counter{width:100%;box-sizing:border-box}
+@container(max-width:220px){
+ body[data-site=market] #main .av59-card .av53-bottom{grid-template-columns:minmax(0,1fr) 44px}
+ body[data-site=market] #main .av59-card .av63-action-slot .av24-add{font-size:10px;padding:3px;white-space:normal;overflow-wrap:anywhere}
+}
+@container(max-width:220px){
+ body[data-site=market] #main .av59-card .av53-bottom{height:132px;min-height:132px;grid-template-columns:1fr;grid-template-rows:70px 44px;gap:4px}
+ body[data-site=market] #main .av59-card .av63-action-slot .av24-add{width:100%;white-space:nowrap}
+ body[data-site=market] #main .av59-card .av63-action-slot .av24-add[data-av59-delta] span{position:static;width:auto;height:auto;overflow:visible;clip-path:none}
+}
