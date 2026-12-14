@@ -442,29 +442,37 @@ if (site === 'market') {
   listDialog.addEventListener('close',()=>listButton.focus());
   updateListButton();
   productDialog.addEventListener('click',e=>{const b=e.target.closest('[data-list-add]');if(!b)return;const p=products.find(x=>x.id===b.dataset.listAdd);if(!p||!addToList(p))return;b.textContent='✓ Listeye eklendi · Tekrar ekle';});
+  // V36: alternatives use only the product pool supplied by the current campaign or branch.
+  function avFamily(p){return p.ingredientFamily||p.productFamily||((window.avProductFamilies||{})[p.id])||null;}
+  function avQuantity(unit){const m=String(unit||'').trim().match(/^(\d+(?:[.,]\d+)?)\s*(kg|g|l|ml|stuks?|pcs?)$/i);if(!m)return null;const n=Number(m[1].replace(',','.')),u=m[2].toLowerCase();if(!Number.isFinite(n)||n<=0)return null;return {type:['g','kg'].includes(u)?'kg':['l','ml'].includes(u)?'l':'stuk',amount:['g','ml'].includes(u)?n/1000:n};}
+  function avAlternatives(product,pool){const family=avFamily(product),quantity=avQuantity(product.unit);const seen=new Set();return (pool||[]).filter(p=>{if(!p||p.id===product.id||seen.has(p.id)||!Number.isFinite(p.price)||p.price<0||Boolean(p.preview)!==Boolean(product.preview))return false;seen.add(p.id);return true;}).map(p=>{const sameFamily=Boolean(family&&family===avFamily(p)),sameCategory=Boolean(product.category&&product.category===p.category);const q=avQuantity(p.unit);const comparable=sameFamily&&quantity&&q&&quantity.type===q.type;const cheaper=Boolean(comparable&&p.price/q.amount<product.price/quantity.amount-0.000001);return {p,sameFamily,sameCategory,cheaper,unitPrice:comparable?p.price/q.amount:null,unitType:comparable?q.type:null,score:sameFamily?100+(cheaper?10:0):sameCategory?10:0};}).filter(x=>x.score>0).sort((a,b)=>b.score-a.score||(a.unitPrice??Infinity)-(b.unitPrice??Infinity)||a.p.name.localeCompare(b.p.name)).slice(0,4);}
+  function avAlternativeMarkup(product,pool){const items=avAlternatives(product,pool);if(!items.length)return '';return '<section class="av36-alternatives" aria-label="Alternatif ve benzer ürünler"><h3>Alternatieve producten</h3><p>Alternatif ve benzer kampanyalı ürünler</p><div class="av36-alt-grid">'+items.map((x,i)=>'<button type="button" class="av36-alt-card" data-av36-alt="'+i+'">'+(x.p.image?'<img src="'+escaped(x.p.image)+'" alt="" loading="lazy">':'<span class="av36-alt-empty">Görsel yok</span>')+'<span class="av36-alt-name">'+escaped(x.p.name)+'</span><small>'+escaped(x.p.unit)+'</small><strong>'+money(x.p.price)+'</strong><small class="av36-alt-kind">'+(x.sameFamily?'Alternatif ürün':'Aynı kategoriden')+'</small>'+(x.cheaper?'<small class="av36-alt-value">Birim fiyatı daha düşük</small>':'')+(x.unitPrice!==null?'<small>'+money(x.unitPrice)+' / '+escaped(x.unitType)+'</small>':'')+(x.p.preview?'<small>Örnek fiyat</small>':'')+'</button>').join('')+'</div></section>';}
+  function avBindAlternatives(product,pool,open){const items=avAlternatives(product,pool);productDialog.querySelectorAll('[data-av36-alt]').forEach(button=>button.onclick=()=>{const item=items[Number(button.dataset.av36Alt)];if(item)open(item.p);});}
   // V32: one product popup for national and local products.
-  window.avOpenLocalProduct=(product,branch,button)=>{
+  window.avOpenLocalProduct=(product,branch,button,pool=[])=>{
     if(!product||!branch||!Number.isFinite(product.price))return;
-    previousProductButton=button;
+    if(button)previousProductButton=button;
     const branchName=branch.name.replace(/^Avantage Supermarkt\s*[–-]\s*/,'');
     const period=product.preview?'Genel folder örnek fiyatı · Şube fiyatı doğrulanmadı':date.formatRange(new Date(product.start),new Date(product.end));
     document.querySelector('#product-detail').innerHTML=`<div class="av-detail-photo">${product.image?`<img class="detail-image" src="${escaped(product.image)}" alt="${escaped(product.name)}">`:'<span class="av-empty-photo">Ürün görseli henüz yok</span>'}</div>
-      <div class="dialog-copy"><p class="eyebrow">${product.preview?'VOORBEELD':'WINKELACTIE'} · ${escaped(branchName)} · ${escaped(product.unit)}</p><h2 id="product-name">${escaped(product.name)}</h2><p class="detail-price">${money(product.price)}</p><p>${escaped(period)}</p>${product.availability?`<p>${escaped(product.availability)}</p>`:''}<p>${product.preview?'Tasarım önizlemesi — geçerli mağaza kampanyası değildir.':`Deze aanbieding is uitsluitend geldig bij Avantage ${escaped(branchName)}. Bu kampanya yalnızca bu mağazada geçerlidir.`}</p>${!product.preview?`<button class="button primary av-add" type="button" data-local-list-add>+ Alışveriş listeme ekle</button>`:''}<a class="button primary" href="/market/magazalar/?sube=${encodeURIComponent(branch.id)}">Mağazayı Gör ${arrow}</a></div>`;
+      <div class="dialog-copy"><p class="eyebrow">${product.preview?'VOORBEELD':'WINKELACTIE'} · ${escaped(branchName)} · ${escaped(product.unit)}</p><h2 id="product-name">${escaped(product.name)}</h2><p class="detail-price">${money(product.price)}</p><p>${escaped(period)}</p>${product.availability?`<p>${escaped(product.availability)}</p>`:''}<p>${product.preview?'Tasarım önizlemesi — geçerli mağaza kampanyası değildir.':`Deze aanbieding is uitsluitend geldig bij Avantage ${escaped(branchName)}. Bu kampanya yalnızca bu mağazada geçerlidir.`}</p>${!product.preview?`<button class="button primary av-add" type="button" data-local-list-add>+ Alışveriş listeme ekle</button>`:''}<a class="button primary" href="/market/magazalar/?sube=${encodeURIComponent(branch.id)}">Mağazayı Gör ${arrow}</a></div>${avAlternativeMarkup(product,pool)}`;
     const add=productDialog.querySelector('[data-local-list-add]');
     if(add)add.onclick=()=>{if(product.start>localDate||product.end<localDate||product.price<0)return;const key='local:'+branch.id+':'+product.start+':'+product.id;const existing=shoppingList.find(x=>x.id===key);if(existing){existing.qty=Math.min(99,existing.qty+1);existing.price=product.price;}else shoppingList.push({id:key,name:product.name,unit:product.unit,price:product.price,qty:1,period:period+' · '+branchName,start:product.start,end:product.end,image:product.image||'',illustrative:!product.image});persistList();add.textContent='✓ Listeye eklendi · Tekrar ekle';};
-    productDialog.showModal();
+    avBindAlternatives(product,pool,next=>window.avOpenLocalProduct(next,branch,previousProductButton,pool));
+    if(!productDialog.open)productDialog.showModal();
   };
-  function openProduct(button) {
-    const product = products.find(item => item.id === button.dataset.product);
+  function openProduct(button,selectedProduct=null) {
+    const product = selectedProduct||products.find(item => item.id === button.dataset.product);
     if (!product) return;
-    previousProductButton = button;
+    if(button)previousProductButton = button;
     document.querySelector('#product-detail').innerHTML = `<div class="av-detail-photo">${product.image?`<img class="detail-image" src="${escaped(product.image)}" alt="${escaped(product.name)}">`:'<span class="av-empty-photo">Ürün görseli henüz yok</span>'}</div>
       <div class="dialog-copy"><p class="eyebrow">${escaped(product.category)} · ${escaped(product.unit)}</p>
         <h2 id="product-name">${escaped(product.name)}</h2><p class="detail-price">${price.format(product.price)}</p>
         <p>${draft ? 'Kampanya taslağı · ' : campaign.demo ? 'Örnek kampanya · ' : campaign.start > localDate ? 'Yakında başlayacak kampanya · ' : ''}${dateRange}</p>
         ${product.availability ? `<p>${escaped(product.availability)}</p>` : ''}
-        ${!campaign?.demo&&!draft?`<button class="button primary av-add" type="button" data-list-add="${escaped(product.id)}">+ Alışveriş listeme ekle</button>`:''}<a class="button primary" data-store-link href="${marketUrl('magazalar')}">Mağazaları Gör ${arrow}</a></div>`;
-    productDialog.showModal();
+        ${!campaign?.demo&&!draft?`<button class="button primary av-add" type="button" data-list-add="${escaped(product.id)}">+ Alışveriş listeme ekle</button>`:''}<a class="button primary" data-store-link href="${marketUrl('magazalar')}">Mağazaları Gör ${arrow}</a></div>${avAlternativeMarkup(product,products)}`;
+    avBindAlternatives(product,products,next=>openProduct(previousProductButton,next));
+    if(!productDialog.open)productDialog.showModal();
   }
   function openForm(kind) {
     const career = kind === 'career';
