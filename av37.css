@@ -516,3 +516,33 @@ body[data-site=market] .av31-retail-grid{margin:0;min-width:0;align-items:stretc
 body[data-site=market] .av31-retail-grid>.av59-card{width:100%;min-width:0;max-width:none;margin:0}
 body[data-site=market] .av32-group>.av29-has-offers{padding-inline:0;border:0;background:transparent;box-shadow:none}
 body[data-site=market] .av32-group{min-width:0;max-width:100%}
+
+/* V62: one explicit grid geometry across all three campaign surfaces. */
+body[data-site=market] #main .av62-product-grid,
+body[data-site=market] #main .av26 .av62-product-grid{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;
+ width:100%;min-width:0;max-width:100%;margin:0;align-items:stretch;
+}
+body[data-site=market] #main .av62-product-grid>.av59-card{
+ width:100%;min-width:0;max-width:none;margin:0;
+}
+body[data-site=market] #main .av62-product-grid .av24-main{
+ font-family:Manrope,system-ui,sans-serif;text-align:left;
+}
+body[data-site=market] #main .av62-product-grid .av53-bottom>.av24-add{
+ min-height:44px;height:44px;
+}
+body[data-site=market] #main .av32-group>.av29-has-offers{
+ padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;
+ min-width:0;width:100%;box-sizing:border-box;
+}
+body[data-page=kampanyalar] #av26-root,
+body[data-page=kampanyalar] #av33-general{
+ width:min(1440px,calc(100% - 64px));max-width:none;box-sizing:border-box;padding-inline:0;
+}
+@media(min-width:650px){body[data-site=market] #main .av62-product-grid,body[data-site=market] #main .av26 .av62-product-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}}
+@media(min-width:1000px){body[data-site=market] #main .av62-product-grid,body[data-site=market] #main .av26 .av62-product-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}}
+@media(min-width:1450px){body[data-site=market] #main .av62-product-grid,body[data-site=market] #main .av26 .av62-product-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}}
+@media(max-width:860px){body[data-page=kampanyalar] #av26-root,body[data-page=kampanyalar] #av33-general{width:calc(100% - 36px)}}
+@media(max-width:590px){body[data-page=kampanyalar] #av26-root,body[data-page=kampanyalar] #av33-general{width:calc(100% - 28px)}}
+@media(max-width:480px){body[data-site=market] #main .av62-product-grid,body[data-site=market] #main .av26 .av62-product-grid{gap:9px}}
