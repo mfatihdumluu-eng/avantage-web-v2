@@ -1,4 +1,4 @@
-/* V39: one historical product listing, nine explicitly marked catalogue concepts. No invented label data. */
+/* V40 illustrative packaging and example specifications; not verified food labels. */
 window.avBrandCatalog=[
   {
     "id": "yoghurt",
@@ -25,7 +25,13 @@ window.avBrandCatalog=[
     "ingredients": null,
     "nutrition": null,
     "unit": null,
-    "image": null
+    "image": "/assets/av40-yoghurt.svg",
+    "exampleUnit": "1 kg",
+    "exampleIngredients": "Süt ve yoğurt kültürü",
+    "accent": "#477eaa",
+    "shape": "tub",
+    "label": "Sade yoğurt",
+    "illustrativeImage": true
   },
   {
     "id": "feta",
@@ -51,7 +57,13 @@ window.avBrandCatalog=[
     "ingredients": null,
     "nutrition": null,
     "unit": null,
-    "image": null
+    "image": "/assets/av40-feta.svg",
+    "exampleUnit": "800 g",
+    "exampleIngredients": "Süt, tuz, peynir kültürü",
+    "accent": "#447c9b",
+    "shape": "tin",
+    "label": "Beyaz peynir",
+    "illustrativeImage": true
   },
   {
     "id": "rijst",
@@ -75,7 +87,13 @@ window.avBrandCatalog=[
     "ingredients": null,
     "nutrition": null,
     "unit": null,
-    "image": null
+    "image": "/assets/av40-rijst.svg",
+    "exampleUnit": "5 kg",
+    "exampleIngredients": "Basmati pirinç",
+    "accent": "#456b49",
+    "shape": "bag",
+    "label": "Basmati",
+    "illustrativeImage": true
   },
   {
     "id": "bulgur",
@@ -101,7 +119,13 @@ window.avBrandCatalog=[
     "ingredients": null,
     "nutrition": null,
     "unit": null,
-    "image": null
+    "image": "/assets/av40-bulgur.svg",
+    "exampleUnit": "1 kg",
+    "exampleIngredients": "Durum buğdayı",
+    "accent": "#ba8136",
+    "shape": "bag",
+    "label": "Bulgur",
+    "illustrativeImage": true
   },
   {
     "id": "linzen",
@@ -125,7 +149,13 @@ window.avBrandCatalog=[
     "ingredients": null,
     "nutrition": null,
     "unit": null,
-    "image": null
+    "image": "/assets/av40-linzen.svg",
+    "exampleUnit": "1 kg",
+    "exampleIngredients": "Kırmızı mercimek",
+    "accent": "#b95a34",
+    "shape": "bag",
+    "label": "Rode linzen",
+    "illustrativeImage": true
   },
   {
     "id": "kikkererwten",
@@ -149,7 +179,13 @@ window.avBrandCatalog=[
     "ingredients": null,
     "nutrition": null,
     "unit": null,
-    "image": null
+    "image": "/assets/av40-kikkererwten.svg",
+    "exampleUnit": "1 kg",
+    "exampleIngredients": "Nohut",
+    "accent": "#a78145",
+    "shape": "bag",
+    "label": "Kikkererwten",
+    "illustrativeImage": true
   },
   {
     "id": "olijfolie",
@@ -176,7 +212,13 @@ window.avBrandCatalog=[
     "ingredients": null,
     "nutrition": null,
     "unit": null,
-    "image": null
+    "image": "/assets/av40-olijfolie.svg",
+    "exampleUnit": "1 L",
+    "exampleIngredients": "Zeytinyağı",
+    "accent": "#658044",
+    "shape": "bottle",
+    "label": "Olijfolie",
+    "illustrativeImage": true
   },
   {
     "id": "olijven",
@@ -202,7 +244,13 @@ window.avBrandCatalog=[
     "ingredients": null,
     "nutrition": null,
     "unit": null,
-    "image": null
+    "image": "/assets/av40-olijven.svg",
+    "exampleUnit": "700 g",
+    "exampleIngredients": "Yeşil zeytin, su, tuz",
+    "accent": "#71813d",
+    "shape": "jar",
+    "label": "Groene olijven",
+    "illustrativeImage": true
   },
   {
     "id": "tomatenpuree",
@@ -228,7 +276,13 @@ window.avBrandCatalog=[
     "ingredients": null,
     "nutrition": null,
     "unit": null,
-    "image": null
+    "image": "/assets/av40-tomatenpuree.svg",
+    "exampleUnit": "830 g",
+    "exampleIngredients": "Domates",
+    "accent": "#b64438",
+    "shape": "tin",
+    "label": "Tomatenpuree",
+    "illustrativeImage": true
   },
   {
     "id": "thee",
@@ -252,6 +306,12 @@ window.avBrandCatalog=[
     "ingredients": null,
     "nutrition": null,
     "unit": null,
-    "image": null
+    "image": "/assets/av40-thee.svg",
+    "exampleUnit": "500 g",
+    "exampleIngredients": "Siyah çay",
+    "accent": "#754738",
+    "shape": "box",
+    "label": "Zwarte thee",
+    "illustrativeImage": true
   }
 ];
