@@ -480,7 +480,7 @@ if (site === 'market') {
     if(add)add.onclick=()=>{if(product.start>localDate||product.end<localDate||product.price<0)return;const key='local:'+branch.id+':'+product.start+':'+product.id;const existing=shoppingList.find(x=>x.id===key);if(existing){existing.qty=Math.min(99,existing.qty+1);existing.price=product.price;}else shoppingList.push({id:key,name:product.name,unit:product.unit,price:product.price,qty:1,period:period+' · '+branchName,start:product.start,end:product.end,image:product.image||'',illustrative:!product.image});persistList();add.textContent='✓ Listeye eklendi · Tekrar ekle';};
     avBindAlternatives(product,pool,next=>window.avOpenLocalProduct(next,branch,previousProductButton,pool));
     if(!productDialog.open)productDialog.showModal();
-    productDialog.scrollTop=0;
+    productDialog.scrollTop=0;document.querySelector('#product-detail').scrollTop=0;
   };
   function openProduct(button,selectedProduct=null) {
     const product = selectedProduct||products.find(item => item.id === button.dataset.product);
@@ -494,7 +494,7 @@ if (site === 'market') {
         ${!campaign?.demo&&!draft?`<button class="button primary av-add" type="button" data-list-add="${escaped(product.id)}">+ Alışveriş listeme ekle</button>`:''}<a class="button primary" data-store-link href="${marketUrl('magazalar')}">Mağazaları Gör ${arrow}</a></div>${avAlternativeMarkup(product,products)}`;
     avBindAlternatives(product,products,next=>openProduct(previousProductButton,next));
     if(!productDialog.open)productDialog.showModal();
-    productDialog.scrollTop=0;
+    productDialog.scrollTop=0;document.querySelector('#product-detail').scrollTop=0;
   }
   function openForm(kind) {
     const career = kind === 'career';
