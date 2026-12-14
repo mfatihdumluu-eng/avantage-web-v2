@@ -131,3 +131,20 @@ body[data-site=market] #navigation a{white-space:nowrap}
 .av45-product-layout .av43-accordion[open]>summary{color:#881422}
 @media(min-width:761px) and (max-height:540px){.av45-product-layout>.av42-visual{position:static}.av45-product-layout .av42-pack{max-height:none}}
 @media(max-width:760px){#av37-catalog.av45-detail .av45-product-layout{grid-template-columns:minmax(0,1fr);gap:18px}.av45-product-layout>.av42-visual{position:static}.av45-product-layout .av42-pack{aspect-ratio:1.3;max-height:340px}.av45-product-layout .av43-information{margin-top:20px}}
+
+/* V46: consistent product modal geometry, regardless of title or alternatives. */
+body[data-site=market] #product-dialog{width:min(820px,calc(100% - 24px));height:min(720px,calc(100dvh - 24px));max-height:calc(100dvh - 24px);padding:0;overflow:hidden}
+body[data-site=market] #product-dialog #product-detail{height:100%;display:grid;grid-template-columns:minmax(0,45fr) minmax(0,55fr);grid-template-rows:390px minmax(0,1fr);align-content:start;overflow-y:auto;overflow-x:hidden;scrollbar-gutter:stable;overscroll-behavior:contain}
+body[data-site=market] #product-dialog .av-detail-photo{height:390px;min-height:0;max-height:390px;padding:24px;overflow:hidden}
+body[data-site=market] #product-dialog .av-detail-photo .detail-image{width:100%;height:100%;max-height:340px;object-fit:contain;aspect-ratio:auto}
+body[data-site=market] #product-dialog .dialog-copy{height:390px;min-height:0;max-height:390px;overflow-y:auto;scrollbar-gutter:stable;padding:38px 24px 24px;gap:10px;justify-content:flex-start}
+body[data-site=market] #product-dialog .dialog-copy>*{flex-shrink:0}
+body[data-site=market] #product-dialog #product-name{font-size:clamp(23px,3vw,34px);line-height:1.14;height:2.28em;min-height:2.28em;max-height:2.28em;flex:0 0 2.28em;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
+body[data-site=market] #product-dialog .dialog-copy .eyebrow{line-height:1.35;height:2.7em;min-height:2.7em;max-height:2.7em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+body[data-site=market] #product-dialog .detail-price{line-height:1.1;min-height:1.1em}
+body[data-site=market] #product-dialog .av36-alternatives{grid-column:1/-1;min-height:0;overflow:auto;align-content:start;scrollbar-gutter:stable}
+body[data-site=market] #product-dialog .av36-alt-grid{align-items:stretch}
+body[data-site=market] #product-dialog .av36-alt-card{min-height:218px}
+body[data-site=market] #product-dialog .av36-alt-value{min-height:1.4em}
+body[data-site=market] #product-dialog [data-close]{position:absolute;top:10px;right:10px;margin:0;z-index:6}
+@media(max-width:650px){body[data-site=market] #product-dialog{height:calc(100dvh - 24px)}body[data-site=market] #product-dialog #product-detail{display:block;overflow-y:auto;height:100%}body[data-site=market] #product-dialog .av-detail-photo{height:180px;max-height:180px;padding:12px;border-right:0}body[data-site=market] #product-dialog .av-detail-photo .detail-image{max-height:156px}body[data-site=market] #product-dialog .dialog-copy{height:auto;min-height:330px;max-height:none;overflow:visible;padding:18px;gap:8px}body[data-site=market] #product-dialog #product-name{font-size:25px}body[data-site=market] #product-dialog .av36-alternatives{overflow:visible}}
