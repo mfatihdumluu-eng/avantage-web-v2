@@ -617,3 +617,6 @@ body[data-site=market] #product-dialog .av68-recommend{background:#128048;border
 body[data-site=market] #product-dialog .av68-recommend:hover{background:#0b6939;border-color:#0b6939;color:white}
 body[data-site=market] #product-dialog .av68-recommend svg{width:19px;height:19px;flex-shrink:0}
 @media(max-width:700px){body[data-site=market] #product-dialog .av68-product-links .button{min-height:38px}}
+
+/* V73: general product popups only show recommendation. */
+body[data-site=market] #product-dialog .av68-product-links.av73-share-only{grid-template-columns:minmax(0,1fr)}
