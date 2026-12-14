@@ -365,3 +365,19 @@ body[data-site=market] .av53-bottom .av24-add:hover{background:#b71427;color:whi
 body[data-site=market] .av53-compact .av31-date{font-size:10px;line-height:1.3;min-height:2.6em}
 @container(max-width:205px){body[data-site=market] .av53-bottom .av24-add{padding:5px 7px;font-size:10px;gap:3px}body[data-site=market] .av53-bottom .av24-add svg{width:13px;height:13px}body[data-site=market] .av53-bottom .av24-prices>strong{font-size:19px}}
 @container(max-width:155px){body[data-site=market] .av53-bottom{gap:4px}body[data-site=market] .av53-bottom .av24-add:has([data-unused]){padding:5px}body[data-site=market] .av53-bottom .av24-add[data-card-add]{width:34px;padding:5px}body[data-site=market] .av53-bottom .av24-add[data-card-add] span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}body[data-site=market] .av53-bottom .av24-add[data-card-add] svg{width:17px;height:17px}body[data-site=market] .av53-bottom .av24-add[data-av28-offer]{font-size:9px;padding:4px}body[data-site=market] .av53-bottom .av24-prices>strong{font-size:17px}}
+
+/* V54: soft layered shadows, refined compact product cards */
+body[data-site=market] .av24-offer{border:1px solid #e8dfd8;border-radius:13px;background:#fff;box-shadow:0 2px 3px #30252608,0 6px 15px #30252612,0 12px 24px #30252606;transition:box-shadow .2s ease,border-color .2s ease;transform:none}
+body[data-site=market] .av24-offer:hover,body[data-site=market] .av24-offer:focus-within{border-color:#d6b8b8;box-shadow:0 3px 6px #3025260c,0 9px 22px #3025261b;transform:none}
+body[data-site=market] .av53-compact.av24-offer{padding:clamp(10px,1.05vw,15px);gap:8px;background:#fff;box-shadow:0 2px 3px #30252608,0 6px 15px #30252612,0 12px 24px #30252606}
+body[data-site=market] .av53-compact.av24-offer:hover,body[data-site=market] .av53-compact.av24-offer:focus-within{box-shadow:0 3px 6px #3025260c,0 9px 22px #3025261b;transform:none}
+body[data-site=market] .av53-compact .av24-product-photo{background:#f8f5f1;border-radius:9px}
+body[data-site=market] .av53-compact .av24-tag{border-radius:999px;background:#f5e8e1;font-weight:600;letter-spacing:0}
+body[data-site=market] .av53-compact .av24-ribbon{border-radius:7px;letter-spacing:.025em}
+body[data-site=market] .av53-bottom{border-top-color:#eee5df;align-items:end}
+body[data-site=market] .av53-bottom .av24-add{background:#fff8f8;border-width:1px;font-weight:700;box-shadow:none}
+body[data-site=market] .av53-bottom .av24-add:hover{background:#b71427;color:#fff}
+body[data-site=market] .av37-brand-card .av37-brand-photo{border-radius:9px;background:#f8f5f1}
+body[data-site=market] :is(#home-offers,#products,.av37-brand-grid,.av31-retail-grid){row-gap:20px}
+@media(max-width:760px){body[data-site=market] .av53-compact.av24-offer{padding:9px;gap:6px}body[data-site=market] :is(#home-offers,#products,.av37-brand-grid,.av31-retail-grid){row-gap:14px}}
+@media(prefers-reduced-motion:reduce){body[data-site=market] .av24-offer{transition:none}}
