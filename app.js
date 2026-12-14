@@ -147,7 +147,7 @@ if (site === 'market') {
   <section class="wrap av37-home-section" id="av37-brand"><div class="av37-brand-feature"><div><p class="av37-kicker">ONZE EIGEN MERK</p><h2>Avantage markalı ürünler</h2><p>Avantage ürün kataloğunu ve kullanım önerilerini keşfedin. Örnek ürünler ayrıca işaretlenmiştir; ambalaj bilgileri doğrulandıkça eklenecektir.</p><a class="button primary" href="${marketUrl('avantage-urunleri')}">Ürün kataloğu ${arrow}</a></div><div class="av37-brand-art"><img src="/assets/avantage-brand.png" alt="Avantage" loading="lazy"><p>Mutfağınızda Avantage</p></div></div>${brandHomeCards?'<div class="av37-brand-grid">'+brandHomeCards+'</div>':''}</section>
   <section class="wrap av37-home-section"><div class="av37-section-head"><div><p class="av37-kicker">AVANTAGE MUTFAK</p><h2>Son eklenen tarifler</h2></div><a class="av37-link" href="${marketUrl('tarifler')}">Tüm tarifler ${arrow}</a></div><div class="av37-home-recipes">${latestRecipes.map(homeRecipeCard).join('')}</div></section>
   <section class="home-departments" id="avantage-products"><div class="wrap section">
-    <div class="section-title"><div><h2>Reyonlarımızı keşfedin</h2><p>Günlük alışverişiniz için farklı ürün grupları.</p></div></div>
+    
     <div class="department-grid">${[['Sebzeler','/assets/pepper.jpg','Taze ürünler'],['Meyveler','/assets/apple.jpg','Mevsimin lezzetleri'],['Fırın','/assets/bread.jpg','Ekmek çeşitleri'],['Temel Gıda','/assets/oil.jpg','Mutfağınız için']].map(([label,img,desc])=>`<article class="department-card"><img src="${img}" alt="" loading="lazy"><div><h3>${label}</h3><p>${desc}</p></div></article>`).join('')}</div>
     <p class="assortment-note">Ürün çeşitleri mağazaya göre değişebilir.</p></div>
   </section>
