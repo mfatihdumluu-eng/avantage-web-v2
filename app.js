@@ -225,7 +225,7 @@ if (site === 'market') {
     const label = draft ? 'TASLAK DERGİ' : campaign.demo ? 'ÖRNEK DERGİ' : campaign.start>localDate?'GELECEK KAMPANYA':'AVANTAGE SÜPER MARKET';
     const interiors = pages.map((page, index) => ({
       ...page, kind: 'content', number: index + 1,
-      items: page.products.map(id => products.find(product => product.id === id)).filter(Boolean)
+      items: [...new Set([...(Array.isArray(page.products)?page.products:[]),...(Array.isArray(page.hotspots)?page.hotspots.map(h=>h?.productId):[])])].map(id => products.find(product => product.id === id)).filter(Boolean)
     }));
     // A physical leaf has two sides. An odd interior count needs a final blank side.
     const bookPages = [null, { kind: 'front' }, ...interiors];
@@ -258,7 +258,7 @@ if (site === 'market') {
       const color = /^#[0-9a-f]{6}$/i.test(page.color ?? '') ? page.color : '#e6edda';
       return `<div class="magazine-page" style="background-color:${color}">
         ${page.image
-          ? `<img class="magazine-image" src="${escaped(page.image)}" width="1080" height="1440" alt="${escaped(page.title)}">`
+          ? `<img class="magazine-image" src="${escaped(page.image)}" width="1080" height="1440" alt="${escaped(page.title)}">${(Array.isArray(page.hotspots)?page.hotspots:[]).filter(h=>h&&page.items.some(p=>p.id===h.productId)&&[h.x,h.y,h.w,h.h].every(Number.isFinite)&&h.x>=0&&h.y>=0&&h.w>0&&h.h>0&&h.x+h.w<=100&&h.y+h.h<=100).map(h=>`<button type="button" class="av55-folder-hotspot" data-product="${escaped(h.productId)}" style="left:${h.x}%;top:${h.y}%;width:${h.w}%;height:${h.h}%" aria-label="${escaped(page.items.find(p=>p.id===h.productId).name)}"></button>`).join('')}`
           : `<div class="magazine-layout">
             <div class="magazine-heading">
               <p class="eyebrow">AVANTAGE SÜPER MARKET</p>
