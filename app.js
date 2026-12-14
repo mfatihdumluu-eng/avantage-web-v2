@@ -5,6 +5,7 @@ const marketLinks = [
   ['Kampanyalar', 'kampanyalar', 'Haftanın indirimli ürünlerini inceleyin.'],
   ['Kampanya Dergisi', 'dergi', 'Güncel dergiyi sayfa sayfa çevirin.'],
   ['Yemek Tarifleri', 'tarifler', 'Günlük sofralar için pratik tarifler.'],
+  ['Avantage Ürünleri', 'avantage-urunleri', 'Kendi markamızın ürünlerini keşfedin.'],
   ['Mağazalarımız', 'magazalar', 'Şube adreslerini ve telefonlarını bulun.'],
   ['İş Başvurusu', 'kariyer', 'Avantage ekibine katılmak için başvurun.'],
   ['Hakkımızda', 'hakkimizda', 'Misyonumuzu ve vizyonumuzu keşfedin.'],
@@ -115,6 +116,11 @@ if (site === 'market') {
   const price = new Intl.NumberFormat('nl-NL', { style: 'currency', currency: 'EUR' });
   let activeCategory = 'Tümü';
   let previousProductButton;
+  const latestRecipes=(window.avRecipes||[]).slice().reverse().sort((a,b)=>(b.publishedAt||'').localeCompare(a.publishedAt||'')).slice(0,4);
+  function homeRecipeCard(r){const crop={'firinda-tavuk':4,'akdeniz-salatasi':5,'bulgur-pilavi':6}[r.id];const photo=crop!==undefined?'<span class="av24-crop av24-crop-'+crop+'" role="img" aria-label="'+escaped(r.name)+' temsili sunum"></span><small class="av24-note">Temsili sunum</small>':'<img src="/assets/'+escaped(r.image)+'" alt="" loading="lazy"><small class="av24-note">Temsili malzeme görseli</small>';return '<a class="av24-recipe" href="/market/tarifler/?tarif='+encodeURIComponent(r.id)+'"><div class="av24-dish">'+photo+'<span class="av24-photo-tag">'+escaped(r.category)+'</span></div><div class="av24-recipe-body"><div class="av24-meta"><span>'+escaped(r.time)+'</span><span>'+escaped(r.servings)+' kişilik</span></div><h2>'+escaped(r.name)+'</h2><p class="av24-description">'+escaped(r.description)+'</p><span class="av24-cta">Tarifi Gör →</span></div></a>';}
+  const marketBranches=branches.filter(b=>b.business==='market');
+  const brandProducts=(window.avBrandCatalog||[]).filter(p=>p.active===true&&p.brand==='Avantage'&&p.id&&p.name).slice(0,4);
+  const brandHomeCards=brandProducts.map(p=>'<a class="av24-offer av37-brand-card" href="/market/avantage-urunleri/?urun='+encodeURIComponent(p.id)+'"><span class="av24-tag">'+escaped(p.category||'Avantage')+'</span><div class="av37-brand-photo">'+(p.image?'<img src="'+escaped(p.image)+'" alt="'+escaped(p.name)+'">':'<span>Görsel hazırlanıyor</span>')+'</div><strong class="av24-product-name">'+escaped(p.name)+'</strong><span class="av24-unit">'+escaped(p.unit||'')+'</span><span class="av24-add">Ürünü keşfet →</span></a>').join('');
   const content = {
     home: `<section class="wrap market-hero-wrap market-slider" aria-roledescription="carousel" aria-label="Avantage öne çıkanlar">
     <div class="market-slides" id="market-slides">
@@ -129,19 +135,23 @@ if (site === 'market') {
     <div class="slider-controls"><button type="button" data-slide-step="-1" aria-label="Önceki slayt">‹</button><div class="slider-dots">${Array.from({length:5},(_,i)=>`<button type="button" data-slide-index="${i}" aria-label="Slayt ${i+1}" aria-current="${i===0}"></button>`).join('')}</div><button type="button" data-slide-step="1" aria-label="Sonraki slayt">›</button><button type="button" data-slide-play aria-label="Otomatik geçişi durdur">Ⅱ</button></div>
   </section>
   <section class="wrap market-shortcuts jubilee-inspired" aria-label="Hızlı erişim">
-    <a class="market-shortcut shortcut-products" href="#avantage-products"><div class="shortcut-visual"><img src="/assets/market.jpg" alt="" loading="lazy"></div><div class="shortcut-caption"><div><h2>Avantage Ürünleri</h2><p>Ürünleri keşfet</p></div><span class="shortcut-arrow">${arrow}</span></div></a>
+    <a class="market-shortcut shortcut-products" href="${marketUrl('avantage-urunleri')}"><div class="shortcut-visual"><img src="/assets/market.jpg" alt="" loading="lazy"></div><div class="shortcut-caption"><div><h2>Avantage Ürünleri</h2><p>Ürünleri keşfet</p></div><span class="shortcut-arrow">${arrow}</span></div></a>
     <a class="market-shortcut shortcut-folder" href="${marketUrl('dergi')}"><div class="shortcut-visual folder-visual">${current?.pages?.[0]?.image ? `<img class="actual-folder" src="${escaped(current.pages[0].image)}" alt="Güncel folder" loading="lazy">` : `<div class="jubilee-folder"><b>avantage.</b><img src="/assets/market.jpg" alt="" loading="lazy"><strong>Folder</strong><small>Haftalık fırsatlar</small></div>`}</div><div class="shortcut-caption"><div><h2>Folder</h2><p>${'Dergiyi incele'}</p></div><span class="shortcut-arrow">${arrow}</span></div></a>
     <a class="market-shortcut shortcut-stores" href="${marketUrl('magazalar')}"><div class="shortcut-visual store-visual"><div class="city-board"><span>AVANTAGE</span><strong>${branches.length}</strong><small>MAĞAZA</small><p>${[...new Set(branches.map(b=>b.city))].map(escaped).join(" · ")}</p></div></div><div class="shortcut-caption"><div><h2>Mağazalarımız</h2><p>Şehrindeki mağazayı bul</p></div><span class="shortcut-arrow">${arrow}</span></div></a>
+    <a class="market-shortcut shortcut-recipes" href="${marketUrl('tarifler')}"><div class="shortcut-visual"><span class="av24-crop av24-crop-4" role="img" aria-label="Temsili yemek sunumu"></span></div><div class="shortcut-caption"><div><h2>Yemek Tarifleri</h2><p>Mutfağınıza ilham</p></div><span class="shortcut-arrow">${arrow}</span></div></a>
   </section>
   <section class="wrap section home-weekly" aria-labelledby="weekly-title">
     <div class="offer-heading"><div><p class="offer-kicker">AVANTAGE ACTIES</p><h2 id="weekly-title">Haftanın fırsatları</h2>${homeCampaign ? `<p class="offer-period">${dateRange} <span>·</span> ${current ? 'Geçerli kampanya' : 'Gelecek kampanya'}</p>` : ''}</div><a class="offer-folder-link" href="${marketUrl('dergi')}">Folder’ı incele ${arrow}</a></div>
     ${homeCampaign?.products?.length ? `<div class="offer-toolbar"><div id="home-offer-filters" aria-label="Kampanya kategorileri">${['Tümü',...new Set(products.map(p=>p.category))].map((cat,i)=>`<button type="button" data-home-filter="${escaped(cat)}" aria-pressed="${i===0}">${escaped(cat==='Vlees'?'Kasap':cat==='Zuivel'?'Süt ürünleri':cat==='Diepvries'?'Dondurulmuş':cat)}</button>`).join('')}</div><span id="home-offer-count" aria-live="polite"></span></div><div class="products" id="home-offers"></div>` : `<div class="weekly-empty"><div><h3>Yeni folder çok yakında</h3><p>Yeni haftanın fırsatlarını burada keşfedin.</p></div></div>`}
   </section>
+  <section class="wrap av37-home-section" id="av37-brand"><div class="av37-brand-feature"><div><p class="av37-kicker">ONZE EIGEN MERK</p><h2>Avantage markalı ürünler</h2><p>Avantage etiketiyle sunulan ürünleri, ambalaj bilgilerini, içeriklerini ve kullanım önerilerini ayrı kataloğumuzda keşfedin.</p><a class="button primary" href="${marketUrl('avantage-urunleri')}">Ürün kataloğu ${arrow}</a></div><div class="av37-brand-art"><img src="/assets/avantage-brand.png" alt="Avantage" loading="lazy"><p>Mutfağınızda Avantage</p></div></div>${brandHomeCards?'<div class="av37-brand-grid">'+brandHomeCards+'</div>':''}</section>
+  <section class="wrap av37-home-section"><div class="av37-section-head"><div><p class="av37-kicker">AVANTAGE MUTFAK</p><h2>Son eklenen tarifler</h2></div><a class="av37-link" href="${marketUrl('tarifler')}">Tüm tarifler ${arrow}</a></div><div class="av37-home-recipes">${latestRecipes.map(homeRecipeCard).join('')}</div></section>
   <section class="home-departments" id="avantage-products"><div class="wrap section">
     <div class="section-title"><div><h2>Reyonlarımızı keşfedin</h2><p>Günlük alışverişiniz için farklı ürün grupları.</p></div></div>
     <div class="department-grid">${[['Sebzeler','/assets/pepper.jpg','Taze ürünler'],['Meyveler','/assets/apple.jpg','Mevsimin lezzetleri'],['Fırın','/assets/bread.jpg','Ekmek çeşitleri'],['Temel Gıda','/assets/oil.jpg','Mutfağınız için']].map(([label,img,desc])=>`<article class="department-card"><img src="${img}" alt="" loading="lazy"><div><h3>${label}</h3><p>${desc}</p></div></article>`).join('')}</div>
     <p class="assortment-note">Ürün çeşitleri mağazaya göre değişebilir.</p></div>
   </section>
+  <section class="wrap av37-home-section"><div class="av37-about-feature"><div><p class="av37-kicker">AVANTAGE SUPERMARKT</p><h2>Mahallenizden sofranıza</h2><p>Avantage, Hollanda'da farklı mutfakların lezzetlerini günlük alışverişle buluşturan bir market ağıdır. Haftalık fırsatlar, çeşitli reyonlar ve pratik tariflerle müşterilerimize ilham vermeyi hedefliyoruz.</p><a class="button primary" href="${marketUrl('hakkimizda')}">Bizi daha yakından tanıyın ${arrow}</a></div><div class="av37-about-stats"><div><strong>${marketBranches.length}</strong><span>Mağaza</span></div><div><strong>${new Set(marketBranches.map(b=>b.city)).size}</strong><span>Şehir</span></div><div><strong>2</strong><span>Kurucu ortak</span></div></div></div></section>
   <section class="wrap section home-locator"><div class="locator-feature"><div class="locator-copy"><h2><strong>${branches.length}</strong> mağaza.<br>Size daha yakınız.</h2><p>Şehir, adres veya posta koduyla mağazalarımızı arayın.</p><label for="home-city">Şehir veya posta kodu</label><div class="locator-search-row"><input id="home-city" type="search" placeholder="Örn. Dordrecht, 3317" autocomplete="off"><button type="button" class="button primary" id="home-store-search">Ara ${arrow}</button></div><a class="text-link" href="${marketUrl('magazalar')}">Tüm mağazalar ${arrow}</a></div><div class="locator-results"><h3>Mağazalarımız</h3><div id="home-store-results" aria-live="polite"></div></div></div></section>
   <section class="home-anniversary"><div class="wrap anniversary-inner"><div><p class="eyebrow">AVANTAGE · 15 JAAR</p><h2>15 yıldır birlikte.</h2><p>Bir hayalle başlayan yolculuğumuzun hikâyesini keşfedin.</p><a class="button anniversary-button" href="https://avantage-15-jaar-v3.vercel.app/">Hikâyemizi keşfet ${arrow}</a></div><div class="anniversary-type" aria-hidden="true">15<span>JAAR<br>SAMEN.</span></div></div></section>
   <section class="wrap section home-service"><a href="${marketUrl('kariyer')}"><h3>Avantage’ta kariyer</h3><p>Ekibimize katılın.</p>${arrow}</a><a href="${marketUrl('iletisim')}"><h3>Size yardımcı olalım.</h3><p>Bizimle iletişime geçin.</p>${arrow}</a></section>`,
@@ -168,6 +178,7 @@ if (site === 'market') {
     kariyer: `<section class="wrap av26" id="av26-root"></section>`,
     hakkimizda: `<section class="wrap av26" id="av26-root"></section>`,
     tarifler: `<section class="wrap recipe-page" id="recipe-root"></section>`,
+    "avantage-urunleri": `<section class="wrap" id="av37-catalog"></section>`,
     iletisim: `<section class="wrap section">
     <div class="feature contact"><div><h1>İletişim</h1><p>Soru, öneri ve geri bildirimleriniz için iletişim formuna ulaşın.</p></div><button class="button primary" type="button" data-form="contact">Mesaj Yaz ${arrow}</button></div>
   </section>`
@@ -460,6 +471,7 @@ if (site === 'market') {
     if(add)add.onclick=()=>{if(product.start>localDate||product.end<localDate||product.price<0)return;const key='local:'+branch.id+':'+product.start+':'+product.id;const existing=shoppingList.find(x=>x.id===key);if(existing){existing.qty=Math.min(99,existing.qty+1);existing.price=product.price;}else shoppingList.push({id:key,name:product.name,unit:product.unit,price:product.price,qty:1,period:period+' · '+branchName,start:product.start,end:product.end,image:product.image||'',illustrative:!product.image});persistList();add.textContent='✓ Listeye eklendi · Tekrar ekle';};
     avBindAlternatives(product,pool,next=>window.avOpenLocalProduct(next,branch,previousProductButton,pool));
     if(!productDialog.open)productDialog.showModal();
+    productDialog.scrollTop=0;
   };
   function openProduct(button,selectedProduct=null) {
     const product = selectedProduct||products.find(item => item.id === button.dataset.product);
@@ -473,13 +485,14 @@ if (site === 'market') {
         ${!campaign?.demo&&!draft?`<button class="button primary av-add" type="button" data-list-add="${escaped(product.id)}">+ Alışveriş listeme ekle</button>`:''}<a class="button primary" data-store-link href="${marketUrl('magazalar')}">Mağazaları Gör ${arrow}</a></div>${avAlternativeMarkup(product,products)}`;
     avBindAlternatives(product,products,next=>openProduct(previousProductButton,next));
     if(!productDialog.open)productDialog.showModal();
+    productDialog.scrollTop=0;
   }
   function openForm(kind) {
     const career = kind === 'career';
     document.querySelector('#form-body').innerHTML = `<div class="dialog-copy">
       <h2 id="form-title">${career ? 'İş Başvurusu' : 'İletişim Formu'}</h2>
       <p class="form-note">Önizleme formu. Denemek için örnek bilgiler kullanabilirsiniz.</p>
-      <form class="entry-form">
+      <form class="entry-form" method="post" autocomplete="off">
         <label>Ad Soyad<input name="name" autocomplete="name" required maxlength="120"></label>
         <label>E-posta<input type="email" name="email" autocomplete="email" required maxlength="254"></label>
         ${career ? `<label>Telefon<input type="tel" name="phone" autocomplete="tel" required maxlength="30"></label>
@@ -489,7 +502,7 @@ if (site === 'market') {
         <button class="button primary" type="submit">Formu Önizle ${arrow}</button>
         <p class="form-status" role="status"></p>
       </form></div>`;
-    formDialog.showModal();
+    if(!formDialog.open)formDialog.showModal();
   }
   formDialog.addEventListener('submit', event => {
     event.preventDefault();
@@ -497,7 +510,7 @@ if (site === 'market') {
   });
   document.querySelectorAll('dialog:not(.av-list-dialog)').forEach(dialog => {
     dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
-    dialog.querySelector('[data-close]').addEventListener('click', () => dialog.close());
+    dialog.querySelector('[data-close]')?.addEventListener('click', () => dialog.close());
   });
   productDialog.addEventListener('close', () => {
     if (!productDialog.dataset.storeLink) previousProductButton?.focus({ preventScroll: true });
