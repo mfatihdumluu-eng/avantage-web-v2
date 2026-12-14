@@ -300,7 +300,7 @@ if (site === 'market') {
       pageProducts.innerHTML = all.size
         ? `<section class="${extras.size ? '' : 'mobile-spread-products'}">
           <h2>Bu Sayfalardaki Ürünler</h2>
-          <div class="products">${[...all.values()].map(product => productCard(product, extras.has(product.id) ? '' : 'mobile-spread-products')).join('')}</div>
+          <div class="products av62-product-grid">${[...all.values()].map(product => retailCard(product)).join('')}</div>
         </section>` : '';
       previous.disabled = spread === 0;
       next.disabled = spread === lastSpread;
@@ -497,33 +497,29 @@ if (site === 'market') {
   function avAlternativeMarkup(product,pool){const items=avAlternatives(product,pool);if(!items.length)return '';return '<section class="av36-alternatives" aria-label="Alternatif ve benzer ürünler"><h3>Alternatieve producten</h3><p>Alternatif ve benzer kampanyalı ürünler</p><div class="av36-alt-grid">'+items.map((x,i)=>'<button type="button" class="av36-alt-card" data-av36-alt="'+i+'">'+(x.p.image?'<img src="'+escaped(x.p.image)+'" alt="" loading="lazy">':'<span class="av36-alt-empty">Görsel yok</span>')+'<span class="av36-alt-name">'+escaped(x.p.name)+'</span><small>'+escaped(x.p.unit)+'</small><strong>'+money(x.p.price)+'</strong><small class="av36-alt-kind">'+(x.sameFamily?'Alternatif ürün':'Aynı kategoriden')+'</small>'+(x.cheaper?'<small class="av36-alt-value">Birim fiyatı daha düşük</small>':'')+(x.unitPrice!==null?'<small>'+money(x.unitPrice)+' / '+escaped(x.unitType)+'</small>':'')+(x.p.preview?'<small>Örnek fiyat</small>':'')+'</button>').join('')+'</div></section>';}
   function avBindAlternatives(product,pool,open){const items=avAlternatives(product,pool);productDialog.querySelectorAll('[data-av36-alt]').forEach(button=>button.onclick=()=>{const item=items[Number(button.dataset.av36Alt)];if(item)open(item.p);});}
   // V32: one product popup for national and local products.
-  window.avOpenLocalProduct=(product,branch,button,pool=[])=>{
-    if(!product||!branch||!Number.isFinite(product.price))return;
+
+  // V65: one product detail renderer, independent of the surface opening it.
+  function av65Open(product,button,branch=null,pool=products){
+    if(!product||!Number.isFinite(product.price))return;
     if(button)previousProductButton=button;
-    const branchName=branch.name.replace(/^Avantage Supermarkt\s*[–-]\s*/,'');
-    const period=product.preview?'Genel folder örnek fiyatı · Şube fiyatı doğrulanmadı':date.formatRange(new Date(product.start),new Date(product.end));
-    document.querySelector('#product-detail').innerHTML=`<div class="av-detail-photo">${product.image?`<img class="detail-image" src="${escaped(product.image)}" alt="${escaped(product.name)}">`:'<span class="av-empty-photo">Ürün görseli henüz yok</span>'}</div>
-      <div class="dialog-copy"><p class="eyebrow">${product.preview?'VOORBEELD':'WINKELACTIE'} · ${escaped(branchName)} · ${escaped(product.unit)}</p><h2 id="product-name">${escaped(product.name)}</h2><p class="detail-price">${money(product.price)}</p><p>${escaped(period)}</p>${product.availability?`<p>${escaped(product.availability)}</p>`:''}<p>${product.preview?'Tasarım önizlemesi — geçerli mağaza kampanyası değildir.':`Deze aanbieding is uitsluitend geldig bij Avantage ${escaped(branchName)}. Bu kampanya yalnızca bu mağazada geçerlidir.`}</p>${!product.preview?`<button class="button primary av-add" type="button" data-local-list-add ${av59Out(product)?'disabled':''}>${av59Out(product)?'Tükendi':'+ Alışveriş listeme ekle'}</button>`:''}<a class="button primary" href="/market/magazalar/?sube=${encodeURIComponent(branch.id)}">Mağazayı Gör ${arrow}</a></div>${avAlternativeMarkup(product,pool)}`;
-    const add=productDialog.querySelector('[data-local-list-add]');if(add&&av59LocalValid(product)){const wrap=document.createElement('div');wrap.className='av59-dialog-action';wrap.innerHTML=window.av59LocalCard(product,branch,0);add.replaceWith(wrap);av59Sync();}
-    if(add)add.onclick=()=>{if(product.start>localDate||product.end<localDate||product.price<0||av59Out(product))return;const key='local:'+branch.id+':'+product.start+':'+product.id;const existing=shoppingList.find(x=>x.id===key);if(existing){existing.qty=Math.min(99,existing.qty+1);existing.price=product.price;}else shoppingList.push({id:key,name:product.name,unit:product.unit,price:product.price,qty:1,period:period+' · '+branchName,start:product.start,end:product.end,image:product.image||'',illustrative:!product.image});persistList();add.textContent='✓ Listeye eklendi · Tekrar ekle';};
-    avBindAlternatives(product,pool,next=>window.avOpenLocalProduct(next,branch,previousProductButton,pool));
-    if(!productDialog.open)productDialog.showModal();
-    productDialog.scrollTop=0;document.querySelector('#product-detail').scrollTop=0;
-  };
-  function openProduct(button,selectedProduct=null) {
-    const product = selectedProduct||products.find(item => item.id === button.dataset.product);
-    if (!product) return;
-    if(button)previousProductButton = button;
-    document.querySelector('#product-detail').innerHTML = `<div class="av-detail-photo">${product.image?`<img class="detail-image" src="${escaped(product.image)}" alt="${escaped(product.name)}">`:'<span class="av-empty-photo">Ürün görseli henüz yok</span>'}</div>
-      <div class="dialog-copy"><p class="eyebrow">${escaped(product.category)} · ${escaped(product.unit)}</p>
-        <h2 id="product-name">${escaped(product.name)}</h2><p class="detail-price">${price.format(product.price)}</p>
-        <p>${draft ? 'Kampanya taslağı · ' : campaign.demo ? 'Örnek kampanya · ' : campaign.start > localDate ? 'Yakında başlayacak kampanya · ' : ''}${dateRange}</p>
-        ${product.availability ? `<p>${escaped(product.availability)}</p>` : ''}
-        ${!campaign?.demo&&!draft?`<button class="button primary av-add" type="button" data-list-add="${escaped(product.id)}" ${av59Out(product)||campaign.start>localDate||campaign.end<localDate?'disabled':''}>${av59Out(product)?'Tükendi':campaign.start>localDate?'Yakında':campaign.end<localDate?'Kampanya sona erdi':'+ Alışveriş listeme ekle'}</button>`:''}<a class="button primary" data-store-link href="${marketUrl('magazalar')}">Mağazaları Gör ${arrow}</a></div>${avAlternativeMarkup(product,products)}`;
-    const add=productDialog.querySelector('[data-list-add]');if(add&&!add.disabled){const wrap=document.createElement('div');wrap.className='av59-dialog-action';wrap.innerHTML=av59Action(product,true);add.replaceWith(wrap);av59Sync();}avBindAlternatives(product,products,next=>openProduct(previousProductButton,next));
+    const branchName=branch?branch.name.replace(/^Avantage Supermarkt\s*[–-]\s*/,''):'';
+    const period=branch?(product.preview?'Örnek fiyat · Şube fiyatı doğrulanmadı':date.formatRange(new Date(product.start),new Date(product.end))):(draft?'Kampanya taslağı · ':campaign?.demo?'Örnek kampanya · ':campaign?.start>localDate?'Yakında başlayacak kampanya · ':'')+dateRange;
+    const valid=branch?av59LocalValid(product):campaign&&!campaign.demo&&!draft&&campaign.start<=localDate&&campaign.end>=localDate&&!av59Out(product);
+    const action=valid?(branch?window.av59LocalCard(product,branch,0):av59Action(product,true)):av59Out(product)?'<button class="av24-add" disabled>Tükendi</button>':'';
+    const store=branch?'/market/magazalar/?sube='+encodeURIComponent(branch.id):marketUrl('magazalar');
+    document.querySelector('#product-detail').innerHTML=
+      '<div class="av-detail-photo">'+(product.image?'<img class="detail-image" src="'+escaped(product.image)+'" alt="'+escaped(product.name)+'">':'<span class="av-empty-photo">Ürün görseli henüz yok</span>')+'</div>'+
+      '<div class="dialog-copy"><p class="eyebrow">'+escaped(product.category)+' · '+escaped(product.unit)+'</p><h2 id="product-name">'+escaped(product.name)+'</h2><p class="detail-price">'+money(product.price)+'</p><p>'+escaped(period)+(branch?' · '+escaped(branchName):'')+'</p>'+
+      (product.availability?'<p>'+escaped(product.availability)+'</p>':'')+
+      (action?'<div class="av59-dialog-action">'+action+'</div>':'')+
+      '<a class="button primary" data-store-link href="'+escaped(store)+'">Mağazaları Gör '+arrow+'</a></div>'+avAlternativeMarkup(product,pool);
+    av59Sync();
+    avBindAlternatives(product,pool,next=>av65Open(next,previousProductButton,branch,pool));
     if(!productDialog.open)productDialog.showModal();
     productDialog.scrollTop=0;document.querySelector('#product-detail').scrollTop=0;
   }
+  window.avOpenLocalProduct=(product,branch,button,pool=[])=>av65Open(product,button,branch,pool);
+  function openProduct(button,selectedProduct=null){av65Open(selectedProduct||products.find(item=>item.id===button?.dataset.product),button,null,products);}
   function openForm(kind) {
     const career = kind === 'career';
     document.querySelector('#form-body').innerHTML = `<div class="dialog-copy">
