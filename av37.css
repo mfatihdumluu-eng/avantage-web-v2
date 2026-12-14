@@ -463,3 +463,36 @@ body[data-page=kariyer] .av57-role-grid{display:grid;grid-template-columns:repea
 
 /* V58 vacancy-specific branch selection */
 body[data-site=market] .av58-job-location{display:flex;flex-direction:column;gap:4px;padding:10px 12px;background:#faf5ee;border-radius:8px;color:#881422}body[data-site=market] .av58-job-location small{font-size:12px;color:#65534c}body[data-page=kariyer] .av58-selected-job{display:flex;flex-direction:column;gap:6px;border:1px solid #e8dfd8;border-left:3px solid #b71427;padding:16px 20px;border-radius:10px;background:#faf5ee;margin:16px 0;max-width:900px}body[data-page=kariyer] .av58-selected-job span{font-size:13px;color:#65534c}body[data-page=kariyer] .av58-selected-job a{font-size:13px;font-weight:700;color:#b71427}
+
+/* V59 product design system: compact responsive catalogue */
+body[data-site=market] :is(#home-offers,#products,.av37-brand-grid,.av31-retail-grid){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;min-width:0;max-width:100%;align-items:stretch}
+body[data-site=market] :is(.av24-offer,.av24-main,.av53-bottom,.av59-action,.av24-prices,.av37-brand-card){min-width:0;max-width:100%;box-sizing:border-box}
+body[data-site=market] .av24-offer{display:flex;flex-direction:column;height:100%;overflow:hidden}
+body[data-site=market] .av59-card .av24-main{display:flex;flex-direction:column;flex:1;align-items:stretch;min-width:0;overflow:hidden}
+body[data-site=market] .av59-card .av24-top{height:27px;min-height:27px;gap:4px;overflow:hidden}
+body[data-site=market] .av59-card .av24-tag{max-width:65%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px}
+body[data-site=market] .av59-card .av24-ribbon{white-space:nowrap;flex-shrink:0;font-size:10px}
+body[data-site=market] .av59-card .av24-product-photo,body[data-site=market] .av37-brand-card .av37-brand-photo{width:100%;height:auto;min-height:0;max-height:none;aspect-ratio:1/1;display:grid;place-items:center;overflow:hidden;background:#faf8f5;flex-shrink:0}
+body[data-site=market] .av59-card .av24-product-photo>img,body[data-site=market] .av37-brand-card .av37-brand-photo>img{width:100%;height:100%;object-fit:contain;padding:7%;box-sizing:border-box}
+body[data-site=market] .av24-offer .av24-product-name{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;line-height:1.25;height:2.5em;min-height:2.5em;max-height:2.5em;flex:0 0 2.5em}
+body[data-site=market] .av59-card .av24-unit,body[data-site=market] .av59-card .av59-unit-price{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;font-size:11px;line-height:1.4;height:1.4em;min-height:1.4em;flex:0 0 1.4em;color:#776a62}
+body[data-site=market] .av59-card .av53-bottom{margin-top:auto;grid-template-columns:minmax(0,1fr) auto;gap:5px;align-items:end;min-height:62px}
+body[data-site=market] .av59-card .av24-prices>strong{font-size:clamp(16px,9cqw,26px);white-space:nowrap}
+body[data-site=market] .av59-old-price{font-size:11px;color:#776a62;line-height:1.1}
+body[data-site=market] .av59-card .av24-bulk{max-width:100%;overflow-wrap:anywhere}
+body[data-site=market] .av59-card .av24-add{min-height:44px;height:44px;min-width:44px;margin:0;white-space:nowrap;padding:6px 9px;border-radius:22px;font-size:11px}
+body[data-site=market] .av59-card .av24-add:disabled{background:#f2efeb;color:#756a62;border-color:#e8e1da;cursor:not-allowed}
+body[data-site=market] .av59-counter{display:flex;align-items:center;justify-content:center;min-height:44px;border:1px solid #b71427;border-radius:24px;color:#b71427;background:#fff8f8;overflow:hidden}
+body[data-site=market] .av59-counter button{width:44px;height:44px;min-width:44px;flex-shrink:0;border:0;background:transparent;color:#b71427;font-size:20px;cursor:pointer}
+body[data-site=market] .av59-counter button:disabled{opacity:.35}
+body[data-site=market] .av59-counter span{min-width:15px;text-align:center;font-size:13px;font-weight:750}
+body[data-site=market] .av59-counter button:hover{background:#f7dfe3}
+body[data-site=market] .av59-image-fallback{display:grid;place-items:center;width:100%;height:100%;min-height:50px;background:#f8f5f1;color:#776a62;font-size:11px;text-align:center}
+body[data-site=market] .av37-brand-card .av40-card-copy{display:none}
+body[data-site=market] .av37-brand-card .av24-add{margin-top:auto;min-height:44px}
+@media(min-width:650px){body[data-site=market] :is(#home-offers,#products,.av37-brand-grid,.av31-retail-grid){grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}}
+@media(min-width:1000px){body[data-site=market] :is(#home-offers,#products,.av37-brand-grid,.av31-retail-grid){grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}}
+@media(min-width:1450px){body[data-site=market] :is(#home-offers,#products,.av37-brand-grid,.av31-retail-grid){grid-template-columns:repeat(5,minmax(0,1fr))}}
+@container(max-width:220px){body[data-site=market] .av59-card .av59-action .av24-add{width:44px;padding:8px}body[data-site=market] .av59-card .av59-action .av24-add span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}body[data-site=market] .av59-card .av59-action .av24-add svg{width:19px;height:19px}}
+@container(max-width:185px){body[data-site=market] .av59-card .av53-bottom:has(.av59-counter){grid-template-columns:1fr;align-items:end}body[data-site=market] .av59-card .av59-counter{justify-content:space-between;width:100%}}
+@media(max-width:480px){body[data-site=market] :is(#home-offers,#products,.av37-brand-grid,.av31-retail-grid){gap:9px}body[data-site=market] .av59-card .av53-bottom{min-height:62px}body[data-site=market] .av59-card .av24-prices>strong{font-size:17px}}
