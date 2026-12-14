@@ -2,12 +2,12 @@
    Namespaced components; no magazine, hero, modal or detail styles changed. */
 .retail-home #home-offers,body[data-page=kampanyalar] #products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:stretch}
 .av24-offer,.av24-recipe{box-sizing:border-box;min-width:0;background:#fcf7f1;border:1px solid #e8ddd3;border-radius:15px;box-shadow:0 3px 8px #55301b15;color:#370c12;overflow:hidden;text-decoration:none;transition:box-shadow .2s,border-color .2s,transform .2s}
-.av24-offer:hover,.av24-recipe:hover,.av24-offer:focus-within{border-color:#b80b1e;box-shadow:0 5px 13px #ac172b30;transform:translateY(-3px)}
+.av24-offer:hover,.av24-recipe:hover,.av24-offer:focus-within{border-color:#b71427;box-shadow:0 5px 13px #ac172b30;transform:translateY(-3px)}
 .av24-offer{container-type:inline-size;display:flex;flex-direction:column;padding:clamp(10px,1.4vw,20px);gap:10px;height:100%}
 .av24-main{appearance:none;display:flex;flex-direction:column;align-items:stretch;flex:1;min-width:0;background:transparent;border:0;text-align:left;padding:0;cursor:pointer;color:inherit;font:inherit}
 .av24-top{display:flex;align-items:flex-start;justify-content:space-between;gap:4px;position:relative;z-index:1;min-height:26px}
 .av24-tag,.av24-photo-tag,.av24-body-tag{background:#fae5de;color:#7e101c;border-radius:30px;font:700 12px/1.2 system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:5px 11px}
-.av24-ribbon{background:linear-gradient(160deg,#d12232,#aa0716);color:#fff;border-radius:4px;font:900 clamp(11px,6.4cqw,18px)/1 system-ui,sans-serif;letter-spacing:-.04em;padding:6px 10px;transform:rotate(-7deg);margin-right:-3px;margin-top:-3px;box-shadow:0 2px 3px #66141e24;flex-shrink:0}
+.av24-ribbon{background:linear-gradient(160deg,#c51b30,#b71427);color:#fff;border-radius:4px;font:900 clamp(11px,6.4cqw,18px)/1 system-ui,sans-serif;letter-spacing:-.04em;padding:6px 10px;transform:rotate(-7deg);margin-right:-3px;margin-top:-3px;box-shadow:0 2px 3px #66141e24;flex-shrink:0}
 .av24-product-photo{position:relative;display:grid;place-items:center;overflow:hidden;height:clamp(83px,48cqw,170px);width:100%;margin:1px 0 6px;background:#fcf7f1;border-radius:5px}
 .av24-product-photo>img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain;object-position:center;mix-blend-mode:multiply}
 .av24-crop{display:block;width:100%;aspect-ratio:8/5;background-image:url('/assets/av24-reference.svg');background-size:400% 200%;background-repeat:no-repeat;transition:transform .25s}
@@ -19,12 +19,12 @@
 .av24-product-name{font:850 clamp(15px,7.8cqw,24px)/1.13 system-ui,sans-serif;letter-spacing:-.045em;min-height:1.14em;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .av24-unit{color:#65534c;font:500 clamp(11px,5.1cqw,15px)/1.3 system-ui,sans-serif;margin:4px 0 2px}
 .av24-prices{display:flex;justify-content:space-between;align-items:center;gap:6px;min-height:40px;margin-top:auto;padding-top:3px}
-.av24-prices>strong{color:#bd0718;font:900 clamp(24px,14cqw,40px)/1 system-ui,sans-serif;letter-spacing:-.075em;white-space:nowrap}
+.av24-prices>strong{color:#b71427;font:900 clamp(24px,14cqw,40px)/1 system-ui,sans-serif;letter-spacing:-.075em;white-space:nowrap}
 .av24-bulk{border-left:1px solid #ded0c4;padding-left:clamp(6px,3.8cqw,12px);display:grid;gap:2px;min-width:0}
 .av24-bulk small{display:flex;align-items:center;gap:4px;font:650 clamp(10px,5.4cqw,15px)/1.1 system-ui,sans-serif;color:#45151b}
 .av24-bulk svg{width:clamp(13px,7cqw,20px);height:auto;flex-shrink:0}
-.av24-bulk b{color:#b9091a;white-space:nowrap;font:900 clamp(12px,7.8cqw,23px)/1.1 system-ui,sans-serif;letter-spacing:-.05em}
-.av24-add,.av24-cta{appearance:none;background:linear-gradient(180deg,#b81327,#8d091b);color:white;border:0;border-radius:9px;min-height:37px;display:flex;align-items:center;justify-content:center;gap:10px;padding:8px 12px;cursor:pointer;font:750 14px/1.2 system-ui,sans-serif;text-decoration:none;box-shadow:inset 0 1px 0 #ffffff22;transition:background .2s}
+.av24-bulk b{color:#b71427;white-space:nowrap;font:900 clamp(12px,7.8cqw,23px)/1.1 system-ui,sans-serif;letter-spacing:-.05em}
+.av24-add,.av24-cta{appearance:none;background:linear-gradient(180deg,#b71427,#881422);color:white;border:0;border-radius:9px;min-height:37px;display:flex;align-items:center;justify-content:center;gap:10px;padding:8px 12px;cursor:pointer;font:750 14px/1.2 system-ui,sans-serif;text-decoration:none;box-shadow:inset 0 1px 0 #ffffff22;transition:background .2s}
 .av24-add{width:100%;margin-top:auto;font-size:clamp(11px,5.8cqw,16px)}
 .av24-add svg{width:clamp(16px,8cqw,22px);height:auto;flex-shrink:0}
 .av24-add:hover,.av24-recipe:hover .av24-cta{background:#7f0918}
@@ -41,7 +41,7 @@
 .av24-meta>span{display:inline-flex;align-items:center;gap:5px}
 .av24-meta>span+span{border-left:1px solid #d5c6be;padding-left:10px}
 .av24-meta svg{width:19px;height:19px;flex-shrink:0;color:#640e1a}
-.av24-recipe h2{color:#720e1b;font:850 clamp(21px,2.4vw,31px)/1.12 system-ui,sans-serif;letter-spacing:-.045em;margin:0}
+.av24-recipe h2{color:#881422;font:850 clamp(21px,2.4vw,31px)/1.12 system-ui,sans-serif;letter-spacing:-.045em;margin:0}
 .av24-description{color:#503b35;font:400 15px/1.35 system-ui,sans-serif;margin:0;min-height:40px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .av24-deal{font:700 11px/1.3 system-ui,sans-serif;color:#a70d20}.av24-deal.is-upcoming{color:#846325}
 .av24-cta{align-self:flex-start;justify-content:space-between;min-width:148px;margin-top:auto;padding:9px 18px;gap:22px}
@@ -59,3 +59,7 @@
 @media(max-width:650px){.retail-home #home-offers,body[data-page=kampanyalar] #products{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.av24-offer{padding:9px;gap:6px;border-radius:10px}.av24-tag{font-size:9px;padding:4px 6px}.av24-ribbon{font-size:11px;padding:5px 7px}.av24-product-photo{height:90px}.av24-bulk{padding-left:4px}.av24-prices>strong{font-size:24px}.av24-bulk b{font-size:12px}.av24-bulk small{font-size:10px}.av24-add{min-height:34px;font-size:11px;border-radius:7px;padding:6px;gap:5px}.av24-add svg{width:16px}#recipe-grid{gap:10px}.av24-recipe{border-radius:11px;padding:4px}.av24-dish{aspect-ratio:1.75;border-radius:8px}.av24-recipe-body{padding:10px 8px;gap:7px}.av24-meta{font-size:10px;gap:5px}.av24-meta>span+span{padding-left:5px}.av24-meta svg{width:14px;height:14px}.av24-recipe h2{font-size:18px}.av24-description{font-size:12px;min-height:32px}.av24-cta{width:100%;min-width:0;font-size:12px;gap:8px;padding:8px 10px}.av24-lead{grid-template-columns:1fr;grid-template-rows:auto 1fr}.av24-lead .av24-dish{aspect-ratio:1.75;min-height:0}.av24-lead .av24-recipe-body{padding:17px}.av24-lead h2{font-size:26px}.av24-lead .av24-description{font-size:14px}.av24-lead .av24-cta{width:auto;min-width:145px}}
 @media(max-width:340px){.av24-prices>strong{font-size:21px}.av24-bulk b{font-size:10px}.av24-bulk small{font-size:9px}}
 @media(prefers-reduced-motion:reduce){.av24-offer,.av24-recipe,.av24-crop{transition:none}.av24-offer:hover,.av24-recipe:hover{transform:none}}
+
+/* V25 compact mobile and image integrity */
+.av24-tag{min-width:0}.av24-ribbon{max-width:100%;font-size:clamp(10px,5.5cqw,17px)}.av24-product-photo>img{max-width:100%;max-height:100%}.av24-product-name{min-height:2.26em}.av24-prices>strong{flex-shrink:0}.av24-bulk{overflow-wrap:anywhere}.av24-dish .av24-note{z-index:3}.av24-offer:focus-within{outline-offset:2px}.av24-recipe:focus-visible{outline:2px solid #b71427;outline-offset:3px}
+@media(max-width:390px){.av24-prices{flex-wrap:wrap;gap:5px}.av24-bulk{padding-left:0;border-left:0;display:flex;align-items:center;gap:6px}.av24-prices>strong{font-size:25px}.av24-bulk b{font-size:12px}.av24-product-name{min-height:2.3em}.av24-meta>span+span{border-left:0;padding-left:0}}
