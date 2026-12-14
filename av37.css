@@ -620,3 +620,17 @@ body[data-site=market] #product-dialog .av68-recommend svg{width:19px;height:19p
 
 /* V73: general product popups only show recommendation. */
 body[data-site=market] #product-dialog .av68-product-links.av73-share-only{grid-template-columns:minmax(0,1fr)}
+
+/* V74: shopping-list quantity and WhatsApp recommendation share one horizontal row. */
+body[data-site=market] #product-dialog .av74-popup-actions{display:grid;grid-template-columns:minmax(0,1fr);align-items:stretch;gap:8px;width:100%;min-width:0}
+body[data-site=market] #product-dialog .av74-popup-actions.has-add{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+body[data-site=market] #product-dialog .av74-popup-actions.has-add:has([data-store-link]){grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
+body[data-site=market] #product-dialog .av74-popup-actions .av59-dialog-action{width:100%;min-width:0;display:flex;align-items:stretch}
+body[data-site=market] #product-dialog .av74-popup-actions .av59-action{width:100%;min-width:0;display:flex;align-items:stretch}
+body[data-site=market] #product-dialog .av74-popup-actions .av59-dialog-action .av24-add,body[data-site=market] #product-dialog .av74-popup-actions .av59-counter{width:100%;min-width:0;min-height:44px;height:44px;margin:0;box-sizing:border-box}
+body[data-site=market] #product-dialog .av74-popup-actions .av59-counter{display:flex;justify-content:space-between;align-items:center}
+body[data-site=market] #product-dialog .av74-popup-actions .av59-counter button{width:34px;min-width:26px;height:40px;flex-shrink:1}
+body[data-site=market] #product-dialog .av74-popup-actions .av68-product-links{min-width:0;grid-template-columns:repeat(2,minmax(0,1fr))}
+body[data-site=market] #product-dialog .av74-popup-actions .av73-share-only{grid-template-columns:minmax(0,1fr)}
+body[data-site=market] #product-dialog .av74-popup-actions .button{min-height:44px;font-size:12px;padding:5px 8px}
+@media(max-width:700px){body[data-site=market] #product-dialog .av74-popup-actions.has-add:has([data-store-link]){grid-template-columns:minmax(0,1fr) minmax(0,1fr)}body[data-site=market] #product-dialog .av74-popup-actions:has([data-store-link]) .av68-product-links{display:contents}body[data-site=market] #product-dialog .av74-popup-actions.has-add:has([data-store-link]) [data-store-link]{grid-column:1/-1;grid-row:2}body[data-site=market] #product-dialog .av74-popup-actions .av59-dialog-action .av24-add{font-size:11px;white-space:normal}}
