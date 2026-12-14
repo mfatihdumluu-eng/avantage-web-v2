@@ -609,3 +609,11 @@ body[data-site=market] #product-dialog.av67-no-alternatives .av-detail-photo{hei
 @media(min-width:701px){body[data-site=market] #product-dialog.av67-no-alternatives{height:min(440px,calc(100dvh - 24px))}}
 @media(max-width:700px){body[data-site=market] #product-dialog.av67-no-alternatives #product-detail{grid-template-columns:1fr;grid-template-rows:minmax(0,36fr) minmax(0,64fr)}body[data-site=market] #product-dialog.av67-no-alternatives{height:min(590px,calc(100dvh - 24px))}body[data-site=market] #product-dialog .av67-branch-links .button{min-height:30px;font-size:11px}}
 @media(max-width:390px){body[data-site=market] .av-list-dialog .av-list-item{grid-template-columns:70px minmax(0,1fr);gap:9px;padding:10px}body[data-site=market] .av-list-dialog .av-list-photo img{height:70px}}
+
+/* V68: direct store link and WhatsApp recommendation in product popup. */
+body[data-site=market] #product-dialog .av68-product-links{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:8px;align-items:stretch}
+body[data-site=market] #product-dialog .av68-product-links .button{min-height:44px;height:100%;margin:0;box-sizing:border-box}
+body[data-site=market] #product-dialog .av68-recommend{background:#128048;border:1px solid #128048;color:white;display:flex;align-items:center;justify-content:center;gap:7px;font-weight:750}
+body[data-site=market] #product-dialog .av68-recommend:hover{background:#0b6939;border-color:#0b6939;color:white}
+body[data-site=market] #product-dialog .av68-recommend svg{width:19px;height:19px;flex-shrink:0}
+@media(max-width:700px){body[data-site=market] #product-dialog .av68-product-links .button{min-height:38px}}
