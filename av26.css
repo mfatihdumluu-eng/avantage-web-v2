@@ -46,3 +46,17 @@ body[data-page=kampanyalar] #av33-general[hidden],body[data-page=kampanyalar] #a
 .av80-languages span{background:#f8f1eb;border:1px solid #eee3da;border-radius:6px;padding:5px 9px;font-size:12px;font-weight:650}
 .av80-languages small{color:#756863}
 @media(max-width:600px){.av80-map-header{padding:14px;gap:8px}.av80-map-header h2{font-size:18px}.av80-map-header .av26-button{font-size:12px;padding:8px 10px}.av80-branch-detail #av80-branch-map{height:225px}.av80-manager-profile{grid-template-columns:90px minmax(0,1fr);gap:14px}.av80-manager-profile h3{font-size:18px}}
+
+/* V81: remove redundant branch information and keep one clear action per purpose. */
+body[data-page=magazalar]:has(.av81-branch-detail) .market-banner{display:none}
+.av26.av81-branch-detail .av81-branch-heading{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:12px 0 16px}
+.av26.av81-branch-detail .av81-branch-heading h1{margin:0;line-height:1.15}
+.av81-branch-heading button{flex-shrink:0}
+.av81-branch-detail #av26-selected-status:empty{display:none}
+.av81-branch-detail .av80-map-header h2{margin:0 0 5px}
+.av81-map-address{font-style:normal;font-size:14px;color:#71645e;line-height:1.45}
+.av81-contact-line{display:grid;gap:5px;padding:12px 0;border-bottom:1px solid #eee5de;font-size:14px}
+.av81-contact-line:last-child{border-bottom:0}.av81-contact-line span{font-size:12px;color:#71645e}.av81-contact-line strong{font-weight:650}
+.av81-branch-detail .av80-info-grid>.av26-card:nth-child(3){grid-column:1/-1}
+.av81-branch-detail .av80-info-grid:has(>.av26-card:nth-child(4):not(.av28-branch-offers))>.av26-card:nth-child(3){grid-column:auto}
+@media(max-width:600px){.av26.av81-branch-detail .av81-branch-heading{align-items:flex-start;flex-direction:column;gap:9px}.av81-map-address{font-size:12px}.av81-branch-detail .av80-info-grid>.av26-card:nth-child(3){grid-column:auto}}
