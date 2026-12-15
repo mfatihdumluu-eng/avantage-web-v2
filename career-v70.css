@@ -129,3 +129,6 @@ body[data-page=kariyer] .av77-career .av77-detail-photo>span{left:20px;top:20px}
 .av78-bottom{display:flex;justify-content:space-between;gap:10px;align-items:center;padding-top:8px}
 .av78-bottom .av70-secondary{margin:0!important}.av78-bottom button{min-height:44px}
 @media(max-width:600px){.av78-summary .av70-art{flex-basis:100px}.av78-summary h2{font-size:23px}.av78-summary{gap:12px}.av78-section{padding:12px}.av78-address-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.av78-address-fields button{grid-column:1/-1}.av78-bottom button{font-size:12px;padding:10px}.av78-screen .av70-fields{grid-template-columns:1fr}}
+
+/* V84 fixed vacancy context */
+.av84-lock{display:grid;grid-template-columns:34px minmax(0,1fr) minmax(0,1fr);align-items:center;gap:12px;padding:14px;background:#f8f2ed;border:1px solid #e8dfd8;border-radius:10px;margin:0 0 18px}.av84-lock-icon{display:grid;place-items:center;width:34px;height:34px;background:#fff;border-radius:8px;color:#781322}.av84-lock-icon svg{width:20px;height:20px}.av84-lock small,.av84-lock strong{display:block;overflow-wrap:anywhere}.av84-lock small{font-size:11px;color:#71645e;margin-bottom:4px}.av84-lock strong{font-size:14px;color:#781322}@media(max-width:500px){.av84-lock{grid-template-columns:30px minmax(0,1fr);gap:8px}.av84-lock>div:last-child{grid-column:2}.av84-lock strong{font-size:13px}}
