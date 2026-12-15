@@ -60,3 +60,28 @@ body[data-page=magazalar]:has(.av81-branch-detail) .market-banner{display:none}
 .av81-branch-detail .av80-info-grid>.av26-card:nth-child(3){grid-column:1/-1}
 .av81-branch-detail .av80-info-grid:has(>.av26-card:nth-child(4):not(.av28-branch-offers))>.av26-card:nth-child(3){grid-column:auto}
 @media(max-width:600px){.av26.av81-branch-detail .av81-branch-heading{align-items:flex-start;flex-direction:column;gap:9px}.av81-map-address{font-size:12px}.av81-branch-detail .av80-info-grid>.av26-card:nth-child(3){grid-column:auto}}
+
+/* V82: three equal-height premium branch feature cards. */
+.av26.av82-branch-detail .av80-info-grid{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:18px}
+.av26.av82-branch-detail .av80-info-grid>.av26-card:nth-child(3){grid-column:auto}
+.av26.av82-branch-detail .av80-info-grid>.av26-card:not(.av82-feature){grid-column:1/-1}
+.av26.av82-branch-detail .av82-feature{display:flex;flex-direction:column;min-width:0;gap:12px;padding:22px;border:1px solid #e8dfd8;background:#fff;border-radius:14px;box-shadow:0 4px 16px #39221908;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.av26.av82-branch-detail .av82-feature:hover,.av26.av82-branch-detail .av82-feature:focus-within{transform:translateY(-4px);border-color:#b7142750;box-shadow:0 12px 30px #39221916}
+.av82-card-icon{display:grid;place-items:center;width:44px;height:44px;background:#f8eeeb;color:#b71427;border-radius:11px}
+.av82-card-icon svg{width:23px;height:23px}
+.av26.av82-branch-detail .av82-feature h2{font-size:clamp(18px,1.65vw,22px);line-height:1.2;margin:0;letter-spacing:-.025em}
+.av26.av82-branch-detail .av82-feature .av80-manager-profile{grid-template-columns:85px minmax(0,1fr);gap:13px;margin:6px 0}
+.av26.av82-branch-detail .av82-feature .av80-manager-profile h3{font-size:16px}
+.av82-feature .av81-contact-line{padding:9px 0}
+.av82-preview-note{font-size:11px;color:#786b67;margin:0;line-height:1.4}
+.av82-jobs{display:grid;gap:7px;margin:0 0 5px}
+.av82-job-link{display:grid;grid-template-columns:58px minmax(0,1fr) 18px;gap:10px;align-items:center;padding:7px;border:1px solid #eee5de;border-radius:9px;text-decoration:none;background:#fcfaf7;color:#302526;min-width:0;transition:background .15s,border-color .15s}
+.av82-job-link:hover,.av82-job-link:focus-visible{background:#fff1f1;border-color:#b71427;text-decoration:none}
+.av82-job-link img{width:58px;height:43px;object-fit:cover;border-radius:6px}
+.av82-job-link strong,.av82-job-link small{display:block;overflow-wrap:anywhere;line-height:1.3}
+.av82-job-link strong{font-size:13px}.av82-job-link small{color:#71645e;font-size:10px;margin-top:3px}
+.av82-job-arrow{font-size:18px;color:#b71427}
+.av26.av82-branch-detail .av82-careers>.av26-button{margin-top:auto;width:100%;justify-content:center;text-align:center}
+@media(max-width:950px){.av26.av82-branch-detail .av82-feature{padding:15px}.av26.av82-branch-detail .av82-feature .av80-manager-profile{grid-template-columns:1fr}.av82-feature .av80-avatar{max-width:85px}}
+@media(max-width:720px){.av26.av82-branch-detail .av80-info-grid{grid-template-columns:1fr;gap:12px}.av26.av82-branch-detail .av82-feature .av80-manager-profile{grid-template-columns:85px minmax(0,1fr)}.av26.av82-branch-detail .av82-feature{padding:18px}}
+@media(prefers-reduced-motion:reduce){.av26.av82-branch-detail .av82-feature{transition:none;transform:none!important}}
