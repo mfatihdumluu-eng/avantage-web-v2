@@ -75,3 +75,39 @@ body[data-page=kariyer] .av76-career .av70-filters{background:white;border:1px s
 body[data-page=kariyer] .av76-career .av70-detail-art{max-height:250px;aspect-ratio:16/9}
 @media(max-width:850px){body[data-page=kariyer] .av76-career .av70-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
 @media(max-width:600px){body[data-page=kariyer] #av26-root.av76-career{width:calc(100% - 24px)}body[data-page=kariyer] .av76-career .av70-hero{grid-template-columns:1fr}body[data-page=kariyer] .av76-career .av72-hero-visual{min-height:200px;height:200px}body[data-page=kariyer] .av76-career .av70-job-copy{padding:10px}body[data-page=kariyer] .av76-career .av70-job-copy h3{font-size:17px}body[data-page=kariyer] .av76-career .av70-job-copy strong{font-size:12px}body[data-page=kariyer] .av76-career .av70-job-copy button{font-size:12px}}
+
+/* V77 – premium photo cards and full-width vacancy detail */
+body[data-page=kariyer] .av77-career .av70-job{position:relative;cursor:pointer;border:1px solid #e6ddd6;border-radius:14px;box-shadow:0 4px 18px #3a24140b;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+body[data-page=kariyer] .av77-career .av70-job:hover,body[data-page=kariyer] .av77-career .av70-job:focus-within{transform:translateY(-3px);border-color:#b7142766;box-shadow:0 14px 30px #3a241418}
+.av77-career .av70-job .av70-art img{transition:transform .35s ease}
+.av77-career .av70-job:hover .av70-art img{transform:scale(1.035)}
+body[data-page=kariyer] .av77-career .av70-job-copy{padding:20px;gap:8px}
+body[data-page=kariyer] .av77-career .av70-job-copy h3{font-size:clamp(19px,2vw,24px);font-weight:780;letter-spacing:-.035em;color:#302526}
+body[data-page=kariyer] .av77-career .av70-job-copy .av72-category{background:#f8f0e9;border-radius:6px;padding:5px 8px;letter-spacing:.025em}
+body[data-page=kariyer] .av77-career .av70-job-copy .av72-type{color:#781322;font-weight:650;padding-bottom:12px}
+body[data-page=kariyer] .av77-career .av70-job-copy .av70-primary{background:white;color:#b71427;border:1px solid #e3c9cc;justify-content:space-between;text-align:left;padding:12px 15px}
+body[data-page=kariyer] .av77-career .av70-job:hover .av70-primary,body[data-page=kariyer] .av77-career .av70-job-copy .av70-primary:focus-visible{background:#b71427;color:white;border-color:#b71427}
+body[data-page=kariyer] .av77-career .av70-hero{box-shadow:0 6px 24px #3025260b}
+body[data-page=kariyer] .av77-career .av71-dialog{width:min(920px,calc(100vw - 32px));border-radius:16px;box-shadow:0 28px 90px #22181855}
+body[data-page=kariyer] .av77-career .av71-modal-head{padding:12px 22px;background:#fff;color:#781322;border-bottom:1px solid #ece4dd}
+body[data-page=kariyer] .av77-career .av71-modal-head button{background:#f7f1eb;border-radius:10px}
+body[data-page=kariyer] .av77-career .av77-detail{padding:0 28px 28px}
+body[data-page=kariyer] .av77-career .av77-detail-photo{margin:0 -28px 24px;width:calc(100% + 56px);aspect-ratio:16/7;max-height:340px;min-height:180px;border-radius:0;background:#f6eee7}
+body[data-page=kariyer] .av77-career .av77-detail-photo img{object-position:center 38%}
+body[data-page=kariyer] .av77-career .av77-detail-photo>span{left:20px;top:20px}
+.av77-detail-intro h2{margin:5px 0 7px;font-size:clamp(28px,4vw,40px);line-height:1.13}
+.av77-branch{font-weight:750;margin:0 0 3px;color:#781322}
+.av77-address{font-size:13px;color:#71645e;margin:0}
+.av77-meta{display:flex;flex-wrap:wrap;gap:8px;margin:17px 0 20px}
+.av77-meta span{padding:7px 10px;background:#f8f1eb;border:1px solid #eee3da;border-radius:7px;font-size:12px;font-weight:650;color:#5a4139}
+.av77-description{font-size:15px;line-height:1.65;color:#51433d}
+.av77-detail-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:22px 0}
+.av77-detail-columns section{border:1px solid #eae1db;background:#fcfaf7;border-radius:10px;padding:18px;min-width:0}
+.av77-detail-columns h3{margin:0 0 10px;font-size:17px;color:#781322}
+.av77-detail-columns ul{margin:0;padding-left:17px;font-size:14px;line-height:1.65}
+.av77-detail-cta{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:16px;border-top:1px solid #ebe1d9}
+.av77-detail-cta div{display:grid;gap:4px}
+.av77-detail-cta small{color:#71645e;font-size:12px}
+.av77-detail-cta button{flex-shrink:0}
+@media(max-width:600px){body[data-page=kariyer] .av77-career .av70-job-copy{padding:12px}body[data-page=kariyer] .av77-career .av70-job-copy h3{font-size:17px}body[data-page=kariyer] .av77-career .av70-job-copy .av70-primary{padding:9px;font-size:12px}body[data-page=kariyer] .av77-career .av71-dialog{width:calc(100vw - 16px)}body[data-page=kariyer] .av77-career .av77-detail{padding:0 16px 16px}body[data-page=kariyer] .av77-career .av77-detail-photo{margin:0 -16px 18px;width:calc(100% + 32px);aspect-ratio:16/9;min-height:0} .av77-detail-columns{grid-template-columns:1fr;gap:10px}.av77-detail-cta{align-items:stretch;flex-direction:column}.av77-detail-cta button{width:100%}}
+@media(prefers-reduced-motion:reduce){.av77-career .av70-job,.av77-career .av70-job img{transition:none!important;transform:none!important}}
