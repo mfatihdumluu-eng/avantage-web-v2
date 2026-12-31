@@ -33,13 +33,25 @@ header.innerHTML = `<div class="wrap header-inner">
     <a class="switch" href="/doner/">Döner’e Geç ${arrow}</a>
   ` : '<nav class="brand-nav" aria-label="Markalar"><a href="/market/">Süper Market</a><a href="/doner/">Döner</a></nav>'}
 </div>`;
-document.querySelector('.menu-toggle')?.addEventListener('click', event => {
-  const button = event.currentTarget;
-  button.setAttribute('aria-expanded', button.getAttribute('aria-expanded') === 'false');
-});
-document.querySelector('#navigation')?.addEventListener('click', () => {
-  document.querySelector('.menu-toggle').setAttribute('aria-expanded', 'false');
-});
+const menuButton = header.querySelector('.menu-toggle');
+const navigation = header.querySelector('#navigation');
+if (menuButton && navigation) {
+  function closeMenu(restoreFocus = false) {
+    if (menuButton.getAttribute('aria-expanded') !== 'true') return;
+    menuButton.setAttribute('aria-expanded', 'false');
+    if (restoreFocus) menuButton.focus();
+  }
+  menuButton.addEventListener('click', () => menuButton.setAttribute('aria-expanded', String(menuButton.getAttribute('aria-expanded') !== 'true')));
+  navigation.addEventListener('click', event => { if (event.target.closest('a')) closeMenu(); });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') {
+      event.preventDefault();
+      closeMenu(header.contains(document.activeElement));
+    }
+  });
+  document.addEventListener('pointerdown', event => { if (!header.contains(event.target)) closeMenu(); });
+  header.addEventListener('focusout', event => { if (event.relatedTarget && !header.contains(event.relatedTarget)) closeMenu(); });
+}
 
 document.querySelector('#footer').innerHTML = `<div class="wrap footer-inner">
   <a class="brand" href="/" aria-label="Avantage ana sayfa">${site==="market"?homeBrand:logo}</a>
@@ -69,6 +81,16 @@ const escaped = value => String(value ?? '').replace(/[&<>"']/g, char => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
 })[char]);
 const branches = (window.branches ?? []).filter(branch => branch.business === site);
+// Search independent words across address fields, including compact postcodes.
+function normalizeBranchText(value) {
+  return String(value ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('nl-NL').replace(/[^a-z0-9]+/g, '');
+}
+function avBranchMatches(branch, query) {
+  const terms = String(query ?? '').trim().split(/\s+/).map(normalizeBranchText).filter(Boolean);
+  const fields = [branch.name, branch.city, branch.postcode, branch.street].map(normalizeBranchText);
+  return terms.every(term => fields.some(field => field.includes(term)));
+}
+window.avBranchMatches = avBranchMatches;
 function branchCard(branch) {
   const town = `${branch.postcode} ${branch.city}`;
   const mapQuery = encodeURIComponent(`${branch.street}, ${town}, Nederland`);
@@ -94,7 +116,8 @@ if (site === 'doner') {
 
 if (site === 'market') {
   const localDate = new Intl.DateTimeFormat('sv-SE', {timeZone:'Europe/Amsterdam',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
-  const validCampaigns=(window.campaigns||[]).filter(c=>c&&/^\d{4}-\d{2}-\d{2}$/.test(c.start)&&/^\d{4}-\d{2}-\d{2}$/.test(c.end)&&c.start<=c.end&&Array.isArray(c.products));
+  const isCalendarDate = value => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) && Number.isFinite(Date.parse(value)) && new Date(value).toISOString().slice(0,10) === value;
+  const validCampaigns=(window.campaigns||[]).filter(c=>c&&isCalendarDate(c.start)&&isCalendarDate(c.end)&&c.start<=c.end&&Array.isArray(c.products));
   const current = validCampaigns.filter(item => !item.demo && item.start <= localDate && item.end >= localDate)
     .sort((a, b) => b.start.localeCompare(a.start))[0];
   const upcoming = validCampaigns.filter(item => !item.demo && item.start > localDate).sort((a,b)=>a.start.localeCompare(b.start))[0];
@@ -103,16 +126,16 @@ if (site === 'market') {
   if (new URLSearchParams(location.search).get('taslak') === '1') {
     try { draft = JSON.parse(sessionStorage.getItem('avantage-campaign-preview')); } catch { draft = null; }
   }
-  if(!draft||!Array.isArray(draft.products)||!Array.isArray(draft.pages)||!/^\d{4}-\d{2}-\d{2}$/.test(draft.start)||!/^\d{4}-\d{2}-\d{2}$/.test(draft.end)||draft.start>draft.end)draft=null;
+  if(marketPage==='home'||!draft||!Array.isArray(draft.products)||!Array.isArray(draft.pages)||!isCalendarDate(draft.start)||!isCalendarDate(draft.end)||draft.start>draft.end)draft=null;
   const requestedCampaign=new URLSearchParams(location.search).get('kampanya');
   const explicitCampaign=validCampaigns.find(c=>!c.demo&&c.start===requestedCampaign&&c.end>=localDate);
   const campaign = marketPage === 'home' ? homeCampaign : (draft ?? (marketPage==='kampanyalar'?explicitCampaign:null) ?? current ?? upcoming);
   const campaignLabel = draft ? 'KAMPANYA TASLAĞI' : campaign?.demo ? 'ÖRNEK KAMPANYA' : campaign?.start > localDate ? 'GELECEK KAMPANYA' : 'HAFTALIK KAMPANYA';
-  const products = campaign?.products ?? [];
+  const products = (campaign?.products ?? []).filter(p=>p&&p.id&&p.name&&Number.isFinite(p.price)&&p.price>=0);
   const pages = campaign?.pages ?? [];
   const categories = ['Tümü', ...new Set(products.map(product => product.category))];
   const date = new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
-  const dateRange = campaign ? date.formatRange(new Date(campaign.start), new Date(campaign.end)) : '';
+  const dateRange = campaign ? (typeof date.formatRange === 'function' ? date.formatRange(new Date(campaign.start), new Date(campaign.end)) : date.format(new Date(campaign.start))+' – '+date.format(new Date(campaign.end))) : '';
   const price = new Intl.NumberFormat('nl-NL', { style: 'currency', currency: 'EUR' });
   let activeCategory = 'Tümü';
   let previousProductButton;
@@ -120,9 +143,9 @@ if (site === 'market') {
   function homeRecipeCard(r){const crop={'firinda-tavuk':4,'akdeniz-salatasi':5,'bulgur-pilavi':6}[r.id];const photo=crop!==undefined?'<span class="av24-crop av24-crop-'+crop+'" role="img" aria-label="'+escaped(r.name)+' temsili sunum"></span><small class="av24-note">Temsili sunum</small>':'<img src="/assets/'+escaped(r.image)+'" alt="" loading="lazy"><small class="av24-note">Temsili malzeme görseli</small>';return '<a class="av24-recipe" href="/market/tarifler/?tarif='+encodeURIComponent(r.id)+'"><div class="av24-dish">'+photo+'<span class="av24-photo-tag">'+escaped(r.category)+'</span></div><div class="av24-recipe-body"><div class="av24-meta"><span>'+escaped(r.time)+'</span><span>'+escaped(r.servings)+' kişilik</span></div><h2>'+escaped(r.name)+'</h2><p class="av24-description">'+escaped(r.description)+'</p><span class="av24-cta">Tarifi Gör →</span></div></a>';}
   const marketBranches=branches.filter(b=>b.business==='market');
   const brandProducts=(window.avBrandCatalog||[]).filter(p=>p.active===true&&p.brand==='Avantage'&&p.id&&p.name);
-  const brandHomeCards=brandProducts.map(p=>'<a class="av24-offer av37-brand-card" href="/market/avantage-urunleri/?urun='+encodeURIComponent(p.id)+'"><span class="av24-tag">'+escaped(p.category||'Avantage')+'</span><span class="av24-tag">'+(p.preview?'Örnek ürün':'Reklam kaydı')+'</span><div class="av37-brand-photo">'+(p.image?'<img src="'+escaped(p.image)+'" alt="'+escaped(p.name)+'">':'<span>Görsel hazırlanıyor</span>')+'</div><strong class="av24-product-name">'+escaped(p.name)+'</strong><span class="av24-unit">'+escaped(p.unit||p.exampleUnit||'')+' (örnek)</span><span class="av24-add">Ürünü keşfet →</span></a>').join('');
+  const brandHomeCards=brandProducts.map(p=>'<a class="av24-offer av37-brand-card" href="/market/avantage-urunleri/?urun='+encodeURIComponent(p.id)+'"><span class="av24-tag">'+escaped(p.category||'Avantage')+'</span><span class="av24-tag">'+(p.preview?'Örnek ürün':'Reklamda görülen ürün')+'</span><div class="av37-brand-photo">'+(p.image?'<img src="'+escaped(p.image)+'" alt="'+escaped(p.name)+'" loading="lazy">'+(p.illustrativeImage?'<small class="av24-note">Temsili ambalaj</small>':''):'<span>Görsel hazırlanıyor</span>')+'</div><strong class="av24-product-name">'+escaped(p.name)+'</strong><span class="av24-unit">'+escaped(p.unit||p.exampleUnit||'')+(p.unit?'':p.exampleUnit?' (örnek)':'')+'</span><span class="av24-add">Ürünü keşfet →</span></a>').join('');
   const content = {
-    home: `<section class="wrap market-hero-wrap market-slider" aria-roledescription="carousel" aria-label="Avantage öne çıkanlar">
+    home: `<h1 class="av-static-page-title">Avantage Süper Market</h1><section class="wrap market-hero-wrap market-slider" aria-roledescription="carousel" aria-label="Avantage öne çıkanlar">
     <div class="market-slides" id="market-slides">
       ${[
         [current ? 'Haftanın fırsatları' : 'Tazelik burada.', current ? 'Avantage’ta.' : 'Lezzet burada.', current ? 'Geçerli kampanyamızdaki ürünleri keşfedin.' : 'Dünyanın lezzetleri, mahallenizdeki markette.', current ? 'Kampanyaları Gör' : 'Ürünlerimizi keşfet', current ? marketUrl('kampanyalar') : '#avantage-products', '/assets/market.jpg', 'green'],
@@ -130,7 +153,7 @@ if (site === 'market') {
         ['Haftalık', 'folder.', current ? 'Kampanya dergisine göz atın.' : 'Yeni kampanyamız çok yakında.', 'Folder’ı Aç', marketUrl('dergi'), '/assets/orange.jpg', 'blue'],
         ['Sofranızın', 'vazgeçilmezleri.', 'Her gün ihtiyacınız olan lezzetler.', 'Ürünleri Keşfet', '#avantage-products', '/assets/bread.jpg', 'gold'],
         ['Size en yakın', 'Avantage.', 'Mahallenizdeki alışveriş adresiniz.', 'Mağaza Bul', marketUrl('magazalar'), '/assets/market.jpg', 'green']
-      ].map(([title,accent,description,action,url,img,tone],i)=>`<article class="market-hero market-slide tone-${tone}" ${i ? 'hidden' : ''} aria-label="${i+1} / 5"><div class="market-hero-copy"><p class="eyebrow">AVANTAGE SUPERMARKT</p><${i===0?'h1':'h2'}>${title}<br><em>${accent}</em></${i===0?'h1':'h2'}><p>${description}</p><div class="actions"><a class="button sun" href="${url}">${action} ${arrow}</a></div></div><img src="${img}" alt="" ${i?'loading="lazy"':'fetchpriority="high"'}></article>`).join('')}
+      ].map(([title,accent,description,action,url,img,tone],i)=>`<article class="market-hero market-slide tone-${tone}" ${i ? 'hidden' : ''} aria-label="${i+1} / 5"><div class="market-hero-copy"><p class="eyebrow">AVANTAGE SUPERMARKT</p><h2>${title}<br><em>${accent}</em></h2><p>${description}</p><div class="actions"><a class="button sun" href="${url}">${action} ${arrow}</a></div></div><img src="${img}" alt="" ${i?'loading="lazy"':'fetchpriority="high"'}></article>`).join('')}
     </div>
     <div class="slider-controls"><button type="button" data-slide-step="-1" aria-label="Önceki slayt">‹</button><div class="slider-dots">${Array.from({length:5},(_,i)=>`<button type="button" data-slide-index="${i}" aria-label="Slayt ${i+1}" aria-current="${i===0}"></button>`).join('')}</div><button type="button" data-slide-step="1" aria-label="Sonraki slayt">›</button><button type="button" data-slide-play aria-label="Otomatik geçişi durdur">Ⅱ</button></div>
   </section>
@@ -142,11 +165,11 @@ if (site === 'market') {
   </section>
   <section class="wrap section home-weekly" aria-labelledby="weekly-title">
     <div class="offer-heading"><div><p class="offer-kicker">AVANTAGE ACTIES</p><h2 id="weekly-title">Haftanın fırsatları</h2>${homeCampaign ? `<p class="offer-period">${dateRange} <span>·</span> ${current ? 'Geçerli kampanya' : 'Gelecek kampanya'}</p>` : ''}</div><div class="av60-offer-actions"><a class="offer-folder-link av60-winkelactie" href="${marketUrl('kampanyalar')}?tab=winkelactie">Winkelactie ${arrow}</a><a class="offer-folder-link" href="${marketUrl('dergi')}">Folder’ı incele ${arrow}</a></div></div>
-    ${homeCampaign?.products?.length ? `<div class="offer-toolbar"><div id="home-offer-filters" aria-label="Kampanya kategorileri">${['Tümü',...new Set(products.map(p=>p.category))].map((cat,i)=>`<button type="button" data-home-filter="${escaped(cat)}" aria-pressed="${i===0}">${escaped(cat==='Vlees'?'Kasap':cat==='Zuivel'?'Süt ürünleri':cat==='Diepvries'?'Dondurulmuş':cat)}</button>`).join('')}</div><span id="home-offer-count" aria-live="polite"></span></div><div class="products av62-product-grid" id="home-offers"></div><div class="av38-more-row"><button type="button" class="button primary av38-more" id="home-offer-more" aria-controls="home-offers" hidden>Daha fazla ürün göster</button></div>` : `<div class="weekly-empty"><div><h3>Yeni folder çok yakında</h3><p>Yeni haftanın fırsatlarını burada keşfedin.</p></div></div>`}
+    ${products.length ? `<div class="offer-toolbar"><div id="home-offer-filters" aria-label="Kampanya kategorileri">${['Tümü',...new Set(products.map(p=>p.category))].map((cat,i)=>`<button type="button" data-home-filter="${escaped(cat)}" aria-pressed="${i===0}">${escaped(cat==='Vlees'?'Kasap':cat==='Zuivel'?'Süt ürünleri':cat==='Diepvries'?'Dondurulmuş':cat)}</button>`).join('')}</div><span id="home-offer-count" aria-live="polite"></span></div><div class="products av62-product-grid" id="home-offers"></div><div class="av38-more-row"><button type="button" class="button primary av38-more" id="home-offer-more" aria-controls="home-offers" hidden>Daha fazla ürün göster</button></div>` : `<div class="weekly-empty"><div><h3>Şu anda aktif kampanya bulunmuyor</h3><p>Yeni fırsatlar yayımlandığında burada yer alacak. Bu arada mağazanızı ve şubeye özel fırsatları inceleyebilirsiniz.</p></div><a class="text-link" href="${marketUrl('magazalar')}">Mağaza bul ${arrow}</a></div>`}
   </section>
   <section class="wrap av37-home-section" id="av37-brand"><div class="av37-brand-feature"><div><p class="av37-kicker">ONZE EIGEN MERK</p><h2>Avantage markalı ürünler</h2><p>Avantage ürün kataloğunu ve kullanım önerilerini keşfedin. Örnek ürünler ayrıca işaretlenmiştir; ambalaj bilgileri doğrulandıkça eklenecektir.</p><a class="button primary" href="${marketUrl('avantage-urunleri')}">Ürün kataloğu ${arrow}</a></div><div class="av37-brand-art"><img src="/assets/avantage-brand.png" alt="Avantage" loading="lazy"><p>Mutfağınızda Avantage</p></div></div>${brandHomeCards?'<div class="av37-brand-grid">'+brandHomeCards+'</div>':''}</section>
   <section class="wrap av37-home-section"><div class="av37-section-head"><div><p class="av37-kicker">AVANTAGE MUTFAK</p><h2>Son eklenen tarifler</h2></div><a class="av37-link" href="${marketUrl('tarifler')}">Tüm tarifler ${arrow}</a></div><div class="av37-home-recipes">${latestRecipes.map(homeRecipeCard).join('')}</div></section>
-  <section class="home-departments" id="avantage-products"><div class="wrap section">
+  <section class="home-departments" id="avantage-products" aria-labelledby="av-departments-title"><div class="wrap section"><div class="section-title"><h2 id="av-departments-title">Reyonlarımız</h2></div>
     
     <div class="department-grid">${[['Sebzeler','/assets/pepper.jpg','Taze ürünler'],['Meyveler','/assets/apple.jpg','Mevsimin lezzetleri'],['Fırın','/assets/bread.jpg','Ekmek çeşitleri'],['Temel Gıda','/assets/oil.jpg','Mutfağınız için']].map(([label,img,desc])=>`<article class="department-card"><img src="${img}" alt="" loading="lazy"><div><h3>${label}</h3><p>${desc}</p></div></article>`).join('')}</div>
     <p class="assortment-note">Ürün çeşitleri mağazaya göre değişebilir.</p></div>
@@ -156,9 +179,9 @@ if (site === 'market') {
   <section class="home-anniversary"><div class="wrap anniversary-inner"><div><p class="eyebrow">AVANTAGE · 15 JAAR</p><h2>15 yıldır birlikte.</h2><p>Bir hayalle başlayan yolculuğumuzun hikâyesini keşfedin.</p><a class="button anniversary-button" href="https://avantage-15-jaar-v3.vercel.app/">Hikâyemizi keşfet ${arrow}</a></div><div class="anniversary-type" aria-hidden="true">15<span>JAAR<br>SAMEN.</span></div></div></section>
   <section class="wrap section home-service"><a href="${marketUrl('kariyer')}"><h3>Avantage’ta kariyer</h3><p>Ekibimize katılın.</p>${arrow}</a><a href="${marketUrl('iletisim')}"><h3>Size yardımcı olalım.</h3><p>Bizimle iletişime geçin.</p>${arrow}</a></section>`,
     kampanyalar: `<section class="wrap av33-switch"><h1>Kampanyalar</h1><div class="av33-switch-row" aria-label="Kampanya türü"><button type="button" data-av33-tab="general" aria-pressed="true" aria-controls="av33-general">Haftalık fırsatlar</button><button type="button" data-av33-tab="local" aria-pressed="false" aria-controls="av26-root">Winkelactie</button></div></section><section class="wrap section" id="av33-general">
-    <div class="section-title"><h1>Reklamdaki Ürünler</h1>${campaign ? `<p>${draft ? 'Taslak fiyatlar • ' : campaign.demo ? 'Örnek fiyatlar • ' : campaign.start>localDate?'Gelecek kampanya • ':''}${dateRange}</p>` : ''}</div>
+    <div class="section-title"><h2>Reklamdaki Ürünler</h2>${campaign ? `<p>${draft ? 'Taslak fiyatlar • ' : campaign.demo ? 'Örnek fiyatlar • ' : campaign.start>localDate?'Gelecek kampanya • ':''}${dateRange}</p>` : ''}</div>
     ${products.length ? `<div class="filters" aria-label="Ürün kategorileri">${categories.map(category => `<button type="button" data-category="${escaped(category)}" aria-pressed="${category === activeCategory}">${escaped(category)}</button>`).join('')}</div>
-    <div class="products av62-product-grid" id="products"></div>` : '<p>Güncel kampanya ürünleri burada yayımlanacak.</p>'}
+    <div class="products av62-product-grid" id="products"></div>` : '<div class="info-card"><h3>Şu anda aktif haftalık kampanya yok</h3><p>Yeni kampanya yayımlandığında ürünleri burada inceleyebilirsiniz.</p><a class="text-link" href="/market/magazalar/">Mağazalarımızı keşfedin →</a></div>'}
   </section><section class="wrap av26 av32-campaign-root" id="av26-root" hidden></section>`,
     dergi: `<section class="magazine-section"><div class="wrap section">
     <div class="section-title"><h1>Kampanya Dergisi</h1>${campaign ? `<p>${dateRange}</p>` : ''}</div>
@@ -172,7 +195,7 @@ if (site === 'market') {
         <span id="page-status" aria-live="polite"></span>
         <button type="button" id="next-page" aria-label="İleri çevir"><span aria-hidden="true"></span></button>
       </div>
-    </div><div id="magazine-page-products"></div>` : '<p>Bir sonraki kampanya dergisi burada yayımlanacak.</p>'}
+    </div><div id="magazine-page-products"></div>` : '<div class="info-card"><h2>Şu anda aktif kampanya dergisi yok</h2><p>Yeni dergi yayımlandığında burada yer alacak.</p><a class="text-link" href="/market/kampanyalar/?tab=winkelactie">Şubeye özel fırsatları inceleyin →</a></div>'}
   </div></section>`,
     magazalar: `<section class="wrap av26" id="av26-root"></section>`,
     kariyer: `<section class="wrap av26" id="av26-root"></section>`,
@@ -180,7 +203,9 @@ if (site === 'market') {
     tarifler: `<section class="wrap recipe-page" id="recipe-root"></section>`,
     "avantage-urunleri": `<section class="wrap" id="av37-catalog"></section>`,
     iletisim: `<section class="wrap section">
-    <div class="feature contact"><div><h1>İletişim</h1><p>Soru, öneri ve geri bildirimleriniz için iletişim formuna ulaşın.</p></div><button class="button primary" type="button" data-form="contact">Mesaj Yaz ${arrow}</button></div>
+    <div class="feature contact"><div><h1>İletişim</h1><p>Soru ve önerileriniz için mağazalarımızla doğrudan iletişime geçebilirsiniz. Online mesaj gönderme hizmetimiz henüz açık değil.</p></div><a class="button primary" href="${marketUrl('magazalar')}">Mağaza bilgileri ${arrow}</a></div>
+    <div class="section-title"><h2>Mağaza iletişim bilgileri</h2></div>
+    <div class="info-grid">${branches.map(branchCard).join('')}</div>
   </section>`
   };
   main.innerHTML = `<div class="market-banner" ${marketPage==="home"?"hidden":""}><div class="wrap"><a href="${marketUrl()}"><span aria-hidden="true">✦</span> Avantage Süper Market</a><a href="${marketUrl('magazalar')}">Mağazalarımız ${arrow}</a></div></div>
@@ -426,11 +451,10 @@ if (site === 'market') {
   }
   const storeInput = document.querySelector('#home-city'), storeResults = document.querySelector('#home-store-results');
   if (storeInput && storeResults) {
-    const normalize = value => String(value).toLocaleLowerCase('nl-NL').replace(/\s+/g,'');
     function showStores() {
-      const term=normalize(storeInput.value.trim());
-      const matches=branches.filter(b=>normalize([b.name,b.city,b.postcode,b.street].join(' ')).includes(term));
-      storeResults.innerHTML=matches.length ? matches.slice(0,term?9:4).map(b=>`<a class="home-store-result" href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(b.street+', '+b.postcode+' '+b.city+', Nederland')}"><div><strong>${escaped(b.name.replace('Avantage Supermarkt – ',''))}</strong><small>${escaped(b.street)} · ${escaped(b.postcode)}</small></div>${arrow}</a>`).join('') : '<p>Aramanıza uygun mağaza bulunamadı.</p>';
+      const term=storeInput.value.trim();
+      const matches=branches.filter(b=>avBranchMatches(b,term));
+      storeResults.innerHTML=matches.length ? matches.slice(0,term?9:4).map(b=>`<a class="home-store-result" href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(b.street+', '+b.postcode+' '+b.city+', Nederland')}"><div><strong>${escaped(b.name.replace('Avantage Supermarkt – ',''))}</strong><small>${escaped(b.street)} · ${escaped(b.postcode)}</small></div>${arrow}</a>`).join('') : '<p>Aramanıza uygun mağaza bulunamadı. Şehri, sokağı veya posta kodunu ayrı ayrı deneyin.</p>';
     }
     storeInput.addEventListener('input',showStores);document.querySelector('#home-store-search').addEventListener('click',showStores);storeInput.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();showStores();}});showStores();
   }
@@ -464,7 +488,7 @@ if (site === 'market') {
   document.body.append(listDialog);
   function persistList(){try{localStorage.setItem(listKey,JSON.stringify(shoppingList));storageOK=true;}catch{storageOK=false;}updateListButton();av59Sync();}
   function updateListButton(){listButton.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg><span>Alışveriş listem</span> <strong>'+shoppingList.reduce((n,p)=>n+p.qty,0)+'</strong>';}
-  function addToList(p){if(!p||!campaign||campaign.demo||draft||campaign.start>localDate||campaign.end<localDate||av59Out(p)||!Number.isFinite(p.price)||p.price<0)return false;const key=campaign.start+':'+p.id;const found=shoppingList.find(x=>x.id===key);if(found){if(found.qty>=99)return false;found.qty+=1;found.price=p.price;found.period=dateRange;found.image=p.image||'';found.illustrative=!p.image;found.end=campaign.end;found.start=campaign.start;}else shoppingList.push({id:key,name:p.name,unit:p.unit,price:p.price,qty:1,period:dateRange,start:campaign.start,end:campaign.end,image:p.image||'',illustrative:!p.image});persistList();return true;}
+  function addToList(p){if(!p||!campaign||campaign.demo||draft||campaign.start>localDate||campaign.end<localDate||av59Out(p)||!Number.isFinite(p.price)||p.price<0)return false;const key=campaign.start+':'+p.id;const found=shoppingList.find(x=>x.id===key);if(found){if(found.qty>=99)return false;found.qty+=1;found.price=p.price;found.period=dateRange;found.image=p.image||'';found.illustrative=!p.image;found.end=campaign.end;found.start=campaign.start;}else {if(shoppingList.length>=200)return false;shoppingList.push({id:key,name:p.name,unit:p.unit,price:p.price,qty:1,period:dateRange,start:campaign.start,end:campaign.end,image:p.image||'',illustrative:!p.image});}persistList();return true;}
   function shareText(){return ['Avantage alışveriş listem','',...shoppingList.map(p=>p.qty+' × '+p.name+' ('+p.unit+') — '+money(p.price*p.qty)+' ['+p.period+']'),'','Tahmini toplam: '+money(shoppingList.reduce((n,p)=>n+p.price*p.qty,0)),'Fiyatlar kampanya tarihleri için geçerlidir. Örnek ürünlerin şube fiyatı doğrulanmamıştır. Bu liste sipariş değildir.','https://avantage-web-v2.vercel.app/market/'].join('\n');}
   function av66ListBranch(p){
     const id=String(p.id||'');
@@ -476,7 +500,7 @@ if (site === 'market') {
     return {preview,name};
   }
   function av66ListBadge(p){const b=av66ListBranch(p);if(!b)return '';return '<div class="av66-list-branch'+(b.preview?' is-preview':'')+'"><strong>'+(b.preview?'WINKELACTIE · ÖRNEK':'WINKELACTIE · SADECE BU MAĞAZADA GEÇERLİ')+'</strong>'+(b.name?'<span>Avantage '+escaped(b.name.replace(/^Avantage\s+/i,''))+'</span>':'')+(b.preview?'<small>Şube fiyatı doğrulanmadı</small>':'')+'</div>';}
-  function renderList(){const total=shoppingList.reduce((n,p)=>n+p.price*p.qty,0);listDialog.innerHTML=`<div class="av-list-head"><div><h2 id="av-list-title">Alışveriş listem</h2><p>${storageOK?'Bu tarayıcıda saklanır.':'Tarayıcı depolaması kapalı; liste kalıcı olmayabilir.'}</p></div><button type="button" data-list-close aria-label="Kapat">×</button></div><div class="av-list-items">${shoppingList.length?shoppingList.map((p,i)=>`<div class="av-list-item">${av66ListBadge(p)}<div class="av-list-photo">${p.image?`<img src="${escaped(p.image)}" alt="">`:'<span class="av-empty-photo">Görsel yok</span>'}${p.illustrative?'<small>Temsili</small>':''}</div><div class="av-list-info"><strong>${escaped(p.name)}</strong><small>${escaped(p.unit)}${av66ListBranch(p)?(p.preview||String(p.id).startsWith("preview:")?"":" · "+escaped(String(p.period||"").split(" · ")[0])):" · "+escaped(p.period)}${p.end&&p.end<localDate?' · Kampanya sona erdi':p.start&&p.start>localDate?' · Yakında':''}</small><b>${money(p.price*p.qty)}</b><div class="av-list-qty"><button type="button" data-list-minus="${i}" aria-label="Azalt">−</button><span>${p.qty}</span><button type="button" data-list-plus="${i}" aria-label="Artır">+</button><button type="button" data-list-remove="${i}">Sil</button></div></div></div>`).join(''):'<p class="av-list-empty">Henüz ürün eklemediniz. Ürün detayından listenize ekleyebilirsiniz.</p>'}</div><div class="av-list-footer"><div class="av-list-total"><span>Tahmini toplam</span><strong>${money(total)}</strong></div><small>Liste sipariş değildir. Örnek ürünlerin şube fiyatı doğrulanmamıştır. Kampanya tarihlerini ve mağaza fiyatlarını kontrol edin.</small>${shoppingList.length?`<div class="av-list-share"><a class="av-whatsapp" href="https://wa.me/?text=${encodeURIComponent(shareText())}" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-12 7l-4 1 1-4a8 8 0 1 1 15-4Z"/><path d="M9 8c0 3 2 5 5 6l1-2"/></svg>WhatsApp ile gönder</a><a href="mailto:?subject=${encodeURIComponent('Avantage alışveriş listem')}&amp;body=${encodeURIComponent(shareText())}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>E-posta</a>${navigator.share?'<button type="button" data-list-share><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg>Diğer kanallar</button>':''}<button type="button" data-list-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>Listeyi kopyala</button></div><button class="av-clear" type="button" data-list-clear>Listeyi temizle</button>`:''}<p role="status" id="av-list-status"></p></div>`;}
+  function renderList(){const total=shoppingList.reduce((n,p)=>n+p.price*p.qty,0);listDialog.innerHTML=`<div class="av-list-head"><div><h2 id="av-list-title">Alışveriş listem</h2><p>${storageOK?'Bu tarayıcıda saklanır.':'Tarayıcı depolaması kapalı; liste kalıcı olmayabilir.'}</p></div><button type="button" data-list-close aria-label="Kapat">×</button></div><div class="av-list-items">${shoppingList.length?shoppingList.map((p,i)=>`<div class="av-list-item">${av66ListBadge(p)}<div class="av-list-photo">${p.image?`<img src="${escaped(p.image)}" alt="">`:'<span class="av-empty-photo">Görsel yok</span>'}${p.illustrative?'<small>Temsili</small>':''}</div><div class="av-list-info"><strong>${escaped(p.name)}</strong><small>${escaped(p.unit)}${av66ListBranch(p)?(p.preview||String(p.id).startsWith("preview:")?"":" · "+escaped(String(p.period||"").split(" · ")[0])):" · "+escaped(p.period)}${p.end&&p.end<localDate?' · Kampanya sona erdi':p.start&&p.start>localDate?' · Yakında':''}</small><b>${money(p.price*p.qty)}</b><div class="av-list-qty"><button type="button" data-list-minus="${i}" aria-label="Azalt">−</button><span>${p.qty}</span><button type="button" data-list-plus="${i}" aria-label="Artır" ${p.qty>=99||(p.end&&p.end<localDate)||(p.start&&p.start>localDate)?'disabled':''}>+</button><button type="button" data-list-remove="${i}">Sil</button></div></div></div>`).join(''):'<p class="av-list-empty">Henüz ürün eklemediniz. Ürün detayından listenize ekleyebilirsiniz.</p>'}</div><div class="av-list-footer"><div class="av-list-total"><span>Tahmini toplam</span><strong>${money(total)}</strong></div><small>Liste sipariş değildir. Örnek ürünlerin şube fiyatı doğrulanmamıştır. Kampanya tarihlerini ve mağaza fiyatlarını kontrol edin.</small>${shoppingList.length?`<div class="av-list-share"><a class="av-whatsapp" href="https://wa.me/?text=${encodeURIComponent(shareText())}" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-12 7l-4 1 1-4a8 8 0 1 1 15-4Z"/><path d="M9 8c0 3 2 5 5 6l1-2"/></svg>WhatsApp ile gönder</a><a href="mailto:?subject=${encodeURIComponent('Avantage alışveriş listem')}&amp;body=${encodeURIComponent(shareText())}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>E-posta</a>${navigator.share?'<button type="button" data-list-share><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg>Diğer kanallar</button>':''}<button type="button" data-list-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>Listeyi kopyala</button></div><button class="av-clear" type="button" data-list-clear>Listeyi temizle</button>`:''}<p role="status" id="av-list-status"></p></div>`;}
   listButton.addEventListener('click',()=>{renderList();listDialog.showModal();});
   listDialog.addEventListener('click',async e=>{const b=e.target.closest('button');if(e.target===listDialog||b?.hasAttribute('data-list-close')){listDialog.close();return;}if(!b)return;const d=b.dataset;if('listPlus' in d){const p=shoppingList[Number(d.listPlus)];if(p&&(!p.end||p.end>=localDate)&&(!p.start||p.start<=localDate))p.qty=Math.min(99,p.qty+1);}else if('listMinus' in d){const p=shoppingList[Number(d.listMinus)];if(p){if(p.qty===1)shoppingList.splice(Number(d.listMinus),1);else p.qty--;}}else if('listRemove' in d){shoppingList.splice(Number(d.listRemove),1);}else if('listClear' in d){if(!confirm('Alışveriş listenizi temizlemek istiyor musunuz?'))return;shoppingList=[];}else if('listCopy' in d){try{await navigator.clipboard.writeText(shareText());listDialog.querySelector('#av-list-status').textContent='Liste kopyalandı.';}catch{listDialog.querySelector('#av-list-status').textContent='Kopyalama başarısız; e-posta veya WhatsApp kullanın.';}return;}else if('listShare' in d){try{await navigator.share({title:'Avantage alışveriş listem',text:shareText()});}catch{}return;}else return;persistList();renderList();});
 
@@ -485,7 +509,7 @@ if (site === 'market') {
   const av59Local=new Map();
   function av59LocalKey(p,b){return (p.preview?'preview:':'local:')+b.id+':'+p.start+':'+p.id;}
   function av59LocalValid(p){return !av59Out(p)&&(p.preview===true||(p.start<=localDate&&p.end>=localDate))&&Number.isFinite(p.price)&&p.price>=0;}
-  function av59AddLocal(p,b){if(!av59LocalValid(p))return false;const key=av59LocalKey(p,b),old=shoppingList.find(x=>x.id===key);if(old&&old.qty>=99)return false;if(old){old.qty++;old.price=p.price;}else shoppingList.push({id:key,name:p.name,unit:p.unit,price:p.price,qty:1,period:p.preview?'ÖRNEK · Şube fiyatı doğrulanmadı · '+b.name:p.start+' – '+p.end+' · '+b.name,start:p.preview?null:p.start,end:p.preview?null:p.end,preview:!!p.preview,branchId:b.id,branchName:b.name,branchOnly:true,image:p.image||'',illustrative:!p.image});persistList();return true;}
+  function av59AddLocal(p,b){if(!av59LocalValid(p))return false;const key=av59LocalKey(p,b),old=shoppingList.find(x=>x.id===key);if(old&&old.qty>=99)return false;if(old){old.qty++;old.price=p.price;}else {if(shoppingList.length>=200)return false;shoppingList.push({id:key,name:p.name,unit:p.unit,price:p.price,qty:1,period:p.preview?'ÖRNEK · Şube fiyatı doğrulanmadı · '+b.name:p.start+' – '+p.end+' · '+b.name,start:p.preview?null:p.start,end:p.preview?null:p.end,preview:!!p.preview,branchId:b.id,branchName:b.name,branchOnly:true,image:p.image||'',illustrative:!p.image});}persistList();return true;}
   window.av59LocalCard=(p,b,index)=>{if(av59Out(p))return '<button class="av24-add" disabled>Tükendi</button>';if(!av59LocalValid(p))return '<button type="button" class="av24-add" disabled>Geçerli değil</button>';const key=av59LocalKey(p,b);av59Local.set(key,{p,b});return av59Action(p,true).replace('data-av59-id="'+escaped(p.id)+'"','data-av59-id="'+escaped(p.id)+'" data-av59-local="'+escaped(key)+'"');};
   window.av59UnitPrice=av59UnitPrice;
   window.av59OldPrice=av59OldPrice;

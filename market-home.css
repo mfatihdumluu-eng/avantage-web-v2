@@ -64,3 +64,10 @@ body.retail-home{--paper:#fff;--white:#fff;--ink:#252323;--muted:#6c6262;--green
 @media(max-width:860px){.retail-home .market-shortcuts{width:calc(100% - 36px);gap:12px}.retail-home .market-shortcut{grid-template-rows:minmax(0,1fr) 65px}.retail-home .shortcut-caption{height:65px;padding:10px}}
 @media(max-width:590px){.retail-home .market-shortcuts{width:calc(100% - 28px);gap:7px}.retail-home .market-shortcut{grid-template-rows:minmax(0,1fr) 42px;border-radius:7px}.retail-home .shortcut-caption{height:42px;padding:6px}.retail-home .shortcut-caption h2{font-size:clamp(10px,3vw,14px)}.retail-home .city-board strong{font-size:32px}}
 @media(prefers-reduced-motion:reduce){.retail-home .market-shortcut:hover{transform:none}}
+
+/* V85: Keep the page heading available even when the carousel rotates. */
+.retail-home .av-static-page-title{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+.retail-home .home-departments{scroll-margin-top:100px}
+.retail-home .weekly-empty .text-link{min-height:44px;display:inline-flex;align-items:center}
+.retail-home .av37-brand-card .av37-brand-photo{position:relative}
+.retail-home .av37-brand-photo .av24-note{font-size:10px}
