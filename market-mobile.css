@@ -1,0 +1,128 @@
+/* V87 — responsive usability only; existing desktop styles and page sections remain unchanged. */
+body[data-site=market] .av-mobile-nav-group{display:none}
+
+@media(max-width:860px){
+  /* One consistent mobile/tablet header; the existing logo, colours and links are retained. */
+  body[data-site=market] #header{position:sticky;top:0;z-index:40}
+  body[data-site=market] .skip:focus{z-index:101}
+  body[data-site=market] #header .header-inner{
+    display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;
+    min-height:64px;gap:8px;padding-block:0;min-width:0;
+  }
+  body[data-site=market] #header .header-inner>.brand{
+    flex:0 1 auto;min-width:0;min-height:44px;display:flex;align-items:center;
+  }
+  body[data-site=market] #header .av-home-logo{width:clamp(105px,19vw,145px);max-width:100%;height:auto}
+  body[data-site=market] #header .menu-toggle{
+    display:inline-flex;flex:0 0 auto;align-items:center;justify-content:center;gap:6px;
+    min-height:44px;min-width:76px;padding:8px 10px;margin-left:auto;white-space:nowrap;
+    cursor:pointer;font-size:13px;font-weight:700;line-height:1.2;
+  }
+  body[data-site=market] #header .av-mobile-menu-icon{
+    display:inline-grid;place-items:center;min-width:15px;line-height:1;font-size:17px;
+  }
+  body[data-site=market] #header .menu-toggle[aria-expanded=true]{border-color:#b71427;color:#b71427}
+  body[data-site=market] #header .switch{
+    flex:0 0 auto;min-height:44px;display:inline-flex;align-items:center;justify-content:center;
+    padding:8px 10px;margin:0;white-space:nowrap;font-size:11px;
+  }
+
+  /* Full-width row targets rather than narrow, centered text links. */
+  body[data-site=market] #header #navigation{
+    display:none;position:absolute;top:100%;left:0;right:0;width:100%;min-width:0;
+    max-height:calc(100vh - 69px);max-height:calc(100dvh - 69px);
+    overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;
+    box-sizing:border-box;padding:10px clamp(14px,4vw,32px) 16px;
+    border-bottom:1px solid #e8e1da;background:#fff;box-shadow:0 10px 24px #30252616;
+  }
+  body[data-site=market] #header .menu-toggle[aria-expanded=true]+#navigation{
+    display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:auto;
+    align-items:stretch;justify-items:stretch;align-content:start;justify-content:stretch;gap:0;
+  }
+  body[data-site=market] #navigation .av-mobile-nav-group{
+    display:block;color:#746b65;font-size:11px;font-weight:750;
+    padding:10px 10px 5px;letter-spacing:.035em;text-align:left;
+  }
+  body[data-site=market] #navigation .av-mobile-nav-group:not(:first-child){padding-top:17px}
+  body[data-site=market] #header #navigation>a{
+    display:flex;align-items:center;justify-content:flex-start;box-sizing:border-box;
+    width:100%;min-width:0;min-height:48px;padding:12px 10px;border-bottom:1px solid #e8e1da;
+    font-size:15px;line-height:1.4;white-space:normal;text-align:left;
+    border-radius:5px;overflow-wrap:anywhere;letter-spacing:0;
+  }
+  body[data-site=market] #header #navigation>a[aria-current=page]{
+    background:#fff3f4;color:#b71427;border-bottom-color:#b71427;font-weight:800;
+  }
+  body[data-site=market] #header #navigation>a:last-child{border-bottom-color:transparent}
+  body[data-site=market] #header #navigation>a[aria-current=page]:last-child{border-bottom-color:#b71427}
+  body[data-site=market] #header #navigation>a:focus-visible{outline-offset:-3px}
+  body[data-site=market] #main :is(section[id],h1[id],h2[id],#avantage-products,#weekly-title){scroll-margin-top:83px}
+
+  /* Keep the same buttons, but make interactive controls easier to tap. */
+  body[data-site=market] #main :is(.filters button,#home-offer-filters button,.av35-store-tab,.av33-switch-row button,.offer-folder-link,.av37-link,.av26-button,button.av24-add){
+    min-height:44px;
+  }
+  body[data-site=market] #main :is(.av59-counter button,.page-controls button){min-height:44px;min-width:40px}
+  body[data-site=market] #product-dialog :is([data-close],.av59-counter button),body[data-site=market] #form-dialog [data-close]{
+    min-height:44px;min-width:44px;
+  }
+  body[data-site=market] .av-list-dialog :is([data-list-close],.av-list-qty button){min-height:44px;min-width:44px}
+  body[data-site=market] #main :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),textarea,select),
+  body[data-site=market] #form-dialog :is(input,textarea,select){font-size:16px}
+  body[data-site=market] #footer .footer-links a{
+    display:inline-flex;align-items:center;min-height:44px;min-width:44px;justify-content:center;
+  }
+  /* Leave room for the existing floating shopping-list control at the foot of the page. */
+  body[data-site=market] #footer{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
+  body[data-site=market] .av-list-trigger{max-width:calc(100% - 24px)}
+}
+
+@media(max-width:590px){
+  /* Preserve the original banner and slide artwork; adjust only its controls. */
+  body.retail-home #market-slides{touch-action:pan-y pinch-zoom}
+  body.retail-home .slider-controls{
+    display:flex;justify-content:center;align-items:center;gap:4px;
+    height:auto;min-height:52px;padding:4px 0;flex-wrap:nowrap;
+  }
+  body.retail-home .slider-controls>button{
+    width:44px;height:44px;min-width:44px;min-height:44px;flex:0 0 44px;
+  }
+  body.retail-home .slider-dots{display:flex;gap:1px;flex:0 0 auto;align-items:center}
+  body.retail-home .slider-dots button{
+    width:24px;min-width:24px;height:44px;min-height:44px;flex:0 0 24px;
+  }
+  body.retail-home .slider-dots button:after{
+    inset:auto;left:5px;right:5px;top:calc(50% - 3px);height:6px;
+  }
+  body[data-site=market] .av37-brand-card .av24-tag{
+    white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;
+    max-width:100%;min-width:0;line-height:1.25;
+  }
+  body.retail-home .av60-offer-actions{max-width:100%;flex-wrap:wrap}
+  body.retail-home .av60-offer-actions .offer-folder-link{min-height:44px;white-space:normal}
+  body.retail-home .locator-copy .text-link{
+    display:inline-flex;align-items:center;min-height:44px;
+  }
+  /* Avoid a nested scroll area while browsing search results on a phone. */
+  body.retail-home .locator-results{max-height:none;overflow:visible}
+  body.retail-home .home-store-result{min-height:54px}
+  body.retail-home .home-store-result>div{min-width:0;overflow-wrap:anywhere}
+  body[data-site=market] .av-list-trigger{right:12px;bottom:max(12px,env(safe-area-inset-bottom));min-height:50px}
+}
+@media(max-width:360px){
+  body[data-site=market] #header .header-inner{gap:6px}
+  body[data-site=market] #header .av-home-logo{width:94px}
+  body[data-site=market] #header .menu-toggle{padding-inline:8px;min-width:74px}
+  body[data-site=market] #header .switch{padding-inline:7px}
+}
+@media(max-width:305px){
+  body.retail-home .slider-controls{flex-wrap:wrap}
+}
+
+@media(max-width:860px){
+ body[data-page=tarifler] .recipe-slider-controls{height:auto;min-height:54px;gap:4px;padding-block:4px}
+ body[data-page=tarifler] .recipe-slider-controls :is(button[data-step],#recipe-pause){width:44px;min-width:44px;height:44px;min-height:44px}
+ body[data-page=tarifler] .recipe-slider-controls button[data-slide]{min-width:28px;height:44px}
+ body[data-page=tarifler] #main button[data-category-recipe]{min-height:44px}
+ body[data-page=magazalar] #av26-map{isolation:isolate;z-index:0}
+}

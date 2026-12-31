@@ -28,29 +28,41 @@ const header = document.querySelector('#header');
 header.innerHTML = `<div class="wrap header-inner">
   <a class="brand" href="${site === 'market' ? marketUrl() : '/'}" aria-label="${site === 'market' ? 'Avantage Süper Market ana sayfa' : 'Avantage ana sayfa'}">${site === 'market' ? homeBrand : logo}</a>
   ${site === 'market' ? `
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation">Menü <span aria-hidden="true">☰</span></button>
-    <nav id="navigation" aria-label="Süper Market menüsü">${marketLinks.map(([label, slug]) => `<a href="${marketUrl(slug)}" ${marketPage === slug ? 'aria-current="page"' : ''}>${label}</a>`).join('')}</nav>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" aria-label="Menüyü aç"><span class="av-mobile-menu-text">Menü</span><span class="av-mobile-menu-icon" aria-hidden="true">☰</span></button>
+    <nav id="navigation" aria-label="Süper Market menüsü">${marketLinks.map(([label, slug],index) => `${index===0?'<span class="av-mobile-nav-group" aria-hidden="true">Alışveriş</span>':index===5?'<span class="av-mobile-nav-group" aria-hidden="true">Kurumsal</span>':''}<a href="${marketUrl(slug)}" ${marketPage === slug ? 'aria-current="page"' : ''}>${label}</a>`).join('')}</nav>
     <a class="switch" href="/doner/">Döner’e Geç ${arrow}</a>
   ` : '<nav class="brand-nav" aria-label="Markalar"><a href="/market/">Süper Market</a><a href="/doner/">Döner</a></nav>'}
 </div>`;
 const menuButton = header.querySelector('.menu-toggle');
 const navigation = header.querySelector('#navigation');
 if (menuButton && navigation) {
-  function closeMenu(restoreFocus = false) {
-    if (menuButton.getAttribute('aria-expanded') !== 'true') return;
-    menuButton.setAttribute('aria-expanded', 'false');
-    if (restoreFocus) menuButton.focus();
+  const menuText=menuButton.querySelector('.av-mobile-menu-text');
+  const menuIcon=menuButton.querySelector('.av-mobile-menu-icon');
+  const mobileViewport=window.matchMedia('(max-width: 860px)');
+  const menuIsOpen=()=>menuButton.getAttribute('aria-expanded')==='true';
+  function setMenu(open,restoreFocus=false) {
+    if(menuIsOpen()===open)return;
+    menuButton.setAttribute('aria-expanded',String(open));
+    menuButton.setAttribute('aria-label',open?'Menüyü kapat':'Menüyü aç');
+    if(menuText)menuText.textContent=open?'Kapat':'Menü';
+    if(menuIcon)menuIcon.textContent=open?'×':'☰';
+    document.body.classList.toggle('av-mobile-menu-open',open);
+    document.dispatchEvent(new Event('av-market-menu-change'));
+    if(restoreFocus)menuButton.focus({preventScroll:true});
   }
-  menuButton.addEventListener('click', () => menuButton.setAttribute('aria-expanded', String(menuButton.getAttribute('aria-expanded') !== 'true')));
-  navigation.addEventListener('click', event => { if (event.target.closest('a')) closeMenu(); });
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') {
-      event.preventDefault();
-      closeMenu(header.contains(document.activeElement));
+  menuButton.addEventListener('click',()=>setMenu(!menuIsOpen()));
+  navigation.addEventListener('click',event=>{if(event.target.closest('a'))setMenu(false);});
+  document.addEventListener('keydown',event=>{
+    if(event.key==='Escape'&&menuIsOpen()){
+      event.preventDefault();setMenu(false,header.contains(document.activeElement));
     }
   });
-  document.addEventListener('pointerdown', event => { if (!header.contains(event.target)) closeMenu(); });
-  header.addEventListener('focusout', event => { if (event.relatedTarget && !header.contains(event.relatedTarget)) closeMenu(); });
+  document.addEventListener('pointerdown',event=>{if(!header.contains(event.target))setMenu(false);});
+  header.addEventListener('focusout',event=>{if(event.relatedTarget&&!header.contains(event.relatedTarget))setMenu(false);});
+  const onViewportChange=()=>{if(!mobileViewport.matches)setMenu(false);};
+  if(mobileViewport.addEventListener)mobileViewport.addEventListener('change',onViewportChange);
+  else mobileViewport.addListener?.(onViewportChange);
+  window.addEventListener('pageshow',()=>setMenu(false));
 }
 
 document.querySelector('#footer').innerHTML = `<div class="wrap footer-inner">
@@ -464,11 +476,31 @@ if (site === 'market') {
     const play = slider.querySelector('[data-slide-play]');
     let index = 0, paused = matchMedia('(prefers-reduced-motion: reduce)').matches, timer;
     function show(i) { index = (i + slides.length) % slides.length; slides.forEach((s,j)=>s.hidden=j!==index); dots.forEach((d,j)=>d.setAttribute('aria-current',String(j===index))); }
-    function schedule(){clearInterval(timer);if(!paused && !slider.matches(':hover') && !slider.contains(document.activeElement) && !document.hidden) timer=setInterval(()=>show(index+1),6500);}
+    function schedule(){clearInterval(timer);if(!paused && !slider.matches(':hover') && !slider.contains(document.activeElement) && !document.hidden && !document.body.classList.contains('av-mobile-menu-open')) timer=setInterval(()=>show(index+1),6500);}
     function sync(){play.textContent=paused?'▶':'Ⅱ';play.setAttribute('aria-label',paused?'Otomatik geçişi başlat':'Otomatik geçişi durdur');schedule();}
     slider.addEventListener('click',e=>{const step=e.target.closest('[data-slide-step]'),dot=e.target.closest('[data-slide-index]');if(step)show(index+Number(step.dataset.slideStep));if(dot)show(Number(dot.dataset.slideIndex));if(e.target.closest('[data-slide-play]')){paused=!paused;sync();}schedule();});
     slider.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();show(index+(e.key==='ArrowRight'?1:-1));}});
-    ['mouseenter','mouseleave','focusin','focusout'].forEach(event=>slider.addEventListener(event,()=>setTimeout(schedule,0)));document.addEventListener('visibilitychange',schedule);sync();
+    // Preserve the existing carousel. On touch screens a horizontal swipe changes a slide,
+    // while vertical scrolling, zooming and tapping a slide link remain native.
+    const slideArea=slider.querySelector('#market-slides');
+    let slideTouch=null;
+    slideArea?.addEventListener('touchstart',event=>{
+      slideTouch=null;
+      if(event.touches.length!==1||event.target.closest('a,button,input,select,textarea'))return;
+      const t=event.touches[0];slideTouch={id:t.identifier,x:t.clientX,y:t.clientY};
+    },{passive:true});
+    slideArea?.addEventListener('touchend',event=>{
+      if(!slideTouch)return;
+      const start=slideTouch;slideTouch=null;
+      const t=[...event.changedTouches].find(t=>t.identifier===start.id);
+      if(!t)return;
+      const dx=t.clientX-start.x,dy=t.clientY-start.y;
+      if(Math.abs(dx)>=55&&Math.abs(dx)>Math.abs(dy)*1.5){show(index+(dx<0?1:-1));schedule();}
+    },{passive:true});
+    slideArea?.addEventListener('touchcancel',()=>{slideTouch=null;},{passive:true});
+    ['mouseenter','mouseleave','focusin','focusout'].forEach(event=>slider.addEventListener(event,()=>setTimeout(schedule,0)));
+    document.addEventListener('visibilitychange',schedule);
+    document.addEventListener('av-market-menu-change',schedule);sync();
   }
   const book = document.querySelector('#book-page');
   if (book) initMagazine(book);
@@ -487,7 +519,7 @@ if (site === 'market') {
   const listDialog=document.createElement('dialog');listDialog.className='av-list-dialog';listDialog.setAttribute('aria-labelledby','av-list-title');
   document.body.append(listDialog);
   function persistList(){try{localStorage.setItem(listKey,JSON.stringify(shoppingList));storageOK=true;}catch{storageOK=false;}updateListButton();av59Sync();}
-  function updateListButton(){listButton.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg><span>Alışveriş listem</span> <strong>'+shoppingList.reduce((n,p)=>n+p.qty,0)+'</strong>';}
+  function updateListButton(){listButton.setAttribute('aria-label','Alışveriş listem, '+shoppingList.reduce((n,p)=>n+p.qty,0)+' ürün');listButton.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg><span>Alışveriş listem</span> <strong>'+shoppingList.reduce((n,p)=>n+p.qty,0)+'</strong>';}
   function addToList(p){if(!p||!campaign||campaign.demo||draft||campaign.start>localDate||campaign.end<localDate||av59Out(p)||!Number.isFinite(p.price)||p.price<0)return false;const key=campaign.start+':'+p.id;const found=shoppingList.find(x=>x.id===key);if(found){if(found.qty>=99)return false;found.qty+=1;found.price=p.price;found.period=dateRange;found.image=p.image||'';found.illustrative=!p.image;found.end=campaign.end;found.start=campaign.start;}else {if(shoppingList.length>=200)return false;shoppingList.push({id:key,name:p.name,unit:p.unit,price:p.price,qty:1,period:dateRange,start:campaign.start,end:campaign.end,image:p.image||'',illustrative:!p.image});}persistList();return true;}
   function shareText(){return ['Avantage alışveriş listem','',...shoppingList.map(p=>p.qty+' × '+p.name+' ('+p.unit+') — '+money(p.price*p.qty)+' ['+p.period+']'),'','Tahmini toplam: '+money(shoppingList.reduce((n,p)=>n+p.price*p.qty,0)),'Fiyatlar kampanya tarihleri için geçerlidir. Örnek ürünlerin şube fiyatı doğrulanmamıştır. Bu liste sipariş değildir.','https://avantage-web-v2.vercel.app/market/'].join('\n');}
   function av66ListBranch(p){
